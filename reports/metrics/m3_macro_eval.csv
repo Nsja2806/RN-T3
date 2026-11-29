@@ -1,0 +1,86 @@
+subset_id,subset_label,n_users,model_id,model_label,k,macro_hit_rate,macro_precision,macro_mrr,delta_hit_rate_vs_random,delta_precision_vs_random,delta_mrr_vs_random
+test_overall,Test Global (N=606),606,random_theoretical,Azar Teórico (p=0.20),1,0.2,0.2,0.2,0.0,0.0,0.0
+test_overall,Test Global (N=606),606,random_theoretical,Azar Teórico (p=0.20),3,0.488,0.2,0.322667,0.0,0.0,0.0
+test_overall,Test Global (N=606),606,random_theoretical,Azar Teórico (p=0.20),5,0.67232,0.2,0.364651,0.0,0.0,0.0
+test_overall,Test Global (N=606),606,random_theoretical,Azar Teórico (p=0.20),10,0.892626,0.2,0.394719,0.0,0.0,0.0
+test_overall,Test Global (N=606),606,random_theoretical,Azar Teórico (p=0.20),20,0.988471,0.2,0.401886,0.0,0.0,0.0
+test_overall,Test Global (N=606),606,popularity,Popularidad,1,0.183168,0.183168,0.183168,-0.016832,-0.016832,-0.016832
+test_overall,Test Global (N=606),606,popularity,Popularidad,3,0.589109,0.19747,0.351485,0.101109,-0.00253,0.028818
+test_overall,Test Global (N=606),606,popularity,Popularidad,5,0.594059,0.193399,0.352558,-0.078261,-0.006601,-0.012093
+test_overall,Test Global (N=606),606,popularity,Popularidad,10,0.99835,0.190759,0.414376,0.105724,-0.009241,0.019657
+test_overall,Test Global (N=606),606,popularity,Popularidad,20,1.0,0.199505,0.414494,0.011529,-0.000495,0.012608
+test_overall,Test Global (N=606),606,mf,MF (PyTorch),1,0.183168,0.183168,0.183168,-0.016832,-0.016832,-0.016832
+test_overall,Test Global (N=606),606,mf,MF (PyTorch),3,0.450495,0.178218,0.29648,-0.037505,-0.021782,-0.026187
+test_overall,Test Global (N=606),606,mf,MF (PyTorch),5,0.646865,0.190429,0.340952,-0.025455,-0.009571,-0.023699
+test_overall,Test Global (N=606),606,mf,MF (PyTorch),10,0.869637,0.190759,0.372591,-0.022989,-0.009241,-0.022128
+test_overall,Test Global (N=606),606,mf,MF (PyTorch),20,0.985149,0.19934,0.381324,-0.003322,-0.00066,-0.020562
+test_overall,Test Global (N=606),606,two_tower,Two-Tower,1,0.211221,0.211221,0.211221,0.011221,0.011221,0.011221
+test_overall,Test Global (N=606),606,two_tower,Two-Tower,3,0.330033,0.206821,0.260176,-0.157967,0.006821,-0.062491
+test_overall,Test Global (N=606),606,two_tower,Two-Tower,5,0.386139,0.20495,0.272717,-0.286181,0.00495,-0.091934
+test_overall,Test Global (N=606),606,two_tower,Two-Tower,10,0.490099,0.206601,0.285969,-0.402527,0.006601,-0.10875
+test_overall,Test Global (N=606),606,two_tower,Two-Tower,20,0.636964,0.199917,0.296178,-0.351507,-8.3e-05,-0.105708
+test_low_train_eq_1,"Test Poca Historia (train == 1, N=475)",475,random_theoretical,Azar Teórico (p=0.20),1,0.2,0.2,0.2,0.0,0.0,0.0
+test_low_train_eq_1,"Test Poca Historia (train == 1, N=475)",475,random_theoretical,Azar Teórico (p=0.20),3,0.488,0.2,0.322667,0.0,0.0,0.0
+test_low_train_eq_1,"Test Poca Historia (train == 1, N=475)",475,random_theoretical,Azar Teórico (p=0.20),5,0.67232,0.2,0.364651,0.0,0.0,0.0
+test_low_train_eq_1,"Test Poca Historia (train == 1, N=475)",475,random_theoretical,Azar Teórico (p=0.20),10,0.892626,0.2,0.394719,0.0,0.0,0.0
+test_low_train_eq_1,"Test Poca Historia (train == 1, N=475)",475,random_theoretical,Azar Teórico (p=0.20),20,0.988471,0.2,0.401886,0.0,0.0,0.0
+test_low_train_eq_1,"Test Poca Historia (train == 1, N=475)",475,popularity,Popularidad,1,0.172632,0.172632,0.172632,-0.027368,-0.027368,-0.027368
+test_low_train_eq_1,"Test Poca Historia (train == 1, N=475)",475,popularity,Popularidad,3,0.585263,0.195789,0.343158,0.097263,-0.004211,0.020491
+test_low_train_eq_1,"Test Poca Historia (train == 1, N=475)",475,popularity,Popularidad,5,0.591579,0.191579,0.344526,-0.080741,-0.008421,-0.020125
+test_low_train_eq_1,"Test Poca Historia (train == 1, N=475)",475,popularity,Popularidad,10,0.997895,0.188,0.406451,0.105269,-0.012,0.011732
+test_low_train_eq_1,"Test Poca Historia (train == 1, N=475)",475,popularity,Popularidad,20,1.0,0.199263,0.406602,0.011529,-0.000737,0.004716
+test_low_train_eq_1,"Test Poca Historia (train == 1, N=475)",475,mf,MF (PyTorch),1,0.183158,0.183158,0.183158,-0.016842,-0.016842,-0.016842
+test_low_train_eq_1,"Test Poca Historia (train == 1, N=475)",475,mf,MF (PyTorch),3,0.446316,0.176842,0.292281,-0.041684,-0.023158,-0.030386
+test_low_train_eq_1,"Test Poca Historia (train == 1, N=475)",475,mf,MF (PyTorch),5,0.631579,0.188632,0.334491,-0.040741,-0.011368,-0.03016
+test_low_train_eq_1,"Test Poca Historia (train == 1, N=475)",475,mf,MF (PyTorch),10,0.854737,0.188,0.366192,-0.037889,-0.012,-0.028527
+test_low_train_eq_1,"Test Poca Historia (train == 1, N=475)",475,mf,MF (PyTorch),20,0.983158,0.197579,0.375841,-0.005313,-0.002421,-0.026045
+test_low_train_eq_1,"Test Poca Historia (train == 1, N=475)",475,two_tower,Two-Tower,1,0.202105,0.202105,0.202105,0.002105,0.002105,0.002105
+test_low_train_eq_1,"Test Poca Historia (train == 1, N=475)",475,two_tower,Two-Tower,3,0.322105,0.207719,0.252281,-0.165895,0.007719,-0.070386
+test_low_train_eq_1,"Test Poca Historia (train == 1, N=475)",475,two_tower,Two-Tower,5,0.387368,0.205053,0.266912,-0.284952,0.005053,-0.097739
+test_low_train_eq_1,"Test Poca Historia (train == 1, N=475)",475,two_tower,Two-Tower,10,0.492632,0.206526,0.28051,-0.399994,0.006526,-0.114209
+test_low_train_eq_1,"Test Poca Historia (train == 1, N=475)",475,two_tower,Two-Tower,20,0.637895,0.199263,0.290607,-0.350576,-0.000737,-0.111279
+test_high_train_ge_2,"Test Mayor Historia (train >= 2, N=131)",131,random_theoretical,Azar Teórico (p=0.20),1,0.2,0.2,0.2,0.0,0.0,0.0
+test_high_train_ge_2,"Test Mayor Historia (train >= 2, N=131)",131,random_theoretical,Azar Teórico (p=0.20),3,0.488,0.2,0.322667,0.0,0.0,0.0
+test_high_train_ge_2,"Test Mayor Historia (train >= 2, N=131)",131,random_theoretical,Azar Teórico (p=0.20),5,0.67232,0.2,0.364651,0.0,0.0,0.0
+test_high_train_ge_2,"Test Mayor Historia (train >= 2, N=131)",131,random_theoretical,Azar Teórico (p=0.20),10,0.892626,0.2,0.394719,0.0,0.0,0.0
+test_high_train_ge_2,"Test Mayor Historia (train >= 2, N=131)",131,random_theoretical,Azar Teórico (p=0.20),20,0.988471,0.2,0.401886,0.0,0.0,0.0
+test_high_train_ge_2,"Test Mayor Historia (train >= 2, N=131)",131,popularity,Popularidad,1,0.221374,0.221374,0.221374,0.021374,0.021374,0.021374
+test_high_train_ge_2,"Test Mayor Historia (train >= 2, N=131)",131,popularity,Popularidad,3,0.603053,0.203562,0.381679,0.115053,0.003562,0.059012
+test_high_train_ge_2,"Test Mayor Historia (train >= 2, N=131)",131,popularity,Popularidad,5,0.603053,0.2,0.381679,-0.069267,0.0,0.017028
+test_high_train_ge_2,"Test Mayor Historia (train >= 2, N=131)",131,popularity,Popularidad,10,1.0,0.200763,0.443112,0.107374,0.000763,0.048393
+test_high_train_ge_2,"Test Mayor Historia (train >= 2, N=131)",131,popularity,Popularidad,20,1.0,0.200382,0.443112,0.011529,0.000382,0.041226
+test_high_train_ge_2,"Test Mayor Historia (train >= 2, N=131)",131,mf,MF (PyTorch),1,0.183206,0.183206,0.183206,-0.016794,-0.016794,-0.016794
+test_high_train_ge_2,"Test Mayor Historia (train >= 2, N=131)",131,mf,MF (PyTorch),3,0.465649,0.183206,0.311705,-0.022351,-0.016794,-0.010962
+test_high_train_ge_2,"Test Mayor Historia (train >= 2, N=131)",131,mf,MF (PyTorch),5,0.70229,0.196947,0.364377,0.02997,-0.003053,-0.000274
+test_high_train_ge_2,"Test Mayor Historia (train >= 2, N=131)",131,mf,MF (PyTorch),10,0.923664,0.200763,0.395792,0.031038,0.000763,0.001073
+test_high_train_ge_2,"Test Mayor Historia (train >= 2, N=131)",131,mf,MF (PyTorch),20,0.992366,0.205725,0.401207,0.003895,0.005725,-0.000679
+test_high_train_ge_2,"Test Mayor Historia (train >= 2, N=131)",131,two_tower,Two-Tower,1,0.244275,0.244275,0.244275,0.044275,0.044275,0.044275
+test_high_train_ge_2,"Test Mayor Historia (train >= 2, N=131)",131,two_tower,Two-Tower,3,0.358779,0.203562,0.288804,-0.129221,0.003562,-0.033863
+test_high_train_ge_2,"Test Mayor Historia (train >= 2, N=131)",131,two_tower,Two-Tower,5,0.381679,0.20458,0.293766,-0.290641,0.00458,-0.070885
+test_high_train_ge_2,"Test Mayor Historia (train >= 2, N=131)",131,two_tower,Two-Tower,10,0.480916,0.20687,0.305762,-0.41171,0.00687,-0.088957
+test_high_train_ge_2,"Test Mayor Historia (train >= 2, N=131)",131,two_tower,Two-Tower,20,0.633588,0.20229,0.316376,-0.354883,0.00229,-0.08551
+cold_start_test,"Cold-Start Test (train == 0, N=60)",60,random_theoretical,Azar Teórico (p=0.20),1,0.2,0.2,0.2,0.0,0.0,0.0
+cold_start_test,"Cold-Start Test (train == 0, N=60)",60,random_theoretical,Azar Teórico (p=0.20),3,0.488,0.2,0.322667,0.0,0.0,0.0
+cold_start_test,"Cold-Start Test (train == 0, N=60)",60,random_theoretical,Azar Teórico (p=0.20),5,0.67232,0.2,0.364651,0.0,0.0,0.0
+cold_start_test,"Cold-Start Test (train == 0, N=60)",60,random_theoretical,Azar Teórico (p=0.20),10,0.892626,0.2,0.394719,0.0,0.0,0.0
+cold_start_test,"Cold-Start Test (train == 0, N=60)",60,random_theoretical,Azar Teórico (p=0.20),20,0.988471,0.2,0.401886,0.0,0.0,0.0
+cold_start_test,"Cold-Start Test (train == 0, N=60)",60,popularity_global,Popularidad Global,1,0.183333,0.183333,0.183333,-0.016667,-0.016667,-0.016667
+cold_start_test,"Cold-Start Test (train == 0, N=60)",60,popularity_global,Popularidad Global,3,0.633333,0.211111,0.363889,0.145333,0.011111,0.041222
+cold_start_test,"Cold-Start Test (train == 0, N=60)",60,popularity_global,Popularidad Global,5,0.633333,0.2,0.363889,-0.038987,0.0,-0.000762
+cold_start_test,"Cold-Start Test (train == 0, N=60)",60,popularity_global,Popularidad Global,10,1.0,0.186667,0.420238,0.107374,-0.013333,0.025519
+cold_start_test,"Cold-Start Test (train == 0, N=60)",60,popularity_global,Popularidad Global,20,1.0,0.195833,0.420238,0.011529,-0.004167,0.018352
+cold_start_test,"Cold-Start Test (train == 0, N=60)",60,pure_content_matching,Contenido Puro (Preferences=Type + Pop.),1,0.183333,0.183333,0.183333,-0.016667,-0.016667,-0.016667
+cold_start_test,"Cold-Start Test (train == 0, N=60)",60,pure_content_matching,Contenido Puro (Preferences=Type + Pop.),3,0.35,0.194444,0.247222,-0.138,-0.005556,-0.075445
+cold_start_test,"Cold-Start Test (train == 0, N=60)",60,pure_content_matching,Contenido Puro (Preferences=Type + Pop.),5,0.416667,0.19,0.260556,-0.255653,-0.01,-0.104095
+cold_start_test,"Cold-Start Test (train == 0, N=60)",60,pure_content_matching,Contenido Puro (Preferences=Type + Pop.),10,0.416667,0.21,0.260556,-0.475959,0.01,-0.134163
+cold_start_test,"Cold-Start Test (train == 0, N=60)",60,pure_content_matching,Contenido Puro (Preferences=Type + Pop.),20,0.416667,0.204167,0.260556,-0.571804,0.004167,-0.14133
+cold_start_test,"Cold-Start Test (train == 0, N=60)",60,two_tower_cold_start,Two-Tower Cold-Start (UserID Emb = 0),1,0.233333,0.233333,0.233333,0.033333,0.033333,0.033333
+cold_start_test,"Cold-Start Test (train == 0, N=60)",60,two_tower_cold_start,Two-Tower Cold-Start (UserID Emb = 0),3,0.416667,0.238889,0.313889,-0.071333,0.038889,-0.008778
+cold_start_test,"Cold-Start Test (train == 0, N=60)",60,two_tower_cold_start,Two-Tower Cold-Start (UserID Emb = 0),5,0.533333,0.223333,0.342222,-0.138987,0.023333,-0.022429
+cold_start_test,"Cold-Start Test (train == 0, N=60)",60,two_tower_cold_start,Two-Tower Cold-Start (UserID Emb = 0),10,0.766667,0.211667,0.37295,-0.125959,0.011667,-0.021769
+cold_start_test,"Cold-Start Test (train == 0, N=60)",60,two_tower_cold_start,Two-Tower Cold-Start (UserID Emb = 0),20,0.916667,0.201667,0.383478,-0.071804,0.001667,-0.018408
+cold_start_test,"Cold-Start Test (train == 0, N=60)",60,hybrid_content_two_tower,Híbrido (Filtro Contenido + Two-Tower),1,0.25,0.25,0.25,0.05,0.05,0.05
+cold_start_test,"Cold-Start Test (train == 0, N=60)",60,hybrid_content_two_tower,Híbrido (Filtro Contenido + Two-Tower),3,0.3,0.211111,0.275,-0.188,0.011111,-0.047667
+cold_start_test,"Cold-Start Test (train == 0, N=60)",60,hybrid_content_two_tower,Híbrido (Filtro Contenido + Two-Tower),5,0.35,0.213333,0.2875,-0.32232,0.013333,-0.077151
+cold_start_test,"Cold-Start Test (train == 0, N=60)",60,hybrid_content_two_tower,Híbrido (Filtro Contenido + Two-Tower),10,0.35,0.205,0.2875,-0.542626,0.005,-0.107219
+cold_start_test,"Cold-Start Test (train == 0, N=60)",60,hybrid_content_two_tower,Híbrido (Filtro Contenido + Two-Tower),20,0.416667,0.21,0.293308,-0.571804,0.01,-0.108578

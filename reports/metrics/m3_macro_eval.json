@@ -1,0 +1,845 @@
+{
+  "generated_at_utc": "2026-11-29T18:48:26.113038+00:00",
+  "module": "m3",
+  "experiment": "macro_destination_evaluation",
+  "protocol": {
+    "catalog_items": 1000,
+    "n_macro_destinations": 5,
+    "clones_per_macro_destination": 200,
+    "mask_seen_train_items": true,
+    "k_values": [
+      1,
+      3,
+      5,
+      10,
+      20
+    ]
+  },
+  "macro_destinations_catalog": [
+    {
+      "macro_id": 0,
+      "name": "Leh Ladakh",
+      "type": "Adventure",
+      "state": "Jammu and Kashmir",
+      "clone_count": 200
+    },
+    {
+      "macro_id": 1,
+      "name": "Taj Mahal",
+      "type": "Historical",
+      "state": "Uttar Pradesh",
+      "clone_count": 200
+    },
+    {
+      "macro_id": 2,
+      "name": "Goa Beaches",
+      "type": "Beach",
+      "state": "Goa",
+      "clone_count": 200
+    },
+    {
+      "macro_id": 3,
+      "name": "Jaipur City",
+      "type": "City",
+      "state": "Rajasthan",
+      "clone_count": 200
+    },
+    {
+      "macro_id": 4,
+      "name": "Kerala Backwaters",
+      "type": "Nature",
+      "state": "Kerala",
+      "clone_count": 200
+    }
+  ],
+  "theoretical_random_baseline": {
+    "p_single_draw": 0.2,
+    "n_macro_classes": 5,
+    "by_k": {
+      "1": {
+        "macro_hit_rate": 0.2,
+        "macro_precision": 0.2,
+        "macro_mrr": 0.2
+      },
+      "3": {
+        "macro_hit_rate": 0.488,
+        "macro_precision": 0.2,
+        "macro_mrr": 0.322667
+      },
+      "5": {
+        "macro_hit_rate": 0.67232,
+        "macro_precision": 0.2,
+        "macro_mrr": 0.364651
+      },
+      "10": {
+        "macro_hit_rate": 0.892626,
+        "macro_precision": 0.2,
+        "macro_mrr": 0.394719
+      },
+      "20": {
+        "macro_hit_rate": 0.988471,
+        "macro_precision": 0.2,
+        "macro_mrr": 0.401886
+      }
+    },
+    "flat": {
+      "macro_hit_rate@1": 0.2,
+      "macro_precision@1": 0.2,
+      "macro_mrr@1": 0.2,
+      "macro_hit_rate@3": 0.488,
+      "macro_precision@3": 0.2,
+      "macro_mrr@3": 0.322667,
+      "macro_hit_rate@5": 0.67232,
+      "macro_precision@5": 0.2,
+      "macro_mrr@5": 0.364651,
+      "macro_hit_rate@10": 0.892626,
+      "macro_precision@10": 0.2,
+      "macro_mrr@10": 0.394719,
+      "macro_hit_rate@20": 0.988471,
+      "macro_precision@20": 0.2,
+      "macro_mrr@20": 0.401886
+    }
+  },
+  "subsets": {
+    "test_overall": {
+      "subset_label": "Test Global (N=606)",
+      "n_users": 606,
+      "models": {
+        "popularity": {
+          "label": "Popularidad",
+          "metrics": {
+            "n_users": 606,
+            "by_k": {
+              "1": {
+                "macro_hit_rate": 0.183168,
+                "macro_precision": 0.183168,
+                "macro_mrr": 0.183168,
+                "unique_macro_destinations_recommended": 3
+              },
+              "3": {
+                "macro_hit_rate": 0.589109,
+                "macro_precision": 0.19747,
+                "macro_mrr": 0.351485,
+                "unique_macro_destinations_recommended": 3
+              },
+              "5": {
+                "macro_hit_rate": 0.594059,
+                "macro_precision": 0.193399,
+                "macro_mrr": 0.352558,
+                "unique_macro_destinations_recommended": 5
+              },
+              "10": {
+                "macro_hit_rate": 0.99835,
+                "macro_precision": 0.190759,
+                "macro_mrr": 0.414376,
+                "unique_macro_destinations_recommended": 5
+              },
+              "20": {
+                "macro_hit_rate": 1.0,
+                "macro_precision": 0.199505,
+                "macro_mrr": 0.414494,
+                "unique_macro_destinations_recommended": 5
+              }
+            },
+            "flat": {
+              "macro_hit_rate@1": 0.183168,
+              "macro_precision@1": 0.183168,
+              "macro_mrr@1": 0.183168,
+              "macro_hit_rate@3": 0.589109,
+              "macro_precision@3": 0.19747,
+              "macro_mrr@3": 0.351485,
+              "macro_hit_rate@5": 0.594059,
+              "macro_precision@5": 0.193399,
+              "macro_mrr@5": 0.352558,
+              "macro_hit_rate@10": 0.99835,
+              "macro_precision@10": 0.190759,
+              "macro_mrr@10": 0.414376,
+              "macro_hit_rate@20": 1.0,
+              "macro_precision@20": 0.199505,
+              "macro_mrr@20": 0.414494
+            }
+          }
+        },
+        "mf": {
+          "label": "MF (PyTorch)",
+          "metrics": {
+            "n_users": 606,
+            "by_k": {
+              "1": {
+                "macro_hit_rate": 0.183168,
+                "macro_precision": 0.183168,
+                "macro_mrr": 0.183168,
+                "unique_macro_destinations_recommended": 5
+              },
+              "3": {
+                "macro_hit_rate": 0.450495,
+                "macro_precision": 0.178218,
+                "macro_mrr": 0.29648,
+                "unique_macro_destinations_recommended": 5
+              },
+              "5": {
+                "macro_hit_rate": 0.646865,
+                "macro_precision": 0.190429,
+                "macro_mrr": 0.340952,
+                "unique_macro_destinations_recommended": 5
+              },
+              "10": {
+                "macro_hit_rate": 0.869637,
+                "macro_precision": 0.190759,
+                "macro_mrr": 0.372591,
+                "unique_macro_destinations_recommended": 5
+              },
+              "20": {
+                "macro_hit_rate": 0.985149,
+                "macro_precision": 0.19934,
+                "macro_mrr": 0.381324,
+                "unique_macro_destinations_recommended": 5
+              }
+            },
+            "flat": {
+              "macro_hit_rate@1": 0.183168,
+              "macro_precision@1": 0.183168,
+              "macro_mrr@1": 0.183168,
+              "macro_hit_rate@3": 0.450495,
+              "macro_precision@3": 0.178218,
+              "macro_mrr@3": 0.29648,
+              "macro_hit_rate@5": 0.646865,
+              "macro_precision@5": 0.190429,
+              "macro_mrr@5": 0.340952,
+              "macro_hit_rate@10": 0.869637,
+              "macro_precision@10": 0.190759,
+              "macro_mrr@10": 0.372591,
+              "macro_hit_rate@20": 0.985149,
+              "macro_precision@20": 0.19934,
+              "macro_mrr@20": 0.381324
+            }
+          }
+        },
+        "two_tower": {
+          "label": "Two-Tower",
+          "metrics": {
+            "n_users": 606,
+            "by_k": {
+              "1": {
+                "macro_hit_rate": 0.211221,
+                "macro_precision": 0.211221,
+                "macro_mrr": 0.211221,
+                "unique_macro_destinations_recommended": 5
+              },
+              "3": {
+                "macro_hit_rate": 0.330033,
+                "macro_precision": 0.206821,
+                "macro_mrr": 0.260176,
+                "unique_macro_destinations_recommended": 5
+              },
+              "5": {
+                "macro_hit_rate": 0.386139,
+                "macro_precision": 0.20495,
+                "macro_mrr": 0.272717,
+                "unique_macro_destinations_recommended": 5
+              },
+              "10": {
+                "macro_hit_rate": 0.490099,
+                "macro_precision": 0.206601,
+                "macro_mrr": 0.285969,
+                "unique_macro_destinations_recommended": 5
+              },
+              "20": {
+                "macro_hit_rate": 0.636964,
+                "macro_precision": 0.199917,
+                "macro_mrr": 0.296178,
+                "unique_macro_destinations_recommended": 5
+              }
+            },
+            "flat": {
+              "macro_hit_rate@1": 0.211221,
+              "macro_precision@1": 0.211221,
+              "macro_mrr@1": 0.211221,
+              "macro_hit_rate@3": 0.330033,
+              "macro_precision@3": 0.206821,
+              "macro_mrr@3": 0.260176,
+              "macro_hit_rate@5": 0.386139,
+              "macro_precision@5": 0.20495,
+              "macro_mrr@5": 0.272717,
+              "macro_hit_rate@10": 0.490099,
+              "macro_precision@10": 0.206601,
+              "macro_mrr@10": 0.285969,
+              "macro_hit_rate@20": 0.636964,
+              "macro_precision@20": 0.199917,
+              "macro_mrr@20": 0.296178
+            }
+          }
+        }
+      }
+    },
+    "test_low_train_eq_1": {
+      "subset_label": "Test Poca Historia (train == 1, N=475)",
+      "n_users": 475,
+      "models": {
+        "popularity": {
+          "label": "Popularidad",
+          "metrics": {
+            "n_users": 475,
+            "by_k": {
+              "1": {
+                "macro_hit_rate": 0.172632,
+                "macro_precision": 0.172632,
+                "macro_mrr": 0.172632,
+                "unique_macro_destinations_recommended": 2
+              },
+              "3": {
+                "macro_hit_rate": 0.585263,
+                "macro_precision": 0.195789,
+                "macro_mrr": 0.343158,
+                "unique_macro_destinations_recommended": 3
+              },
+              "5": {
+                "macro_hit_rate": 0.591579,
+                "macro_precision": 0.191579,
+                "macro_mrr": 0.344526,
+                "unique_macro_destinations_recommended": 4
+              },
+              "10": {
+                "macro_hit_rate": 0.997895,
+                "macro_precision": 0.188,
+                "macro_mrr": 0.406451,
+                "unique_macro_destinations_recommended": 5
+              },
+              "20": {
+                "macro_hit_rate": 1.0,
+                "macro_precision": 0.199263,
+                "macro_mrr": 0.406602,
+                "unique_macro_destinations_recommended": 5
+              }
+            },
+            "flat": {
+              "macro_hit_rate@1": 0.172632,
+              "macro_precision@1": 0.172632,
+              "macro_mrr@1": 0.172632,
+              "macro_hit_rate@3": 0.585263,
+              "macro_precision@3": 0.195789,
+              "macro_mrr@3": 0.343158,
+              "macro_hit_rate@5": 0.591579,
+              "macro_precision@5": 0.191579,
+              "macro_mrr@5": 0.344526,
+              "macro_hit_rate@10": 0.997895,
+              "macro_precision@10": 0.188,
+              "macro_mrr@10": 0.406451,
+              "macro_hit_rate@20": 1.0,
+              "macro_precision@20": 0.199263,
+              "macro_mrr@20": 0.406602
+            }
+          }
+        },
+        "mf": {
+          "label": "MF (PyTorch)",
+          "metrics": {
+            "n_users": 475,
+            "by_k": {
+              "1": {
+                "macro_hit_rate": 0.183158,
+                "macro_precision": 0.183158,
+                "macro_mrr": 0.183158,
+                "unique_macro_destinations_recommended": 5
+              },
+              "3": {
+                "macro_hit_rate": 0.446316,
+                "macro_precision": 0.176842,
+                "macro_mrr": 0.292281,
+                "unique_macro_destinations_recommended": 5
+              },
+              "5": {
+                "macro_hit_rate": 0.631579,
+                "macro_precision": 0.188632,
+                "macro_mrr": 0.334491,
+                "unique_macro_destinations_recommended": 5
+              },
+              "10": {
+                "macro_hit_rate": 0.854737,
+                "macro_precision": 0.188,
+                "macro_mrr": 0.366192,
+                "unique_macro_destinations_recommended": 5
+              },
+              "20": {
+                "macro_hit_rate": 0.983158,
+                "macro_precision": 0.197579,
+                "macro_mrr": 0.375841,
+                "unique_macro_destinations_recommended": 5
+              }
+            },
+            "flat": {
+              "macro_hit_rate@1": 0.183158,
+              "macro_precision@1": 0.183158,
+              "macro_mrr@1": 0.183158,
+              "macro_hit_rate@3": 0.446316,
+              "macro_precision@3": 0.176842,
+              "macro_mrr@3": 0.292281,
+              "macro_hit_rate@5": 0.631579,
+              "macro_precision@5": 0.188632,
+              "macro_mrr@5": 0.334491,
+              "macro_hit_rate@10": 0.854737,
+              "macro_precision@10": 0.188,
+              "macro_mrr@10": 0.366192,
+              "macro_hit_rate@20": 0.983158,
+              "macro_precision@20": 0.197579,
+              "macro_mrr@20": 0.375841
+            }
+          }
+        },
+        "two_tower": {
+          "label": "Two-Tower",
+          "metrics": {
+            "n_users": 475,
+            "by_k": {
+              "1": {
+                "macro_hit_rate": 0.202105,
+                "macro_precision": 0.202105,
+                "macro_mrr": 0.202105,
+                "unique_macro_destinations_recommended": 5
+              },
+              "3": {
+                "macro_hit_rate": 0.322105,
+                "macro_precision": 0.207719,
+                "macro_mrr": 0.252281,
+                "unique_macro_destinations_recommended": 5
+              },
+              "5": {
+                "macro_hit_rate": 0.387368,
+                "macro_precision": 0.205053,
+                "macro_mrr": 0.266912,
+                "unique_macro_destinations_recommended": 5
+              },
+              "10": {
+                "macro_hit_rate": 0.492632,
+                "macro_precision": 0.206526,
+                "macro_mrr": 0.28051,
+                "unique_macro_destinations_recommended": 5
+              },
+              "20": {
+                "macro_hit_rate": 0.637895,
+                "macro_precision": 0.199263,
+                "macro_mrr": 0.290607,
+                "unique_macro_destinations_recommended": 5
+              }
+            },
+            "flat": {
+              "macro_hit_rate@1": 0.202105,
+              "macro_precision@1": 0.202105,
+              "macro_mrr@1": 0.202105,
+              "macro_hit_rate@3": 0.322105,
+              "macro_precision@3": 0.207719,
+              "macro_mrr@3": 0.252281,
+              "macro_hit_rate@5": 0.387368,
+              "macro_precision@5": 0.205053,
+              "macro_mrr@5": 0.266912,
+              "macro_hit_rate@10": 0.492632,
+              "macro_precision@10": 0.206526,
+              "macro_mrr@10": 0.28051,
+              "macro_hit_rate@20": 0.637895,
+              "macro_precision@20": 0.199263,
+              "macro_mrr@20": 0.290607
+            }
+          }
+        }
+      }
+    },
+    "test_high_train_ge_2": {
+      "subset_label": "Test Mayor Historia (train >= 2, N=131)",
+      "n_users": 131,
+      "models": {
+        "popularity": {
+          "label": "Popularidad",
+          "metrics": {
+            "n_users": 131,
+            "by_k": {
+              "1": {
+                "macro_hit_rate": 0.221374,
+                "macro_precision": 0.221374,
+                "macro_mrr": 0.221374,
+                "unique_macro_destinations_recommended": 3
+              },
+              "3": {
+                "macro_hit_rate": 0.603053,
+                "macro_precision": 0.203562,
+                "macro_mrr": 0.381679,
+                "unique_macro_destinations_recommended": 3
+              },
+              "5": {
+                "macro_hit_rate": 0.603053,
+                "macro_precision": 0.2,
+                "macro_mrr": 0.381679,
+                "unique_macro_destinations_recommended": 5
+              },
+              "10": {
+                "macro_hit_rate": 1.0,
+                "macro_precision": 0.200763,
+                "macro_mrr": 0.443112,
+                "unique_macro_destinations_recommended": 5
+              },
+              "20": {
+                "macro_hit_rate": 1.0,
+                "macro_precision": 0.200382,
+                "macro_mrr": 0.443112,
+                "unique_macro_destinations_recommended": 5
+              }
+            },
+            "flat": {
+              "macro_hit_rate@1": 0.221374,
+              "macro_precision@1": 0.221374,
+              "macro_mrr@1": 0.221374,
+              "macro_hit_rate@3": 0.603053,
+              "macro_precision@3": 0.203562,
+              "macro_mrr@3": 0.381679,
+              "macro_hit_rate@5": 0.603053,
+              "macro_precision@5": 0.2,
+              "macro_mrr@5": 0.381679,
+              "macro_hit_rate@10": 1.0,
+              "macro_precision@10": 0.200763,
+              "macro_mrr@10": 0.443112,
+              "macro_hit_rate@20": 1.0,
+              "macro_precision@20": 0.200382,
+              "macro_mrr@20": 0.443112
+            }
+          }
+        },
+        "mf": {
+          "label": "MF (PyTorch)",
+          "metrics": {
+            "n_users": 131,
+            "by_k": {
+              "1": {
+                "macro_hit_rate": 0.183206,
+                "macro_precision": 0.183206,
+                "macro_mrr": 0.183206,
+                "unique_macro_destinations_recommended": 5
+              },
+              "3": {
+                "macro_hit_rate": 0.465649,
+                "macro_precision": 0.183206,
+                "macro_mrr": 0.311705,
+                "unique_macro_destinations_recommended": 5
+              },
+              "5": {
+                "macro_hit_rate": 0.70229,
+                "macro_precision": 0.196947,
+                "macro_mrr": 0.364377,
+                "unique_macro_destinations_recommended": 5
+              },
+              "10": {
+                "macro_hit_rate": 0.923664,
+                "macro_precision": 0.200763,
+                "macro_mrr": 0.395792,
+                "unique_macro_destinations_recommended": 5
+              },
+              "20": {
+                "macro_hit_rate": 0.992366,
+                "macro_precision": 0.205725,
+                "macro_mrr": 0.401207,
+                "unique_macro_destinations_recommended": 5
+              }
+            },
+            "flat": {
+              "macro_hit_rate@1": 0.183206,
+              "macro_precision@1": 0.183206,
+              "macro_mrr@1": 0.183206,
+              "macro_hit_rate@3": 0.465649,
+              "macro_precision@3": 0.183206,
+              "macro_mrr@3": 0.311705,
+              "macro_hit_rate@5": 0.70229,
+              "macro_precision@5": 0.196947,
+              "macro_mrr@5": 0.364377,
+              "macro_hit_rate@10": 0.923664,
+              "macro_precision@10": 0.200763,
+              "macro_mrr@10": 0.395792,
+              "macro_hit_rate@20": 0.992366,
+              "macro_precision@20": 0.205725,
+              "macro_mrr@20": 0.401207
+            }
+          }
+        },
+        "two_tower": {
+          "label": "Two-Tower",
+          "metrics": {
+            "n_users": 131,
+            "by_k": {
+              "1": {
+                "macro_hit_rate": 0.244275,
+                "macro_precision": 0.244275,
+                "macro_mrr": 0.244275,
+                "unique_macro_destinations_recommended": 5
+              },
+              "3": {
+                "macro_hit_rate": 0.358779,
+                "macro_precision": 0.203562,
+                "macro_mrr": 0.288804,
+                "unique_macro_destinations_recommended": 5
+              },
+              "5": {
+                "macro_hit_rate": 0.381679,
+                "macro_precision": 0.20458,
+                "macro_mrr": 0.293766,
+                "unique_macro_destinations_recommended": 5
+              },
+              "10": {
+                "macro_hit_rate": 0.480916,
+                "macro_precision": 0.20687,
+                "macro_mrr": 0.305762,
+                "unique_macro_destinations_recommended": 5
+              },
+              "20": {
+                "macro_hit_rate": 0.633588,
+                "macro_precision": 0.20229,
+                "macro_mrr": 0.316376,
+                "unique_macro_destinations_recommended": 5
+              }
+            },
+            "flat": {
+              "macro_hit_rate@1": 0.244275,
+              "macro_precision@1": 0.244275,
+              "macro_mrr@1": 0.244275,
+              "macro_hit_rate@3": 0.358779,
+              "macro_precision@3": 0.203562,
+              "macro_mrr@3": 0.288804,
+              "macro_hit_rate@5": 0.381679,
+              "macro_precision@5": 0.20458,
+              "macro_mrr@5": 0.293766,
+              "macro_hit_rate@10": 0.480916,
+              "macro_precision@10": 0.20687,
+              "macro_mrr@10": 0.305762,
+              "macro_hit_rate@20": 0.633588,
+              "macro_precision@20": 0.20229,
+              "macro_mrr@20": 0.316376
+            }
+          }
+        }
+      }
+    },
+    "cold_start_test": {
+      "subset_label": "Cold-Start Test (train == 0, N=60)",
+      "n_users": 60,
+      "models": {
+        "popularity_global": {
+          "label": "Popularidad Global",
+          "metrics": {
+            "n_users": 60,
+            "by_k": {
+              "1": {
+                "macro_hit_rate": 0.183333,
+                "macro_precision": 0.183333,
+                "macro_mrr": 0.183333,
+                "unique_macro_destinations_recommended": 1
+              },
+              "3": {
+                "macro_hit_rate": 0.633333,
+                "macro_precision": 0.211111,
+                "macro_mrr": 0.363889,
+                "unique_macro_destinations_recommended": 3
+              },
+              "5": {
+                "macro_hit_rate": 0.633333,
+                "macro_precision": 0.2,
+                "macro_mrr": 0.363889,
+                "unique_macro_destinations_recommended": 3
+              },
+              "10": {
+                "macro_hit_rate": 1.0,
+                "macro_precision": 0.186667,
+                "macro_mrr": 0.420238,
+                "unique_macro_destinations_recommended": 5
+              },
+              "20": {
+                "macro_hit_rate": 1.0,
+                "macro_precision": 0.195833,
+                "macro_mrr": 0.420238,
+                "unique_macro_destinations_recommended": 5
+              }
+            },
+            "flat": {
+              "macro_hit_rate@1": 0.183333,
+              "macro_precision@1": 0.183333,
+              "macro_mrr@1": 0.183333,
+              "macro_hit_rate@3": 0.633333,
+              "macro_precision@3": 0.211111,
+              "macro_mrr@3": 0.363889,
+              "macro_hit_rate@5": 0.633333,
+              "macro_precision@5": 0.2,
+              "macro_mrr@5": 0.363889,
+              "macro_hit_rate@10": 1.0,
+              "macro_precision@10": 0.186667,
+              "macro_mrr@10": 0.420238,
+              "macro_hit_rate@20": 1.0,
+              "macro_precision@20": 0.195833,
+              "macro_mrr@20": 0.420238
+            }
+          }
+        },
+        "pure_content_matching": {
+          "label": "Contenido Puro (Preferences=Type + Pop.)",
+          "metrics": {
+            "n_users": 60,
+            "by_k": {
+              "1": {
+                "macro_hit_rate": 0.183333,
+                "macro_precision": 0.183333,
+                "macro_mrr": 0.183333,
+                "unique_macro_destinations_recommended": 3
+              },
+              "3": {
+                "macro_hit_rate": 0.35,
+                "macro_precision": 0.194444,
+                "macro_mrr": 0.247222,
+                "unique_macro_destinations_recommended": 5
+              },
+              "5": {
+                "macro_hit_rate": 0.416667,
+                "macro_precision": 0.19,
+                "macro_mrr": 0.260556,
+                "unique_macro_destinations_recommended": 5
+              },
+              "10": {
+                "macro_hit_rate": 0.416667,
+                "macro_precision": 0.21,
+                "macro_mrr": 0.260556,
+                "unique_macro_destinations_recommended": 5
+              },
+              "20": {
+                "macro_hit_rate": 0.416667,
+                "macro_precision": 0.204167,
+                "macro_mrr": 0.260556,
+                "unique_macro_destinations_recommended": 5
+              }
+            },
+            "flat": {
+              "macro_hit_rate@1": 0.183333,
+              "macro_precision@1": 0.183333,
+              "macro_mrr@1": 0.183333,
+              "macro_hit_rate@3": 0.35,
+              "macro_precision@3": 0.194444,
+              "macro_mrr@3": 0.247222,
+              "macro_hit_rate@5": 0.416667,
+              "macro_precision@5": 0.19,
+              "macro_mrr@5": 0.260556,
+              "macro_hit_rate@10": 0.416667,
+              "macro_precision@10": 0.21,
+              "macro_mrr@10": 0.260556,
+              "macro_hit_rate@20": 0.416667,
+              "macro_precision@20": 0.204167,
+              "macro_mrr@20": 0.260556
+            }
+          }
+        },
+        "two_tower_cold_start": {
+          "label": "Two-Tower Cold-Start (UserID Emb = 0)",
+          "metrics": {
+            "n_users": 60,
+            "by_k": {
+              "1": {
+                "macro_hit_rate": 0.233333,
+                "macro_precision": 0.233333,
+                "macro_mrr": 0.233333,
+                "unique_macro_destinations_recommended": 5
+              },
+              "3": {
+                "macro_hit_rate": 0.416667,
+                "macro_precision": 0.238889,
+                "macro_mrr": 0.313889,
+                "unique_macro_destinations_recommended": 5
+              },
+              "5": {
+                "macro_hit_rate": 0.533333,
+                "macro_precision": 0.223333,
+                "macro_mrr": 0.342222,
+                "unique_macro_destinations_recommended": 5
+              },
+              "10": {
+                "macro_hit_rate": 0.766667,
+                "macro_precision": 0.211667,
+                "macro_mrr": 0.37295,
+                "unique_macro_destinations_recommended": 5
+              },
+              "20": {
+                "macro_hit_rate": 0.916667,
+                "macro_precision": 0.201667,
+                "macro_mrr": 0.383478,
+                "unique_macro_destinations_recommended": 5
+              }
+            },
+            "flat": {
+              "macro_hit_rate@1": 0.233333,
+              "macro_precision@1": 0.233333,
+              "macro_mrr@1": 0.233333,
+              "macro_hit_rate@3": 0.416667,
+              "macro_precision@3": 0.238889,
+              "macro_mrr@3": 0.313889,
+              "macro_hit_rate@5": 0.533333,
+              "macro_precision@5": 0.223333,
+              "macro_mrr@5": 0.342222,
+              "macro_hit_rate@10": 0.766667,
+              "macro_precision@10": 0.211667,
+              "macro_mrr@10": 0.37295,
+              "macro_hit_rate@20": 0.916667,
+              "macro_precision@20": 0.201667,
+              "macro_mrr@20": 0.383478
+            }
+          }
+        },
+        "hybrid_content_two_tower": {
+          "label": "Híbrido (Filtro Contenido + Two-Tower)",
+          "metrics": {
+            "n_users": 60,
+            "by_k": {
+              "1": {
+                "macro_hit_rate": 0.25,
+                "macro_precision": 0.25,
+                "macro_mrr": 0.25,
+                "unique_macro_destinations_recommended": 5
+              },
+              "3": {
+                "macro_hit_rate": 0.3,
+                "macro_precision": 0.211111,
+                "macro_mrr": 0.275,
+                "unique_macro_destinations_recommended": 5
+              },
+              "5": {
+                "macro_hit_rate": 0.35,
+                "macro_precision": 0.213333,
+                "macro_mrr": 0.2875,
+                "unique_macro_destinations_recommended": 5
+              },
+              "10": {
+                "macro_hit_rate": 0.35,
+                "macro_precision": 0.205,
+                "macro_mrr": 0.2875,
+                "unique_macro_destinations_recommended": 5
+              },
+              "20": {
+                "macro_hit_rate": 0.416667,
+                "macro_precision": 0.21,
+                "macro_mrr": 0.293308,
+                "unique_macro_destinations_recommended": 5
+              }
+            },
+            "flat": {
+              "macro_hit_rate@1": 0.25,
+              "macro_precision@1": 0.25,
+              "macro_mrr@1": 0.25,
+              "macro_hit_rate@3": 0.3,
+              "macro_precision@3": 0.211111,
+              "macro_mrr@3": 0.275,
+              "macro_hit_rate@5": 0.35,
+              "macro_precision@5": 0.213333,
+              "macro_mrr@5": 0.2875,
+              "macro_hit_rate@10": 0.35,
+              "macro_precision@10": 0.205,
+              "macro_mrr@10": 0.2875,
+              "macro_hit_rate@20": 0.416667,
+              "macro_precision@20": 0.21,
+              "macro_mrr@20": 0.293308
+            }
+          }
+        }
+      }
+    }
+  },
+  "flat_rows_count": 85
+}

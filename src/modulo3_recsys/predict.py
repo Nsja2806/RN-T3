@@ -186,6 +186,7 @@ def load_precomputed_reports(config: Optional[Dict[str, Any]] = None) -> Dict[st
         "eval30": "eval30_json",
         "metrics": "metrics_file",
         "ablation": "ablation_unification_json",
+        "macro": "macro_eval_json",
         "business": "business_summary_file",
     }
     loaded: Dict[str, Any] = {}

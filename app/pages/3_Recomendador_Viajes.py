@@ -427,19 +427,27 @@ def render_page() -> None:
                 "fig_embeddings_2d",
                 "Figura 07 — Proyección t-SNE 2D de los Embeddings de 1,000 Destinos (Two-Tower)",
             ),
+            (
+                "fig_ablation_unification",
+                "Figura 08 — Estudio de Ablación: Impacto de Unificar UserHistory y Reviews (30 semillas)",
+            ),
+            (
+                "fig_macro_destination",
+                "Figura 09 — Evaluación a Nivel de Macro-Destino (5 Categorías Base) frente a Azar Teórico",
+            ),
         ]
         for f_key, f_caption in fig_specs:
-            f_path = resolve_path(paths_cfg[f_key])
-            if f_path.exists():
-                st.image(str(f_path), caption=f_caption, width="stretch")
+            if f_key in paths_cfg:
+                f_path = resolve_path(paths_cfg[f_key])
+                if f_path.exists():
+                    st.image(str(f_path), caption=f_caption, width="stretch")
 
-        with st.expander("🔬 Ver figuras adicionales de EDA, HPO, Curvas, 30 Semillas y Ablación"):
+        with st.expander("🔬 Ver figuras adicionales de EDA, HPO, Curvas y 30 Semillas"):
             extra_specs = [
                 ("fig_long_tail", "Figura 01 — Dispersión de la Matriz y Cola Corta Sintética"),
                 ("fig_hpo", "Figura 02 — Búsqueda de Hiperparámetros en Validación (12 configs/modelo)"),
                 ("fig_learning_curves", "Figura 03 — Curvas de Aprendizaje (BCE y NDCG@5)"),
                 ("fig_eval30", "Figura 04 — Distribución en 30 Semillas Independientes"),
-                ("fig_ablation_unification", "Figura 08 — Estudio de Ablación de Unificación"),
             ]
             for f_key, f_caption in extra_specs:
                 if f_key in paths_cfg:

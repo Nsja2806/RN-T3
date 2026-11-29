@@ -50,6 +50,8 @@ paths:
   eval30_json: "reports/metrics/m3_eval30.json"
   ablation_unification_json: "reports/metrics/m3_ablation_unification.json"
   ablation_unification_csv: "reports/metrics/m3_ablation_unification.csv"
+  macro_eval_json: "reports/metrics/m3_macro_eval.json"
+  macro_eval_csv: "reports/metrics/m3_macro_eval.csv"
 
   fig_long_tail: "reports/figures/m3/fig_m3_01_cola_larga.png"
   fig_hpo: "reports/figures/m3/fig_m3_02_hpo.png"
@@ -59,6 +61,7 @@ paths:
   fig_coverage_concentration: "reports/figures/m3/fig_m3_06_cobertura_concentracion.png"
   fig_embeddings_2d: "reports/figures/m3/fig_m3_07_embeddings_2d.png"
   fig_ablation_unification: "reports/figures/m3/fig_m3_08_ablacion_unificacion.png"
+  fig_macro_destination: "reports/figures/m3/fig_m3_09_macro_destino.png"
 
 data:
   user_col: "UserID"

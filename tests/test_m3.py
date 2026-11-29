@@ -176,6 +176,8 @@ def test_all_artifacts_figures_and_streamlit_page_exist(m3_config):
         "eval30_json",
         "ablation_unification_json",
         "ablation_unification_csv",
+        "macro_eval_json",
+        "macro_eval_csv",
         "business_summary_file",
         "fig_long_tail",
         "fig_hpo",
@@ -185,6 +187,7 @@ def test_all_artifacts_figures_and_streamlit_page_exist(m3_config):
         "fig_coverage_concentration",
         "fig_embeddings_2d",
         "fig_ablation_unification",
+        "fig_macro_destination",
     ]
     for key in required_path_keys:
         p = resolve_path(paths_cfg[key])
