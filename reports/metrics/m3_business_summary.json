@@ -1,0 +1,1229 @@
+{
+  "generated_at_utc": "2026-11-29T17:53:45.683874+00:00",
+  "module": "m3",
+  "figures_generated": [
+    "reports/figures/m3/fig_m3_05_metricas_vs_k.png",
+    "reports/figures/m3/fig_m3_06_cobertura_concentracion.png",
+    "reports/figures/m3/fig_m3_07_embeddings_2d.png"
+  ],
+  "q1_cold_start_new_users": {
+    "n_cold_start_users": 60,
+    "train_interactions_per_user": 0,
+    "strategies": {
+      "popularity_global": {
+        "label": "Popularidad Global",
+        "precision@5": 0.003333,
+        "recall@5": 0.016667,
+        "ndcg@5": 0.016667,
+        "coverage@5": 0.005,
+        "unique_items_recommended@5": 5,
+        "gini@5": 0.995996,
+        "preference_category_match_rate@5": 0.4633,
+        "by_k": {
+          "1": {
+            "precision": 0.016667,
+            "recall": 0.016667,
+            "ndcg": 0.016667,
+            "coverage": 0.001,
+            "unique_items_recommended": 1,
+            "gini": 1.0
+          },
+          "3": {
+            "precision": 0.005556,
+            "recall": 0.016667,
+            "ndcg": 0.016667,
+            "coverage": 0.003,
+            "unique_items_recommended": 3,
+            "gini": 0.997998
+          },
+          "5": {
+            "precision": 0.003333,
+            "recall": 0.016667,
+            "ndcg": 0.016667,
+            "coverage": 0.005,
+            "unique_items_recommended": 5,
+            "gini": 0.995996
+          },
+          "10": {
+            "precision": 0.001667,
+            "recall": 0.016667,
+            "ndcg": 0.016667,
+            "coverage": 0.01,
+            "unique_items_recommended": 10,
+            "gini": 0.990991
+          },
+          "20": {
+            "precision": 0.000833,
+            "recall": 0.016667,
+            "ndcg": 0.016667,
+            "coverage": 0.02,
+            "unique_items_recommended": 20,
+            "gini": 0.980981
+          }
+        }
+      },
+      "pure_content_matching": {
+        "label": "Contenido Puro (Preferences=Type + Pop.)",
+        "precision@5": 0.0,
+        "recall@5": 0.0,
+        "ndcg@5": 0.0,
+        "coverage@5": 0.014,
+        "unique_items_recommended@5": 14,
+        "gini@5": 0.988582,
+        "preference_category_match_rate@5": 1.0,
+        "by_k": {
+          "1": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "ndcg": 0.0,
+            "coverage": 0.003,
+            "unique_items_recommended": 3,
+            "gini": 0.998232
+          },
+          "3": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "ndcg": 0.0,
+            "coverage": 0.009,
+            "unique_items_recommended": 9,
+            "gini": 0.992693
+          },
+          "5": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "ndcg": 0.0,
+            "coverage": 0.014,
+            "unique_items_recommended": 14,
+            "gini": 0.988582
+          },
+          "10": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "ndcg": 0.0,
+            "coverage": 0.025,
+            "unique_items_recommended": 25,
+            "gini": 0.979646
+          },
+          "20": {
+            "precision": 0.001667,
+            "recall": 0.033333,
+            "ndcg": 0.008301,
+            "coverage": 0.05,
+            "unique_items_recommended": 50,
+            "gini": 0.958292
+          }
+        }
+      },
+      "two_tower_cold_start": {
+        "label": "Two-Tower Cold-Start (UserID Emb = 0)",
+        "precision@5": 0.0,
+        "recall@5": 0.0,
+        "ndcg@5": 0.0,
+        "coverage@5": 0.056,
+        "unique_items_recommended@5": 56,
+        "gini@5": 0.967454,
+        "preference_category_match_rate@5": 0.3367,
+        "by_k": {
+          "1": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "ndcg": 0.0,
+            "coverage": 0.012,
+            "unique_items_recommended": 12,
+            "gini": 0.993293
+          },
+          "3": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "ndcg": 0.0,
+            "coverage": 0.038,
+            "unique_items_recommended": 38,
+            "gini": 0.978979
+          },
+          "5": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "ndcg": 0.0,
+            "coverage": 0.056,
+            "unique_items_recommended": 56,
+            "gini": 0.967454
+          },
+          "10": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "ndcg": 0.0,
+            "coverage": 0.091,
+            "unique_items_recommended": 91,
+            "gini": 0.948105
+          },
+          "20": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "ndcg": 0.0,
+            "coverage": 0.168,
+            "unique_items_recommended": 168,
+            "gini": 0.907649
+          }
+        }
+      },
+      "hybrid_content_two_tower": {
+        "label": "Híbrido (Filtro Contenido + Two-Tower)",
+        "precision@5": 0.0,
+        "recall@5": 0.0,
+        "ndcg@5": 0.0,
+        "coverage@5": 0.06,
+        "unique_items_recommended@5": 60,
+        "gini@5": 0.962462,
+        "preference_category_match_rate@5": 1.0,
+        "by_k": {
+          "1": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "ndcg": 0.0,
+            "coverage": 0.017,
+            "unique_items_recommended": 17,
+            "gini": 0.989923
+          },
+          "3": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "ndcg": 0.0,
+            "coverage": 0.039,
+            "unique_items_recommended": 39,
+            "gini": 0.973863
+          },
+          "5": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "ndcg": 0.0,
+            "coverage": 0.06,
+            "unique_items_recommended": 60,
+            "gini": 0.962462
+          },
+          "10": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "ndcg": 0.0,
+            "coverage": 0.112,
+            "unique_items_recommended": 112,
+            "gini": 0.929046
+          },
+          "20": {
+            "precision": 0.001667,
+            "recall": 0.033333,
+            "ndcg": 0.008573,
+            "coverage": 0.184,
+            "unique_items_recommended": 184,
+            "gini": 0.887347
+          }
+        }
+      }
+    },
+    "eval30_cold_start_reference": {
+      "two_tower_30seeds_ndcg@5_mean": 0.004037,
+      "two_tower_30seeds_ndcg@5_std": 0.006372,
+      "two_tower_30seeds_ndcg@5_max": 0.016667
+    }
+  },
+  "q2_demand_concentration_and_operations": {
+    "assumptions": {
+      "evaluated_users_in_test": 606,
+      "catalog_destinations": 1000,
+      "monthly_active_customers": 1000,
+      "top_k_considered": 5,
+      "reference_destination_monthly_capacity_pax": 50
+    },
+    "models": {
+      "popularity": {
+        "label": "Popularidad",
+        "coverage_by_k": {
+          "1": 0.003,
+          "3": 0.005,
+          "5": 0.007,
+          "10": 0.012,
+          "20": 0.022
+        },
+        "gini_by_k": {
+          "1": 0.99998,
+          "3": 0.99797,
+          "5": 0.995965,
+          "10": 0.990935,
+          "20": 0.980879
+        },
+        "concentration_shares_at_k5": {
+          "top_1pct_10_items_share_pct": 100.0,
+          "top_5pct_50_items_share_pct": 100.0,
+          "top_10pct_100_items_share_pct": 100.0,
+          "top_20pct_200_items_share_pct": 100.0
+        },
+        "operational_impact_1000_monthly_customers": {
+          "monthly_customers": 1000,
+          "reference_capacity_per_destination_pax": 50,
+          "most_recommended_destination": {
+            "DestinationID": 417,
+            "Name": "Goa Beaches",
+            "Type": "Beach",
+            "State": "Goa",
+            "share_of_recommendations_pct": 19.93,
+            "expected_monthly_customers": 199.3
+          },
+          "expected_customers_in_top5_destinations": 994.1,
+          "destinations_exceeding_capacity": 5,
+          "overflow_customers_above_capacity": 744.1,
+          "destinations_with_zero_demand": 993
+        }
+      },
+      "mf": {
+        "label": "MF (PyTorch)",
+        "coverage_by_k": {
+          "1": 0.119,
+          "3": 0.212,
+          "5": 0.254,
+          "10": 0.317,
+          "20": 0.423
+        },
+        "gini_by_k": {
+          "1": 0.952101,
+          "3": 0.924929,
+          "5": 0.910331,
+          "10": 0.883376,
+          "20": 0.848319
+        },
+        "concentration_shares_at_k5": {
+          "top_1pct_10_items_share_pct": 28.58,
+          "top_5pct_50_items_share_pct": 67.46,
+          "top_10pct_100_items_share_pct": 86.96,
+          "top_20pct_200_items_share_pct": 98.02
+        },
+        "operational_impact_1000_monthly_customers": {
+          "monthly_customers": 1000,
+          "reference_capacity_per_destination_pax": 50,
+          "most_recommended_destination": {
+            "DestinationID": 878,
+            "Name": "Jaipur City",
+            "Type": "City",
+            "State": "Rajasthan",
+            "share_of_recommendations_pct": 3.37,
+            "expected_monthly_customers": 33.7
+          },
+          "expected_customers_in_top5_destinations": 164.4,
+          "destinations_exceeding_capacity": 0,
+          "overflow_customers_above_capacity": 0.0,
+          "destinations_with_zero_demand": 746
+        }
+      },
+      "two_tower": {
+        "label": "Two-Tower",
+        "coverage_by_k": {
+          "1": 0.117,
+          "3": 0.213,
+          "5": 0.284,
+          "10": 0.405,
+          "20": 0.5
+        },
+        "gini_by_k": {
+          "1": 0.945384,
+          "3": 0.905068,
+          "5": 0.875903,
+          "10": 0.822806,
+          "20": 0.767068
+        },
+        "concentration_shares_at_k5": {
+          "top_1pct_10_items_share_pct": 17.69,
+          "top_5pct_50_items_share_pct": 54.19,
+          "top_10pct_100_items_share_pct": 77.99,
+          "top_20pct_200_items_share_pct": 96.14
+        },
+        "operational_impact_1000_monthly_customers": {
+          "monthly_customers": 1000,
+          "reference_capacity_per_destination_pax": 50,
+          "most_recommended_destination": {
+            "DestinationID": 805,
+            "Name": "Leh Ladakh",
+            "Type": "Adventure",
+            "State": "Jammu and Kashmir",
+            "share_of_recommendations_pct": 2.31,
+            "expected_monthly_customers": 23.1
+          },
+          "expected_customers_in_top5_destinations": 101.3,
+          "destinations_exceeding_capacity": 0,
+          "overflow_customers_above_capacity": 0.0,
+          "destinations_with_zero_demand": 716
+        }
+      }
+    }
+  },
+  "q3_single_destination_campaign": {
+    "target_destination": {
+      "DestinationID": 676,
+      "item_idx": 675,
+      "Name": "Taj Mahal",
+      "State": "Uttar Pradesh",
+      "Type": "Historical",
+      "BestTimeToVisit": "Nov-Feb",
+      "Popularity": 9.2636,
+      "eligible_prospect_users": 993,
+      "excluded_already_visited_in_train": 6
+    },
+    "explicit_assumptions": {
+      "reach_open_rate": 0.45,
+      "ctr_given_open": 0.2,
+      "conversion_given_click_at_mean_affinity": 0.25,
+      "baseline_random_conversion_rate": 0.0225,
+      "avg_ticket_value_usd": 120.0,
+      "discount_rate": 0.15,
+      "net_revenue_per_conversion_usd": 102.0,
+      "cost_per_contact_usd": 0.5,
+      "conversion_formula": "min(1, reach_open_rate * ctr_given_open * conv_base * (p_hat_{u,i} / mean_u(p_hat_{u,i})))"
+    },
+    "segments": {
+      "top_10pct": {
+        "segment_pct": 10.0,
+        "audience_size_users": 99,
+        "mean_predicted_affinity_prob": 0.8574,
+        "population_mean_affinity_prob": 0.4137,
+        "lift_vs_random": 2.0726,
+        "expected_conversions_targeted": 4.617,
+        "expected_conversions_random": 2.228,
+        "incremental_conversions_vs_random": 2.389,
+        "campaign_contact_cost_usd": 49.5,
+        "expected_net_revenue_targeted_usd": 470.91,
+        "expected_net_revenue_random_usd": 227.21,
+        "expected_net_profit_targeted_usd": 421.41,
+        "expected_net_profit_random_usd": 177.71,
+        "roi_targeted_pct": 851.33,
+        "roi_random_pct": 359.0,
+        "audience_travel_group_breakdown": {
+          "Familia": 50,
+          "Solo": 28,
+          "Pareja": 21
+        },
+        "audience_preferences_breakdown": {
+          "Nature, Adventure": 42,
+          "City, Historical": 30,
+          "Beaches, Historical": 27
+        }
+      },
+      "top_20pct": {
+        "segment_pct": 20.0,
+        "audience_size_users": 199,
+        "mean_predicted_affinity_prob": 0.7905,
+        "population_mean_affinity_prob": 0.4137,
+        "lift_vs_random": 1.9109,
+        "expected_conversions_targeted": 8.556,
+        "expected_conversions_random": 4.478,
+        "incremental_conversions_vs_random": 4.078,
+        "campaign_contact_cost_usd": 99.5,
+        "expected_net_revenue_targeted_usd": 872.7,
+        "expected_net_revenue_random_usd": 456.71,
+        "expected_net_profit_targeted_usd": 773.2,
+        "expected_net_profit_random_usd": 357.21,
+        "roi_targeted_pct": 777.09,
+        "roi_random_pct": 359.0,
+        "audience_travel_group_breakdown": {
+          "Familia": 112,
+          "Solo": 47,
+          "Pareja": 40
+        },
+        "audience_preferences_breakdown": {
+          "Nature, Adventure": 72,
+          "Beaches, Historical": 66,
+          "City, Historical": 61
+        }
+      }
+    },
+    "top10_prospects_preview": [
+      {
+        "UserID": 479,
+        "Name": "Ishaan",
+        "TravelGroup": "Pareja",
+        "Preferences": "Nature, Adventure",
+        "user_split_role": "warm_train",
+        "PredictedAffinityProb": 0.9524,
+        "ExpectedConversionProb": 0.0518
+      },
+      {
+        "UserID": 722,
+        "Name": "Pooja",
+        "TravelGroup": "Solo",
+        "Preferences": "Nature, Adventure",
+        "user_split_role": "warm_train",
+        "PredictedAffinityProb": 0.9395,
+        "ExpectedConversionProb": 0.0511
+      },
+      {
+        "UserID": 190,
+        "Name": "Anika",
+        "TravelGroup": "Solo",
+        "Preferences": "Beaches, Historical",
+        "user_split_role": "warm_train",
+        "PredictedAffinityProb": 0.9362,
+        "ExpectedConversionProb": 0.0509
+      },
+      {
+        "UserID": 305,
+        "Name": "Aanya",
+        "TravelGroup": "Solo",
+        "Preferences": "Nature, Adventure",
+        "user_split_role": "warm_train",
+        "PredictedAffinityProb": 0.9328,
+        "ExpectedConversionProb": 0.0507
+      },
+      {
+        "UserID": 410,
+        "Name": "Ritvik",
+        "TravelGroup": "Solo",
+        "Preferences": "Nature, Adventure",
+        "user_split_role": "warm_train",
+        "PredictedAffinityProb": 0.9266,
+        "ExpectedConversionProb": 0.0504
+      },
+      {
+        "UserID": 594,
+        "Name": "Tanvi",
+        "TravelGroup": "Solo",
+        "Preferences": "City, Historical",
+        "user_split_role": "warm_train",
+        "PredictedAffinityProb": 0.9254,
+        "ExpectedConversionProb": 0.0503
+      },
+      {
+        "UserID": 647,
+        "Name": "Riya",
+        "TravelGroup": "Familia",
+        "Preferences": "Nature, Adventure",
+        "user_split_role": "warm_train",
+        "PredictedAffinityProb": 0.925,
+        "ExpectedConversionProb": 0.0503
+      },
+      {
+        "UserID": 363,
+        "Name": "Anika",
+        "TravelGroup": "Solo",
+        "Preferences": "City, Historical",
+        "user_split_role": "warm_train",
+        "PredictedAffinityProb": 0.9209,
+        "ExpectedConversionProb": 0.0501
+      },
+      {
+        "UserID": 371,
+        "Name": "Ritvik",
+        "TravelGroup": "Pareja",
+        "Preferences": "Nature, Adventure",
+        "user_split_role": "warm_train",
+        "PredictedAffinityProb": 0.9191,
+        "ExpectedConversionProb": 0.05
+      },
+      {
+        "UserID": 851,
+        "Name": "Anika",
+        "TravelGroup": "Pareja",
+        "Preferences": "Nature, Adventure",
+        "user_split_role": "warm_train",
+        "PredictedAffinityProb": 0.9182,
+        "ExpectedConversionProb": 0.0499
+      }
+    ]
+  },
+  "embeddings_2d_clustering_audit": {
+    "method": "sklearn.manifold.TSNE",
+    "seed": 42,
+    "perplexity": 30.0,
+    "embedding_shape": [
+      1000,
+      64
+    ],
+    "silhouette_score_64d_by_type": 0.1338,
+    "silhouette_score_2d_by_type": 0.2498
+  },
+  "qualitative_test_cases": [
+    {
+      "case_id": 1,
+      "profile": {
+        "UserID": 1,
+        "user_idx": 0,
+        "Name": "Kavya",
+        "Email": "kavya@example.com",
+        "Gender": "Female",
+        "NumberOfAdults": 1,
+        "NumberOfChildren": 0,
+        "TravelGroup": "Solo",
+        "HasChildren": false,
+        "Preferences": "Beaches, Historical",
+        "ParsedPreferences": [
+          "Beach",
+          "Historical"
+        ],
+        "user_split_role": "warm_train",
+        "train_interactions_count": 1
+      },
+      "observed_history": [
+        {
+          "DestinationID": 941,
+          "Name": "Taj Mahal",
+          "State": "Uttar Pradesh",
+          "Type": "Historical",
+          "BestTimeToVisit": "Nov-Feb",
+          "Popularity": 8.645047187805176,
+          "Rating": 5.0,
+          "VisitDate": "2024-02-15",
+          "Source": "UserHistory",
+          "split": "test"
+        },
+        {
+          "DestinationID": 467,
+          "Name": "Goa Beaches",
+          "State": "Goa",
+          "Type": "Beach",
+          "BestTimeToVisit": "Nov-Mar",
+          "Popularity": 8.02548599243164,
+          "Rating": 3.0,
+          "VisitDate": "2024-03-20",
+          "Source": "UserHistory",
+          "split": "train"
+        }
+      ],
+      "top5_two_tower": [
+        {
+          "Rank": 1,
+          "DestinationID": 42,
+          "Name": "Goa Beaches",
+          "State": "Goa",
+          "Type": "Beach",
+          "BestTimeToVisit": "Nov-Mar",
+          "Popularity": 8.8548,
+          "Score": 2.104318,
+          "PredictedProb": 0.891322,
+          "MatchesPreference": true
+        },
+        {
+          "Rank": 2,
+          "DestinationID": 660,
+          "Name": "Leh Ladakh",
+          "State": "Jammu and Kashmir",
+          "Type": "Adventure",
+          "BestTimeToVisit": "Apr-Jun",
+          "Popularity": 7.9234,
+          "Score": 1.387439,
+          "PredictedProb": 0.800183,
+          "MatchesPreference": false
+        },
+        {
+          "Rank": 3,
+          "DestinationID": 302,
+          "Name": "Goa Beaches",
+          "State": "Goa",
+          "Type": "Beach",
+          "BestTimeToVisit": "Nov-Mar",
+          "Popularity": 7.6493,
+          "Score": 1.386096,
+          "PredictedProb": 0.799968,
+          "MatchesPreference": true
+        },
+        {
+          "Rank": 4,
+          "DestinationID": 917,
+          "Name": "Goa Beaches",
+          "State": "Goa",
+          "Type": "Beach",
+          "BestTimeToVisit": "Nov-Mar",
+          "Popularity": 7.5451,
+          "Score": 1.338938,
+          "PredictedProb": 0.792315,
+          "MatchesPreference": true
+        },
+        {
+          "Rank": 5,
+          "DestinationID": 847,
+          "Name": "Goa Beaches",
+          "State": "Goa",
+          "Type": "Beach",
+          "BestTimeToVisit": "Nov-Mar",
+          "Popularity": 7.7906,
+          "Score": 1.182102,
+          "PredictedProb": 0.765326,
+          "MatchesPreference": true
+        }
+      ],
+      "alignment_metrics": {
+        "matches_declared_preferences_out_of_5": 4,
+        "matches_train_visited_types_out_of_5": 4,
+        "matches_heldout_test_category": false,
+        "exact_heldout_test_destination_id_hit": false
+      },
+      "qualitative_assessment": "Perfil Solo (1 adulto(s), 0 niño(s)) con preferencias declaradas [Beaches, Historical] y 1 visita(s) previa(s) en train (Beach). El Top-5 de Two-Tower excluye al 100% los destinos vistos en train, logra 4/5 recomendaciones alineadas con Preferences y 4/5 alineadas con categorías históricas visitadas (explora categorías complementarias, sin repetir clones ID idénticos debido a los 200 clones sintéticos por categoría)."
+    },
+    {
+      "case_id": 2,
+      "profile": {
+        "UserID": 165,
+        "user_idx": 164,
+        "Name": "Arjun",
+        "Email": "arjun@example.com",
+        "Gender": "Male",
+        "NumberOfAdults": 2,
+        "NumberOfChildren": 0,
+        "TravelGroup": "Pareja",
+        "HasChildren": false,
+        "Preferences": "City, Historical",
+        "ParsedPreferences": [
+          "City",
+          "Historical"
+        ],
+        "user_split_role": "warm_train",
+        "train_interactions_count": 4
+      },
+      "observed_history": [
+        {
+          "DestinationID": 273,
+          "Name": "Jaipur City",
+          "State": "Rajasthan",
+          "Type": "City",
+          "BestTimeToVisit": "Oct-Mar",
+          "Popularity": 9.324373245239258,
+          "Rating": 2.0,
+          "VisitDate": null,
+          "Source": "Reviews",
+          "split": "test"
+        },
+        {
+          "DestinationID": 354,
+          "Name": "Kerala Backwaters",
+          "State": "Kerala",
+          "Type": "Nature",
+          "BestTimeToVisit": "Sep-Mar",
+          "Popularity": 7.76069450378418,
+          "Rating": 5.0,
+          "VisitDate": null,
+          "Source": "Reviews",
+          "split": "train"
+        },
+        {
+          "DestinationID": 364,
+          "Name": "Kerala Backwaters",
+          "State": "Kerala",
+          "Type": "Nature",
+          "BestTimeToVisit": "Sep-Mar",
+          "Popularity": 8.02954387664795,
+          "Rating": 2.0,
+          "VisitDate": null,
+          "Source": "Reviews",
+          "split": "train"
+        },
+        {
+          "DestinationID": 398,
+          "Name": "Jaipur City",
+          "State": "Rajasthan",
+          "Type": "City",
+          "BestTimeToVisit": "Oct-Mar",
+          "Popularity": 8.3329496383667,
+          "Rating": 5.0,
+          "VisitDate": null,
+          "Source": "Reviews",
+          "split": "train"
+        },
+        {
+          "DestinationID": 519,
+          "Name": "Kerala Backwaters",
+          "State": "Kerala",
+          "Type": "Nature",
+          "BestTimeToVisit": "Sep-Mar",
+          "Popularity": 7.772507667541504,
+          "Rating": 3.0,
+          "VisitDate": "2024-02-15",
+          "Source": "UserHistory",
+          "split": "train"
+        },
+        {
+          "DestinationID": 928,
+          "Name": "Jaipur City",
+          "State": "Rajasthan",
+          "Type": "City",
+          "BestTimeToVisit": "Oct-Mar",
+          "Popularity": 8.026833534240723,
+          "Rating": 4.0,
+          "VisitDate": null,
+          "Source": "Reviews",
+          "split": "val"
+        }
+      ],
+      "top5_two_tower": [
+        {
+          "Rank": 1,
+          "DestinationID": 424,
+          "Name": "Kerala Backwaters",
+          "State": "Kerala",
+          "Type": "Nature",
+          "BestTimeToVisit": "Sep-Mar",
+          "Popularity": 8.0165,
+          "Score": 2.929631,
+          "PredictedProb": 0.949292,
+          "MatchesPreference": false
+        },
+        {
+          "Rank": 2,
+          "DestinationID": 169,
+          "Name": "Kerala Backwaters",
+          "State": "Kerala",
+          "Type": "Nature",
+          "BestTimeToVisit": "Sep-Mar",
+          "Popularity": 7.6867,
+          "Score": 2.367677,
+          "PredictedProb": 0.914329,
+          "MatchesPreference": false
+        },
+        {
+          "Rank": 3,
+          "DestinationID": 674,
+          "Name": "Kerala Backwaters",
+          "State": "Kerala",
+          "Type": "Nature",
+          "BestTimeToVisit": "Sep-Mar",
+          "Popularity": 8.0005,
+          "Score": 2.35005,
+          "PredictedProb": 0.912938,
+          "MatchesPreference": false
+        },
+        {
+          "Rank": 4,
+          "DestinationID": 94,
+          "Name": "Kerala Backwaters",
+          "State": "Kerala",
+          "Type": "Nature",
+          "BestTimeToVisit": "Sep-Mar",
+          "Popularity": 7.6787,
+          "Score": 1.949271,
+          "PredictedProb": 0.875367,
+          "MatchesPreference": false
+        },
+        {
+          "Rank": 5,
+          "DestinationID": 814,
+          "Name": "Kerala Backwaters",
+          "State": "Kerala",
+          "Type": "Nature",
+          "BestTimeToVisit": "Sep-Mar",
+          "Popularity": 7.5892,
+          "Score": 1.77308,
+          "PredictedProb": 0.85484,
+          "MatchesPreference": false
+        }
+      ],
+      "alignment_metrics": {
+        "matches_declared_preferences_out_of_5": 0,
+        "matches_train_visited_types_out_of_5": 5,
+        "matches_heldout_test_category": false,
+        "exact_heldout_test_destination_id_hit": false
+      },
+      "qualitative_assessment": "Perfil Pareja (2 adulto(s), 0 niño(s)) con preferencias declaradas [City, Historical] y 4 visita(s) previa(s) en train (City, Nature). El Top-5 de Two-Tower excluye al 100% los destinos vistos en train, logra 0/5 recomendaciones alineadas con Preferences y 5/5 alineadas con categorías históricas visitadas (explora categorías complementarias, sin repetir clones ID idénticos debido a los 200 clones sintéticos por categoría)."
+    },
+    {
+      "case_id": 3,
+      "profile": {
+        "UserID": 359,
+        "user_idx": 358,
+        "Name": "Ishaan",
+        "Email": "ishaan@example.com",
+        "Gender": "Male",
+        "NumberOfAdults": 2,
+        "NumberOfChildren": 1,
+        "TravelGroup": "Familia",
+        "HasChildren": true,
+        "Preferences": "Nature, Adventure",
+        "ParsedPreferences": [
+          "Adventure",
+          "Nature"
+        ],
+        "user_split_role": "warm_train",
+        "train_interactions_count": 3
+      },
+      "observed_history": [
+        {
+          "DestinationID": 353,
+          "Name": "Jaipur City",
+          "State": "Rajasthan",
+          "Type": "City",
+          "BestTimeToVisit": "Oct-Mar",
+          "Popularity": 9.297471046447754,
+          "Rating": 4.0,
+          "VisitDate": "2024-03-20",
+          "Source": "UserHistory",
+          "split": "test"
+        },
+        {
+          "DestinationID": 507,
+          "Name": "Goa Beaches",
+          "State": "Goa",
+          "Type": "Beach",
+          "BestTimeToVisit": "Nov-Mar",
+          "Popularity": 8.240547180175781,
+          "Rating": 3.0,
+          "VisitDate": null,
+          "Source": "Reviews",
+          "split": "train"
+        },
+        {
+          "DestinationID": 678,
+          "Name": "Jaipur City",
+          "State": "Rajasthan",
+          "Type": "City",
+          "BestTimeToVisit": "Oct-Mar",
+          "Popularity": 8.104480743408203,
+          "Rating": 2.0,
+          "VisitDate": "2024-02-15",
+          "Source": "UserHistory",
+          "split": "train"
+        },
+        {
+          "DestinationID": 810,
+          "Name": "Leh Ladakh",
+          "State": "Jammu and Kashmir",
+          "Type": "Adventure",
+          "BestTimeToVisit": "Apr-Jun",
+          "Popularity": 8.161053657531738,
+          "Rating": 3.0,
+          "VisitDate": null,
+          "Source": "Reviews",
+          "split": "train"
+        },
+        {
+          "DestinationID": 864,
+          "Name": "Kerala Backwaters",
+          "State": "Kerala",
+          "Type": "Nature",
+          "BestTimeToVisit": "Sep-Mar",
+          "Popularity": 9.147968292236328,
+          "Rating": 4.0,
+          "VisitDate": "2024-01-01",
+          "Source": "UserHistory",
+          "split": "val"
+        }
+      ],
+      "top5_two_tower": [
+        {
+          "Rank": 1,
+          "DestinationID": 113,
+          "Name": "Jaipur City",
+          "State": "Rajasthan",
+          "Type": "City",
+          "BestTimeToVisit": "Oct-Mar",
+          "Popularity": 7.5765,
+          "Score": 2.993638,
+          "PredictedProb": 0.952286,
+          "MatchesPreference": false
+        },
+        {
+          "Rank": 2,
+          "DestinationID": 878,
+          "Name": "Jaipur City",
+          "State": "Rajasthan",
+          "Type": "City",
+          "BestTimeToVisit": "Oct-Mar",
+          "Popularity": 7.6015,
+          "Score": 2.975622,
+          "PredictedProb": 0.951461,
+          "MatchesPreference": false
+        },
+        {
+          "Rank": 3,
+          "DestinationID": 258,
+          "Name": "Jaipur City",
+          "State": "Rajasthan",
+          "Type": "City",
+          "BestTimeToVisit": "Oct-Mar",
+          "Popularity": 7.6172,
+          "Score": 2.671916,
+          "PredictedProb": 0.935349,
+          "MatchesPreference": false
+        },
+        {
+          "Rank": 4,
+          "DestinationID": 668,
+          "Name": "Jaipur City",
+          "State": "Rajasthan",
+          "Type": "City",
+          "BestTimeToVisit": "Oct-Mar",
+          "Popularity": 7.5938,
+          "Score": 2.603511,
+          "PredictedProb": 0.931087,
+          "MatchesPreference": false
+        },
+        {
+          "Rank": 5,
+          "DestinationID": 118,
+          "Name": "Jaipur City",
+          "State": "Rajasthan",
+          "Type": "City",
+          "BestTimeToVisit": "Oct-Mar",
+          "Popularity": 7.699,
+          "Score": 2.596139,
+          "PredictedProb": 0.930613,
+          "MatchesPreference": false
+        }
+      ],
+      "alignment_metrics": {
+        "matches_declared_preferences_out_of_5": 0,
+        "matches_train_visited_types_out_of_5": 5,
+        "matches_heldout_test_category": true,
+        "exact_heldout_test_destination_id_hit": false
+      },
+      "qualitative_assessment": "Perfil Familia (2 adulto(s), 1 niño(s)) con preferencias declaradas [Nature, Adventure] y 3 visita(s) previa(s) en train (Adventure, Beach, City). El Top-5 de Two-Tower excluye al 100% los destinos vistos en train, logra 0/5 recomendaciones alineadas con Preferences y 5/5 alineadas con categorías históricas visitadas (acierta la categoría real de test, sin repetir clones ID idénticos debido a los 200 clones sintéticos por categoría)."
+    },
+    {
+      "case_id": 4,
+      "profile": {
+        "UserID": 188,
+        "user_idx": 187,
+        "Name": "Kavya",
+        "Email": "kavya@example.com",
+        "Gender": "Female",
+        "NumberOfAdults": 1,
+        "NumberOfChildren": 0,
+        "TravelGroup": "Solo",
+        "HasChildren": false,
+        "Preferences": "Nature, Adventure",
+        "ParsedPreferences": [
+          "Adventure",
+          "Nature"
+        ],
+        "user_split_role": "warm_train",
+        "train_interactions_count": 2
+      },
+      "observed_history": [
+        {
+          "DestinationID": 387,
+          "Name": "Goa Beaches",
+          "State": "Goa",
+          "Type": "Beach",
+          "BestTimeToVisit": "Nov-Mar",
+          "Popularity": 8.76340389251709,
+          "Rating": 5.0,
+          "VisitDate": "2024-01-01",
+          "Source": "UserHistory",
+          "split": "test"
+        },
+        {
+          "DestinationID": 210,
+          "Name": "Leh Ladakh",
+          "State": "Jammu and Kashmir",
+          "Type": "Adventure",
+          "BestTimeToVisit": "Apr-Jun",
+          "Popularity": 8.27761173248291,
+          "Rating": 2.0,
+          "VisitDate": null,
+          "Source": "Reviews",
+          "split": "train"
+        },
+        {
+          "DestinationID": 640,
+          "Name": "Leh Ladakh",
+          "State": "Jammu and Kashmir",
+          "Type": "Adventure",
+          "BestTimeToVisit": "Apr-Jun",
+          "Popularity": 8.00971508026123,
+          "Rating": 1.0,
+          "VisitDate": null,
+          "Source": "Reviews",
+          "split": "train"
+        },
+        {
+          "DestinationID": 632,
+          "Name": "Goa Beaches",
+          "State": "Goa",
+          "Type": "Beach",
+          "BestTimeToVisit": "Nov-Mar",
+          "Popularity": 7.876158714294434,
+          "Rating": 1.0,
+          "VisitDate": null,
+          "Source": "Reviews",
+          "split": "val"
+        }
+      ],
+      "top5_two_tower": [
+        {
+          "Rank": 1,
+          "DestinationID": 805,
+          "Name": "Leh Ladakh",
+          "State": "Jammu and Kashmir",
+          "Type": "Adventure",
+          "BestTimeToVisit": "Apr-Jun",
+          "Popularity": 8.4101,
+          "Score": 3.268209,
+          "PredictedProb": 0.963322,
+          "MatchesPreference": true
+        },
+        {
+          "Rank": 2,
+          "DestinationID": 880,
+          "Name": "Leh Ladakh",
+          "State": "Jammu and Kashmir",
+          "Type": "Adventure",
+          "BestTimeToVisit": "Apr-Jun",
+          "Popularity": 8.4427,
+          "Score": 2.658899,
+          "PredictedProb": 0.934557,
+          "MatchesPreference": true
+        },
+        {
+          "Rank": 3,
+          "DestinationID": 765,
+          "Name": "Leh Ladakh",
+          "State": "Jammu and Kashmir",
+          "Type": "Adventure",
+          "BestTimeToVisit": "Apr-Jun",
+          "Popularity": 8.6246,
+          "Score": 2.619649,
+          "PredictedProb": 0.932115,
+          "MatchesPreference": true
+        },
+        {
+          "Rank": 4,
+          "DestinationID": 565,
+          "Name": "Leh Ladakh",
+          "State": "Jammu and Kashmir",
+          "Type": "Adventure",
+          "BestTimeToVisit": "Apr-Jun",
+          "Popularity": 8.4788,
+          "Score": 2.214508,
+          "PredictedProb": 0.901545,
+          "MatchesPreference": true
+        },
+        {
+          "Rank": 5,
+          "DestinationID": 520,
+          "Name": "Leh Ladakh",
+          "State": "Jammu and Kashmir",
+          "Type": "Adventure",
+          "BestTimeToVisit": "Apr-Jun",
+          "Popularity": 8.5219,
+          "Score": 2.208366,
+          "PredictedProb": 0.900998,
+          "MatchesPreference": true
+        }
+      ],
+      "alignment_metrics": {
+        "matches_declared_preferences_out_of_5": 5,
+        "matches_train_visited_types_out_of_5": 5,
+        "matches_heldout_test_category": false,
+        "exact_heldout_test_destination_id_hit": false
+      },
+      "qualitative_assessment": "Perfil Solo (1 adulto(s), 0 niño(s)) con preferencias declaradas [Nature, Adventure] y 2 visita(s) previa(s) en train (Adventure). El Top-5 de Two-Tower excluye al 100% los destinos vistos en train, logra 5/5 recomendaciones alineadas con Preferences y 5/5 alineadas con categorías históricas visitadas (explora categorías complementarias, sin repetir clones ID idénticos debido a los 200 clones sintéticos por categoría)."
+    },
+    {
+      "case_id": 5,
+      "profile": {
+        "UserID": 7,
+        "user_idx": 6,
+        "Name": "Rohan",
+        "Email": "rohan@example.com",
+        "Gender": "Male",
+        "NumberOfAdults": 2,
+        "NumberOfChildren": 1,
+        "TravelGroup": "Familia",
+        "HasChildren": true,
+        "Preferences": "Beaches, Historical",
+        "ParsedPreferences": [
+          "Beach",
+          "Historical"
+        ],
+        "user_split_role": "warm_train",
+        "train_interactions_count": 1
+      },
+      "observed_history": [
+        {
+          "DestinationID": 953,
+          "Name": "Jaipur City",
+          "State": "Rajasthan",
+          "Type": "City",
+          "BestTimeToVisit": "Oct-Mar",
+          "Popularity": 8.321398735046387,
+          "Rating": 5.0,
+          "VisitDate": "2024-01-01",
+          "Source": "UserHistory",
+          "split": "test"
+        },
+        {
+          "DestinationID": 670,
+          "Name": "Leh Ladakh",
+          "State": "Jammu and Kashmir",
+          "Type": "Adventure",
+          "BestTimeToVisit": "Apr-Jun",
+          "Popularity": 7.809939384460449,
+          "Rating": 1.0,
+          "VisitDate": "2024-03-20",
+          "Source": "UserHistory",
+          "split": "train"
+        }
+      ],
+      "top5_two_tower": [
+        {
+          "Rank": 1,
+          "DestinationID": 974,
+          "Name": "Kerala Backwaters",
+          "State": "Kerala",
+          "Type": "Nature",
+          "BestTimeToVisit": "Sep-Mar",
+          "Popularity": 7.687,
+          "Score": 1.25585,
+          "PredictedProb": 0.778311,
+          "MatchesPreference": false
+        },
+        {
+          "Rank": 2,
+          "DestinationID": 808,
+          "Name": "Jaipur City",
+          "State": "Rajasthan",
+          "Type": "City",
+          "BestTimeToVisit": "Oct-Mar",
+          "Popularity": 8.0141,
+          "Score": 1.158238,
+          "PredictedProb": 0.761012,
+          "MatchesPreference": false
+        },
+        {
+          "Rank": 3,
+          "DestinationID": 878,
+          "Name": "Jaipur City",
+          "State": "Rajasthan",
+          "Type": "City",
+          "BestTimeToVisit": "Oct-Mar",
+          "Popularity": 7.6015,
+          "Score": 1.045506,
+          "PredictedProb": 0.739911,
+          "MatchesPreference": false
+        },
+        {
+          "Rank": 4,
+          "DestinationID": 441,
+          "Name": "Taj Mahal",
+          "State": "Uttar Pradesh",
+          "Type": "Historical",
+          "BestTimeToVisit": "Nov-Feb",
+          "Popularity": 7.866,
+          "Score": 0.934424,
+          "PredictedProb": 0.717972,
+          "MatchesPreference": true
+        },
+        {
+          "Rank": 5,
+          "DestinationID": 936,
+          "Name": "Taj Mahal",
+          "State": "Uttar Pradesh",
+          "Type": "Historical",
+          "BestTimeToVisit": "Nov-Feb",
+          "Popularity": 8.0206,
+          "Score": 0.893597,
+          "PredictedProb": 0.709632,
+          "MatchesPreference": true
+        }
+      ],
+      "alignment_metrics": {
+        "matches_declared_preferences_out_of_5": 2,
+        "matches_train_visited_types_out_of_5": 0,
+        "matches_heldout_test_category": true,
+        "exact_heldout_test_destination_id_hit": false
+      },
+      "qualitative_assessment": "Perfil Familia (2 adulto(s), 1 niño(s)) con preferencias declaradas [Beaches, Historical] y 1 visita(s) previa(s) en train (Adventure). El Top-5 de Two-Tower excluye al 100% los destinos vistos en train, logra 2/5 recomendaciones alineadas con Preferences y 0/5 alineadas con categorías históricas visitadas (acierta la categoría real de test, sin repetir clones ID idénticos debido a los 200 clones sintéticos por categoría)."
+    }
+  ]
+}

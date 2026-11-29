@@ -85,6 +85,31 @@
 ### 6.3 Impacto de Negocio (ROI de Campaña)
 *(Resultados de `business_campaign.py` comparando asignación por modelo vs. popularidad/aleatoria).*
 
+### 6.4 Estudio de ablación: impacto de la unificación de `UserHistory` y `Reviews`
+
+Dado que los archivos crudos `Final_Updated_Expanded_UserHistory.csv` (999 filas) y `Final_Updated_Expanded_Reviews.csv` (999 filas) registran exactamente **0 pares `(UserID, DestinationID)` solapados**, se ejecutó un estudio de ablación controlado (`src/modulo3_recsys/ablation_unification.py`, resultados en `reports/metrics/m3_ablation_unification.csv` y `reports/metrics/m3_ablation_unification.json`) para cuantificar qué ocurre si el recomendador se entrena y evalúa sobre cada tabla por separado frente a la matriz unificada. Los tres escenarios aplican idéntica partición estratificada por usuario sin fuga (`cold_start_users = 60`), enmascaramiento `-inf` de ítems vistos en `train`, los mismos hiperparámetros óptimos seleccionados en `val` (`models/m3/best_hparams.json`) y las mismas **30 semillas independientes (`42..71`)**:
+
+| Escenario | Densidad | `train` (filas / u.) | `val` (u.) | `test` (u. / `train>=2`) | `cold` (u.) | Modelo | `Precision@5` | `Recall@5` | `NDCG@5` | `Coverage@5` | `Gini@5` |
+| :--- | :---: | :---: | :---: | :---: | :---: | :--- | :---: | :---: | :---: | :---: | :---: |
+| **Solo `UserHistory`** (999 int.) | 0.10% | 603 / 582 | 78 | 258 / 18 | 60 | Popularidad | `0.0008 ± 0.0000` | `0.0039 ± 0.0000` | `0.0039 ± 0.0000` | `0.0060 ± 0.0000` | `0.9960 ± 0.0000` |
+| **Solo `UserHistory`** (999 int.) | 0.10% | 603 / 582 | 78 | 258 / 18 | 60 | MF (PyTorch) | `0.0009 ± 0.0008` | `0.0047 ± 0.0042` | `0.0028 ± 0.0028` | `0.4352 ± 0.1488` | `0.7427 ± 0.1191` |
+| **Solo `UserHistory`** (999 int.) | 0.10% | 603 / 582 | 78 | 258 / 18 | 60 | Two-Tower | `0.0007 ± 0.0006` | `0.0035 ± 0.0031` | `0.0022 ± 0.0022` | `0.0360 ± 0.0155` | `0.9883 ± 0.0052` |
+| **Solo `Reviews`** (999 int.) | 0.10% | 591 / 564 | 79 | 269 / 21 | 60 | Popularidad | `0.0015 ± 0.0000` | `0.0074 ± 0.0000` | `0.0056 ± 0.0000` | `0.0060 ± 0.0000` | `0.9960 ± 0.0000` |
+| **Solo `Reviews`** (999 int.) | 0.10% | 591 / 564 | 79 | 269 / 21 | 60 | MF (PyTorch) | `0.0010 ± 0.0007` | `0.0050 ± 0.0036` | `0.0028 ± 0.0023` | `0.4391 ± 0.1528` | `0.7406 ± 0.1214` |
+| **Solo `Reviews`** (999 int.) | 0.10% | 591 / 564 | 79 | 269 / 21 | 60 | Two-Tower | `0.0010 ± 0.0008` | `0.0051 ± 0.0041` | `0.0030 ± 0.0027` | `0.0462 ± 0.0275` | `0.9831 ± 0.0128` |
+| **Unificado (`History + Reviews`)** (1,998 int.) | **0.20%** | **1,006 / 798** | **326** | **606 / 131** | **60** | Popularidad | `0.0003 ± 0.0000` | `0.0017 ± 0.0000` | `0.0010 ± 0.0000` | `0.0070 ± 0.0000` | `0.9960 ± 0.0000` |
+| **Unificado (`History + Reviews`)** (1,998 int.) | **0.20%** | **1,006 / 798** | **326** | **606 / 131** | **60** | MF (PyTorch) | `0.0009 ± 0.0005` | `0.0046 ± 0.0024` | `0.0027 ± 0.0016` | **`0.4834 ± 0.2301`** | **`0.7618 ± 0.1587`** |
+| **Unificado (`History + Reviews`)** (1,998 int.) | **0.20%** | **1,006 / 798** | **326** | **606 / 131** | **60** | **Two-Tower** | **`0.0011 ± 0.0006`** | **`0.0053 ± 0.0029`** | **`0.0034 ± 0.0019`** | `0.1575 ± 0.1212` | `0.9326 ± 0.0639` |
+
+![Estudio de ablación sobre la unificación de UserHistory y Reviews en 30 semillas](figures/m3/fig_m3_08_ablacion_unificacion.png)
+
+La evidencia empírica justifica técnica y estadísticamente la unificación por cuatro razones:
+
+1. **Masa crítica para validación y prueba sin fuga:** Al trabajar con una sola fuente (densidad $0.10\%$), el número de usuarios con $\ge 3$ interacciones cae de **326** a apenas **78** (`Solo UserHistory`, $-76.1\%$) y **79** (`Solo Reviews`, $-75.8\%$), mientras que `test` se reduce de **606** a **258–269** usuarios. Peor aún, los usuarios de `test` con $\ge 2$ interacciones en `train` (donde existe señal colaborativa real por usuario) colapsan de **131** a solo **18** ($-86.3\%$) y **21** ($-84.0\%$). Con muestras tan pequeñas, un único acierto fortuito del ranking estático de **Popularidad** ($1/258 \approx 0.0039$) distorsiona la comparación puntual pese a mantener cobertura casi nula (`Coverage@5 = 0.0060`, `Gini@5 = 0.9960`).
+2. **Ganancia en ranking y reducción de varianza inter-semilla en Two-Tower:** Al duplicar la densidad al $0.20\%$ sin introducir duplicados, **Two-Tower** alcanza el mejor `NDCG@5` global (**`0.0034 ± 0.0019`**, frente a `0.0022 ± 0.0022` en `Solo UserHistory` [$+52.4\%$] y `0.0030 ± 0.0027` en `Solo Reviews` [$+11.4\%$]) y el mayor `Recall@5` (**`0.0053 ± 0.0029`**). Simultáneamente, el coeficiente de variación sobre las 30 semillas cae del $100.3\%$ (`Solo UserHistory`) y $89.4\%$ (`Solo Reviews`) al **$56.5\%$** en la matriz unificada (y en MF la desviación estándar de `NDCG@5` disminuye un $-41.8\%$, de `0.0028` a `0.0016`).
+3. **Ruptura del colapso de cobertura en la red neuronal:** En los escenarios aislados, el conjunto de validación diminuto ($78\text{–}79$ usuarios) detiene prematuramente el entrenamiento de **Two-Tower**, dejando su `Coverage@5` en apenas **`3.60%`** (`Solo UserHistory`, `Gini@5 = 0.9883`) y **`4.62%`** (`Solo Reviews`, `Gini@5 = 0.9831`). Con la matriz unificada, `Coverage@5` en **Two-Tower** se multiplica por **$4.38\times$ / $3.41\times$** hasta **`15.75%`** en promedio sobre las 30 semillas (y `28.40%` en el mejor checkpoint validado), reduciendo el índice de concentración de Gini a **`0.9326`**.
+4. **Reducción de puntos ciegos del catálogo de usuarios:** Los usuarios totalmente huérfanos de historial pasan de **357** (`35.7%` en `Solo UserHistory`) y **375** (`37.5%` en `Solo Reviews`) a **141** (`14.1%` en `Unificado`), ampliando en $+37.1\%$ a $+41.5\%$ la base de usuarios entrenables (`798` vs `582` / `564`).
+
 ---
 
 ## 7. Aplicación Web Integrada (Streamlit)

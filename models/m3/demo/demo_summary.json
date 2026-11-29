@@ -1,0 +1,27 @@
+{
+  "generated_at_utc": "2026-11-29T16:38:35.505669+00:00",
+  "mode": "demo",
+  "seed": 42,
+  "elapsed_seconds": 2.5154,
+  "within_demo_budget": true,
+  "models": {
+    "popularity": {
+      "n_parameters": 0,
+      "val_ndcg@5": 0.001935
+    },
+    "mf": {
+      "n_parameters": 65968,
+      "epochs_run": 5,
+      "best_epoch": 1,
+      "train_seconds": 0.6891,
+      "val_ndcg@5": 0.004389
+    },
+    "two_tower": {
+      "n_parameters": 74144,
+      "epochs_run": 5,
+      "best_epoch": 4,
+      "train_seconds": 1.5081,
+      "val_ndcg@5": 0.001534
+    }
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "mf": {
+    "config_id": 11,
+    "n_parameters": 129936,
+    "val_ndcg@5": 0.009257,
+    "val_ndcg@20": 0.014044,
+    "hparams": {
+      "embedding_dim": 64,
+      "dropout": 0.3,
+      "learning_rate": 0.001,
+      "weight_decay": 0.001,
+      "negative_sampling_ratio": 4
+    }
+  },
+  "two_tower": {
+    "config_id": 9,
+    "n_parameters": 146368,
+    "val_ndcg@5": 0.014065,
+    "val_ndcg@20": 0.017887,
+    "hparams": {
+      "embedding_dim": 64,
+      "hidden_dim": 64,
+      "dropout": 0.2,
+      "user_id_dropout": 0.2,
+      "learning_rate": 0.001,
+      "weight_decay": 0.0005,
+      "negative_sampling_ratio": 4
+    }
+  }
+}

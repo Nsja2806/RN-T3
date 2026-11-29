@@ -1,0 +1,593 @@
+{
+  "generated_at_utc": "2026-11-29T16:01:55.066904+00:00",
+  "module": "m3",
+  "source_files": {
+    "interactions_all": "data/processed/m3/interactions_all.parquet",
+    "users_processed": "data/processed/m3/users_processed.parquet",
+    "destinations_processed": "data/processed/m3/destinations_processed.parquet"
+  },
+  "figures_generated": [
+    "reports/figures/m3/fig_m3_01_cola_larga.png"
+  ],
+  "matrix_overview": {
+    "n_users": 999,
+    "n_active_users": 858,
+    "n_zero_interaction_users": 141,
+    "n_destinations": 1000,
+    "n_visited_destinations": 866,
+    "n_unvisited_destinations": 134,
+    "matrix_possible_pairs": 999000,
+    "interactions_history_only": 999,
+    "interactions_reviews_only": 999,
+    "interactions_total_unified": 1998,
+    "density_history_only_pct": 0.1,
+    "density_unified_pct": 0.2,
+    "sparsity_unified_pct": 99.8,
+    "user_interactions_distribution": {
+      "n_entities": 999,
+      "entities_with_zero_interactions": 141,
+      "entities_with_positive_interactions": 858,
+      "mean": 2.0,
+      "std": 1.4078,
+      "min": 0,
+      "p25": 1.0,
+      "p50": 2.0,
+      "p75": 3.0,
+      "p90": 4.0,
+      "max": 7,
+      "frequency_by_interaction_count": {
+        "0": 141,
+        "1": 252,
+        "2": 280,
+        "3": 195,
+        "4": 79,
+        "5": 31,
+        "6": 17,
+        "7": 4
+      }
+    },
+    "destination_interactions_distribution": {
+      "n_entities": 1000,
+      "entities_with_zero_interactions": 134,
+      "entities_with_positive_interactions": 866,
+      "mean": 1.998,
+      "std": 1.3993,
+      "min": 0,
+      "p25": 1.0,
+      "p50": 2.0,
+      "p75": 3.0,
+      "p90": 4.0,
+      "max": 7,
+      "frequency_by_interaction_count": {
+        "0": 134,
+        "1": 271,
+        "2": 270,
+        "3": 184,
+        "4": 89,
+        "5": 37,
+        "6": 11,
+        "7": 4
+      }
+    }
+  },
+  "synthetic_dataset_audit": {
+    "is_confirmed_synthetic": true,
+    "destinations_modulo_5_check": {
+      "total_destination_ids": 1000,
+      "unique_base_templates": 5,
+      "exact_modulo_5_deterministic_mapping": true,
+      "repeats_per_template": 200,
+      "templates": [
+        {
+          "destination_id_mod_5": 0,
+          "name": "Leh Ladakh",
+          "state": "Jammu and Kashmir",
+          "type": "Adventure",
+          "best_time_to_visit": "Apr-Jun",
+          "repeats": 200,
+          "popularity_min": 7.5282,
+          "popularity_max": 9.4813,
+          "popularity_mean": 8.5041
+        },
+        {
+          "destination_id_mod_5": 1,
+          "name": "Taj Mahal",
+          "state": "Uttar Pradesh",
+          "type": "Historical",
+          "best_time_to_visit": "Nov-Feb",
+          "repeats": 200,
+          "popularity_min": 7.5099,
+          "popularity_max": 9.4839,
+          "popularity_mean": 8.5495
+        },
+        {
+          "destination_id_mod_5": 2,
+          "name": "Goa Beaches",
+          "state": "Goa",
+          "type": "Beach",
+          "best_time_to_visit": "Nov-Mar",
+          "repeats": 200,
+          "popularity_min": 7.5045,
+          "popularity_max": 9.4998,
+          "popularity_mean": 8.4952
+        },
+        {
+          "destination_id_mod_5": 3,
+          "name": "Jaipur City",
+          "state": "Rajasthan",
+          "type": "City",
+          "best_time_to_visit": "Oct-Mar",
+          "repeats": 200,
+          "popularity_min": 7.5114,
+          "popularity_max": 9.4969,
+          "popularity_mean": 8.5303
+        },
+        {
+          "destination_id_mod_5": 4,
+          "name": "Kerala Backwaters",
+          "state": "Kerala",
+          "type": "Nature",
+          "best_time_to_visit": "Sep-Mar",
+          "repeats": 200,
+          "popularity_min": 7.5267,
+          "popularity_max": 9.4901,
+          "popularity_mean": 8.4905
+        }
+      ]
+    },
+    "user_preferences_check": {
+      "unique_combinations_count": 3,
+      "exact_user_id_mod_3_cycle": true,
+      "counts_by_combination": {
+        "Beaches, Historical": 333,
+        "City, Historical": 333,
+        "Nature, Adventure": 333
+      }
+    },
+    "user_identity_templates_check": {
+      "total_user_ids": 999,
+      "unique_names": 20,
+      "unique_emails": 20
+    },
+    "history_visit_dates_check": {
+      "unique_dates_count": 3,
+      "counts_by_date": {
+        "2024-01-01": 333,
+        "2024-02-15": 333,
+        "2024-03-20": 333
+      }
+    },
+    "reviews_text_check": {
+      "unique_texts_count": 3,
+      "counts_by_text": {
+        "A historical wonder": 333,
+        "Incredible monument!": 333,
+        "Loved the beaches!": 333
+      }
+    }
+  },
+  "hypothesis_tests": {
+    "h1_travel_group_effect": {
+      "subset": "interactions_all (N=1998)",
+      "n_interactions": 1998,
+      "chi2_travel_group_vs_destination_type": {
+        "test": "Pearson Chi-Square of Independence",
+        "statistic": 13.904054,
+        "degrees_of_freedom": 8,
+        "p_value": 0.084301,
+        "cramers_v": 0.058987,
+        "significant_at_alpha_0_05": false,
+        "contingency_counts": {
+          "Familia": {
+            "Adventure": 269,
+            "Beach": 240,
+            "City": 247,
+            "Historical": 288,
+            "Nature": 271
+          },
+          "Pareja": {
+            "Adventure": 73,
+            "Beach": 67,
+            "City": 65,
+            "Historical": 64,
+            "Nature": 87
+          },
+          "Solo": {
+            "Adventure": 80,
+            "Beach": 73,
+            "City": 64,
+            "Historical": 56,
+            "Nature": 54
+          }
+        },
+        "row_proportions": {
+          "Familia": {
+            "Adventure": 0.2046,
+            "Beach": 0.1825,
+            "City": 0.1878,
+            "Historical": 0.219,
+            "Nature": 0.2061
+          },
+          "Pareja": {
+            "Adventure": 0.2051,
+            "Beach": 0.1882,
+            "City": 0.1826,
+            "Historical": 0.1798,
+            "Nature": 0.2444
+          },
+          "Solo": {
+            "Adventure": 0.2446,
+            "Beach": 0.2232,
+            "City": 0.1957,
+            "Historical": 0.1713,
+            "Nature": 0.1651
+          }
+        },
+        "conclusion": "No se rechaza H0 al 0.05 (chi2=13.9041, gl=8, p=0.0843, V=0.0590): el tipo de grupo de viaje no induce preferencia diferenciada por categoría de destino."
+      },
+      "anova_travel_group_vs_rating": {
+        "test": "One-Way ANOVA",
+        "statistic": 4.847164,
+        "degrees_of_freedom": {
+          "df_between": 2,
+          "df_within": 1995
+        },
+        "p_value": 0.007943,
+        "eta_squared": 0.004836,
+        "kruskal_wallis_statistic": 9.732914,
+        "kruskal_wallis_p_value": 0.007701,
+        "significant_at_alpha_0_05": true,
+        "group_stats": {
+          "Familia": {
+            "n": 1315,
+            "mean": 2.981,
+            "std": 1.4127,
+            "median": 3.0
+          },
+          "Pareja": {
+            "n": 356,
+            "mean": 3.0871,
+            "std": 1.3823,
+            "median": 3.0
+          },
+          "Solo": {
+            "n": 327,
+            "mean": 2.7615,
+            "std": 1.4092,
+            "median": 3.0
+          }
+        },
+        "conclusion": "Se rechaza H0 al 0.05 (F=4.8472, gl=(2, 1995), p=0.0079), pero con tamaño de efecto práctico mínimo (eta^2=0.0048, <1% de varianza explicada: Pareja ligeramente mayor que Solo)."
+      }
+    },
+    "h2_in_best_time_effect": {
+      "subset": "interactions_all (N=1998) (Source == 'UserHistory')",
+      "n_history_records": 999,
+      "group_stats": {
+        "InBestTime_True": {
+          "n": 729,
+          "mean": 2.8779,
+          "std": 1.3809,
+          "median": 3.0
+        },
+        "InBestTime_False": {
+          "n": 270,
+          "mean": 2.9778,
+          "std": 1.4427,
+          "median": 3.0
+        }
+      },
+      "student_t_test": {
+        "statistic": -1.002812,
+        "degrees_of_freedom": 997,
+        "p_value": 0.316195,
+        "welch_t_statistic": -0.982829,
+        "welch_p_value": 0.326205,
+        "significant_at_alpha_0_05": false
+      },
+      "mann_whitney_u_test": {
+        "statistic": 94614.5,
+        "degrees_of_freedom": "N/A (no paramétrico; n1=729, n2=270)",
+        "p_value": 0.33803,
+        "significant_at_alpha_0_05": false
+      },
+      "conclusion": "No se rechaza H0 al 0.05 (t=-1.0028, gl=997, p=0.3162; Mann-Whitney U=94614.5, p=0.3380): viajar dentro de BestTimeToVisit (2.878) no mejora el ExperienceRating frente a viajar fuera de temporada (2.978)."
+    },
+    "h3_has_children_effect": {
+      "subset": "interactions_all (N=1998)",
+      "n_interactions": 1998,
+      "test": "Pearson Chi-Square of Independence",
+      "statistic": 6.131422,
+      "degrees_of_freedom": 4,
+      "p_value": 0.189546,
+      "cramers_v": 0.055397,
+      "significant_at_alpha_0_05": false,
+      "contingency_counts": {
+        "HasChildren_False": {
+          "Adventure": 153,
+          "Beach": 140,
+          "City": 129,
+          "Historical": 120,
+          "Nature": 141
+        },
+        "HasChildren_True": {
+          "Adventure": 269,
+          "Beach": 240,
+          "City": 247,
+          "Historical": 288,
+          "Nature": 271
+        }
+      },
+      "proportions_by_has_children": {
+        "HasChildren_False": {
+          "Adventure": 0.224,
+          "Beach": 0.205,
+          "City": 0.1889,
+          "Historical": 0.1757,
+          "Nature": 0.2064
+        },
+        "HasChildren_True": {
+          "Adventure": 0.2046,
+          "Beach": 0.1825,
+          "City": 0.1878,
+          "Historical": 0.219,
+          "Nature": 0.2061
+        }
+      },
+      "conclusion": "No se rechaza H0 al 0.05 (chi2=6.1314, gl=4, p=0.1895, V=0.0554): las proporciones de visita a las 5 categorías (~18%-22% cada una) son estadísticamente independientes de viajar con niños."
+    },
+    "extra_checks": {
+      "preferences_vs_visited_type_alignment": {
+        "test": "Exact Binomial Test vs Uniform Random Baseline (2/5 = 40%)",
+        "n_interactions": 1998,
+        "matches_count": 846,
+        "observed_match_rate": 0.423423,
+        "observed_match_pct": 42.34,
+        "expected_random_rate": 0.4,
+        "expected_random_pct": 40.0,
+        "uplift_percentage_points": 2.34,
+        "z_statistic_normal_approx": 2.137187,
+        "degrees_of_freedom": "N/A (prueba exacta binomial)",
+        "p_value_two_sided": 0.033696,
+        "p_value_greater": 0.017454,
+        "significant_at_alpha_0_05": true,
+        "conclusion": "La coincidencia observada es 42.34% (846/1998) frente al 40.0% esperado por azar (z=2.137, p_bilateral=0.0337): desviación de apenas +2.34 pp, confirmando señal de contenido débil/casi aleatoria."
+      },
+      "popularity_pearson_correlations": {
+        "vs_destination_visit_frequency_all_1000": {
+          "pearson_r": -0.003294,
+          "degrees_of_freedom": 998,
+          "p_value": 0.917139,
+          "significant_at_alpha_0_05": false,
+          "conclusion": "Correlación nula entre Popularity de catálogo y número de visitas (r=-0.0033, gl=998, p=0.9171)."
+        },
+        "vs_destination_mean_rating_visited": {
+          "pearson_r": 0.071475,
+          "degrees_of_freedom": 864,
+          "p_value": 0.035465,
+          "significant_at_alpha_0_05": true,
+          "conclusion": "Correlación prácticamente nula entre Popularity y rating medio del destino (r=0.0715, gl=864, p=0.0355)."
+        },
+        "vs_interaction_level_rating": {
+          "pearson_r": 0.033068,
+          "degrees_of_freedom": 1996,
+          "p_value": 0.139523,
+          "significant_at_alpha_0_05": false,
+          "conclusion": "Sin correlación significativa a nivel de interacción individual (r=0.0331, gl=1996, p=0.1395)."
+        }
+      }
+    }
+  },
+  "train_val_subset_verification": {
+    "h1_travel_group_effect": {
+      "subset": "train_plus_val_anti_leakage (N=1332)",
+      "n_interactions": 1332,
+      "chi2_travel_group_vs_destination_type": {
+        "test": "Pearson Chi-Square of Independence",
+        "statistic": 3.960059,
+        "degrees_of_freedom": 8,
+        "p_value": 0.860709,
+        "cramers_v": 0.038555,
+        "significant_at_alpha_0_05": false,
+        "contingency_counts": {
+          "Familia": {
+            "Adventure": 180,
+            "Beach": 161,
+            "City": 168,
+            "Historical": 199,
+            "Nature": 171
+          },
+          "Pareja": {
+            "Adventure": 49,
+            "Beach": 44,
+            "City": 47,
+            "Historical": 46,
+            "Nature": 52
+          },
+          "Solo": {
+            "Adventure": 49,
+            "Beach": 44,
+            "City": 44,
+            "Historical": 41,
+            "Nature": 37
+          }
+        },
+        "row_proportions": {
+          "Familia": {
+            "Adventure": 0.2048,
+            "Beach": 0.1832,
+            "City": 0.1911,
+            "Historical": 0.2264,
+            "Nature": 0.1945
+          },
+          "Pareja": {
+            "Adventure": 0.2059,
+            "Beach": 0.1849,
+            "City": 0.1975,
+            "Historical": 0.1933,
+            "Nature": 0.2185
+          },
+          "Solo": {
+            "Adventure": 0.2279,
+            "Beach": 0.2047,
+            "City": 0.2047,
+            "Historical": 0.1907,
+            "Nature": 0.1721
+          }
+        },
+        "conclusion": "No se rechaza H0 al 0.05 (chi2=3.9601, gl=8, p=0.8607, V=0.0386): el tipo de grupo de viaje no induce preferencia diferenciada por categoría de destino."
+      },
+      "anova_travel_group_vs_rating": {
+        "test": "One-Way ANOVA",
+        "statistic": 4.238949,
+        "degrees_of_freedom": {
+          "df_between": 2,
+          "df_within": 1329
+        },
+        "p_value": 0.014618,
+        "eta_squared": 0.006339,
+        "kruskal_wallis_statistic": 8.423058,
+        "kruskal_wallis_p_value": 0.014824,
+        "significant_at_alpha_0_05": true,
+        "group_stats": {
+          "Familia": {
+            "n": 879,
+            "mean": 3.0023,
+            "std": 1.4174,
+            "median": 3.0
+          },
+          "Pareja": {
+            "n": 238,
+            "mean": 3.084,
+            "std": 1.4117,
+            "median": 3.0
+          },
+          "Solo": {
+            "n": 215,
+            "mean": 2.7256,
+            "std": 1.3754,
+            "median": 3.0
+          }
+        },
+        "conclusion": "Se rechaza H0 al 0.05 (F=4.2389, gl=(2, 1329), p=0.0146), pero con tamaño de efecto práctico mínimo (eta^2=0.0063, <1% de varianza explicada: Pareja ligeramente mayor que Solo)."
+      }
+    },
+    "h2_in_best_time_effect": {
+      "subset": "train_plus_val_anti_leakage (N=1332) (Source == 'UserHistory')",
+      "n_history_records": 659,
+      "group_stats": {
+        "InBestTime_True": {
+          "n": 464,
+          "mean": 2.8966,
+          "std": 1.3981,
+          "median": 3.0
+        },
+        "InBestTime_False": {
+          "n": 195,
+          "mean": 2.9282,
+          "std": 1.4087,
+          "median": 3.0
+        }
+      },
+      "student_t_test": {
+        "statistic": -0.26469,
+        "degrees_of_freedom": 657,
+        "p_value": 0.791332,
+        "welch_t_statistic": -0.263873,
+        "welch_p_value": 0.792028,
+        "significant_at_alpha_0_05": false
+      },
+      "mann_whitney_u_test": {
+        "statistic": 44646.0,
+        "degrees_of_freedom": "N/A (no paramétrico; n1=464, n2=195)",
+        "p_value": 0.785877,
+        "significant_at_alpha_0_05": false
+      },
+      "conclusion": "No se rechaza H0 al 0.05 (t=-0.2647, gl=657, p=0.7913; Mann-Whitney U=44646.0, p=0.7859): viajar dentro de BestTimeToVisit (2.897) no mejora el ExperienceRating frente a viajar fuera de temporada (2.928)."
+    },
+    "h3_has_children_effect": {
+      "subset": "train_plus_val_anti_leakage (N=1332)",
+      "n_interactions": 1332,
+      "test": "Pearson Chi-Square of Independence",
+      "statistic": 2.182188,
+      "degrees_of_freedom": 4,
+      "p_value": 0.702292,
+      "cramers_v": 0.040476,
+      "significant_at_alpha_0_05": false,
+      "contingency_counts": {
+        "HasChildren_False": {
+          "Adventure": 98,
+          "Beach": 88,
+          "City": 91,
+          "Historical": 87,
+          "Nature": 89
+        },
+        "HasChildren_True": {
+          "Adventure": 180,
+          "Beach": 161,
+          "City": 168,
+          "Historical": 199,
+          "Nature": 171
+        }
+      },
+      "proportions_by_has_children": {
+        "HasChildren_False": {
+          "Adventure": 0.2163,
+          "Beach": 0.1943,
+          "City": 0.2009,
+          "Historical": 0.1921,
+          "Nature": 0.1965
+        },
+        "HasChildren_True": {
+          "Adventure": 0.2048,
+          "Beach": 0.1832,
+          "City": 0.1911,
+          "Historical": 0.2264,
+          "Nature": 0.1945
+        }
+      },
+      "conclusion": "No se rechaza H0 al 0.05 (chi2=2.1822, gl=4, p=0.7023, V=0.0405): las proporciones de visita a las 5 categorías (~18%-22% cada una) son estadísticamente independientes de viajar con niños."
+    },
+    "extra_checks": {
+      "preferences_vs_visited_type_alignment": {
+        "test": "Exact Binomial Test vs Uniform Random Baseline (2/5 = 40%)",
+        "n_interactions": 1332,
+        "matches_count": 563,
+        "observed_match_rate": 0.422673,
+        "observed_match_pct": 42.27,
+        "expected_random_rate": 0.4,
+        "expected_random_pct": 40.0,
+        "uplift_percentage_points": 2.27,
+        "z_statistic_normal_approx": 1.689076,
+        "degrees_of_freedom": "N/A (prueba exacta binomial)",
+        "p_value_two_sided": 0.093371,
+        "p_value_greater": 0.048654,
+        "significant_at_alpha_0_05": false,
+        "conclusion": "La coincidencia observada es 42.27% (563/1332) frente al 40.0% esperado por azar (z=1.689, p_bilateral=0.0934): desviación de apenas +2.27 pp, confirmando señal de contenido débil/casi aleatoria."
+      },
+      "popularity_pearson_correlations": {
+        "vs_destination_visit_frequency_all_1000": {
+          "pearson_r": -0.032327,
+          "degrees_of_freedom": 998,
+          "p_value": 0.307134,
+          "significant_at_alpha_0_05": false,
+          "conclusion": "Correlación nula entre Popularity de catálogo y número de visitas (r=-0.0323, gl=998, p=0.3071)."
+        },
+        "vs_destination_mean_rating_visited": {
+          "pearson_r": 0.050653,
+          "degrees_of_freedom": 736,
+          "p_value": 0.169255,
+          "significant_at_alpha_0_05": false,
+          "conclusion": "Correlación prácticamente nula entre Popularity y rating medio del destino (r=0.0507, gl=736, p=0.1693)."
+        },
+        "vs_interaction_level_rating": {
+          "pearson_r": 0.030842,
+          "degrees_of_freedom": 1330,
+          "p_value": 0.260663,
+          "significant_at_alpha_0_05": false,
+          "conclusion": "Sin correlación significativa a nivel de interacción individual (r=0.0308, gl=1330, p=0.2607)."
+        }
+      }
+    }
+  }
+}

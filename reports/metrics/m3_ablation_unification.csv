@@ -1,0 +1,10 @@
+scenario_id,scenario_label,model_id,model_label,n_parameters,total_interactions,matrix_density_pct,train_rows,train_users,val_users,test_users,test_users_train_eq_1,test_users_train_ge_2,cold_start_users,n_seeds,precision@5_mean,precision@5_std,recall@5_mean,recall@5_std,ndcg@5_mean,ndcg@5_std,coverage@5_mean,coverage@5_std,gini@5_mean,gini@5_std
+history_only,Solo UserHistory,popularity,Popularidad,0,999,0.1,603,582,78,258,240,18,60,30,0.000775,0.0,0.003876,0.0,0.003876,0.0,0.006,0.0,0.995957,0.0
+history_only,Solo UserHistory,mf,MF (PyTorch),129936,999,0.1,603,582,78,258,240,18,60,30,0.00093,0.000849,0.004651,0.004246,0.002829,0.002832,0.4352,0.148753,0.742748,0.119114
+history_only,Solo UserHistory,two_tower,Two-Tower,146368,999,0.1,603,582,78,258,240,18,60,30,0.000698,0.000622,0.003488,0.003112,0.002206,0.002213,0.035967,0.015469,0.988263,0.00524
+reviews_only,Solo Reviews,popularity,Popularidad,0,999,0.1,591,564,79,269,248,21,60,30,0.001487,0.0,0.007435,0.0,0.005576,0.0,0.006,0.0,0.995954,0.0
+reviews_only,Solo Reviews,mf,MF (PyTorch),129936,999,0.1,591,564,79,269,248,21,60,30,0.000991,0.000713,0.004956,0.003565,0.002766,0.002254,0.4391,0.152771,0.740624,0.121403
+reviews_only,Solo Reviews,two_tower,Two-Tower,146368,999,0.1,591,564,79,269,248,21,60,30,0.001016,0.000816,0.00508,0.004082,0.003016,0.002695,0.0462,0.027483,0.9831,0.012778
+unified,Unificado (UserHistory + Reviews),popularity,Popularidad,0,1998,0.2,1006,798,326,606,475,131,60,30,0.00033,0.0,0.00165,0.0,0.001041,0.0,0.007,0.0,0.995965,0.0
+unified,Unificado (UserHistory + Reviews),mf,MF (PyTorch),129936,1998,0.2,1006,798,326,606,475,131,60,30,0.000924,0.00047,0.00462,0.00235,0.002663,0.001648,0.483367,0.230061,0.761803,0.158665
+unified,Unificado (UserHistory + Reviews),two_tower,Two-Tower,146368,1998,0.2,1006,798,326,606,475,131,60,30,0.001067,0.000586,0.005335,0.002929,0.003361,0.001898,0.157467,0.121187,0.932579,0.063859

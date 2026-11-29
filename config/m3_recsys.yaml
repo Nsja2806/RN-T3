@@ -1,84 +1,303 @@
 # =============================================================================
 # Configuración Módulo 3 (M3): Sistema de Recomendación de Destinos (RecSys)
+# Contexto: Personalización de Destinos Turísticos, Cold-Start y Campañas
 # =============================================================================
+# Nota: Hereda reproducibility.seed (42) y n_seeds_eval (30) desde config/base.yaml.
 
 module:
   id: "m3"
   name: "modulo3_recsys"
-  description: "Recomendación personalizada de destinos con NCF / Two-Towers y optimización de campañas."
+  description: "Recomendación personalizada de destinos con arquitectura Two-Tower, manejo de cold-start y optimización de campañas."
 
 paths:
   raw_dir: "data/raw/m3"
+  destinations_raw_file: "data/raw/m3/Expanded_Destinations.csv"
+  users_raw_file: "data/raw/m3/Final_Updated_Expanded_Users.csv"
+  history_raw_file: "data/raw/m3/Final_Updated_Expanded_UserHistory.csv"
+  reviews_raw_file: "data/raw/m3/Final_Updated_Expanded_Reviews.csv"
+
   processed_dir: "data/processed/m3"
-  model_dir: "models/m3"
+  interactions_all_file: "data/processed/m3/interactions_all.parquet"
+  train_file: "data/processed/m3/train.parquet"
+  val_file: "data/processed/m3/val.parquet"
+  test_file: "data/processed/m3/test.parquet"
+  cold_start_test_file: "data/processed/m3/cold_start_test.parquet"
+  users_processed_file: "data/processed/m3/users_processed.parquet"
+  destinations_processed_file: "data/processed/m3/destinations_processed.parquet"
+
+  models_dir: "models/m3"
+  model_dir: "models/m3" # Alias compatible con contratos comunes
+  demo_model_dir: "models/m3/demo"
+  best_hparams_file: "models/m3/best_hparams.json"
+  popularity_model_file: "models/m3/popularity_baseline.json"
+  mf_model_file: "models/m3/mf_best.pt"
+  two_tower_model_file: "models/m3/two_tower_best.pt"
+  item_embeddings_file: "models/m3/item_embeddings.npy"
+
   figures_dir: "reports/figures/m3"
+  metrics_dir: "reports/metrics"
+
+  preprocess_summary_file: "reports/m3_preprocess_summary.json"
+  eda_summary_file: "reports/metrics/m3_eda_summary.json"
+  baselines_metrics_file: "reports/metrics/m3_baselines_metrics.json"
+  hpo_results_file: "reports/metrics/m3_hpo_results.json"
+  two_tower_history_file: "reports/metrics/m3_two_tower_history.json"
+  mf_history_file: "reports/metrics/m3_mf_history.json"
+  nn_metrics_file: "reports/metrics/m3_nn_metrics.json"
   metrics_file: "reports/metrics/m3_metrics.json"
+  business_summary_file: "reports/metrics/m3_business_summary.json"
   eval30_csv: "reports/metrics/m3_eval30.csv"
   eval30_json: "reports/metrics/m3_eval30.json"
+  ablation_unification_json: "reports/metrics/m3_ablation_unification.json"
+  ablation_unification_csv: "reports/metrics/m3_ablation_unification.csv"
+
+  fig_long_tail: "reports/figures/m3/fig_m3_01_cola_larga.png"
+  fig_hpo: "reports/figures/m3/fig_m3_02_hpo.png"
+  fig_learning_curves: "reports/figures/m3/fig_m3_03_learning_curves.png"
+  fig_eval30: "reports/figures/m3/fig_m3_04_comparacion_30_semillas.png"
+  fig_metrics_vs_k: "reports/figures/m3/fig_m3_05_metricas_vs_k.png"
+  fig_coverage_concentration: "reports/figures/m3/fig_m3_06_cobertura_concentracion.png"
+  fig_embeddings_2d: "reports/figures/m3/fig_m3_07_embeddings_2d.png"
+  fig_ablation_unification: "reports/figures/m3/fig_m3_08_ablacion_unificacion.png"
 
 data:
-  user_col: "user_id"
-  item_col: "destination_id"
-  rating_col: "interaction_score"
-  timestamp_col: "timestamp"
-  min_user_interactions: 3
-  min_item_interactions: 3
-  negative_sampling_ratio: 4 # Negativos por cada interacción positiva
-  split_strategy: "leave_one_out" # "leave_one_out" o "temporal"
-  train_ratio: 0.70
-  val_ratio: 0.15
-  test_ratio: 0.15
+  user_col: "UserID"
+  item_col: "DestinationID"
+  rating_col: "Rating"
+  history_rating_col: "ExperienceRating"
+  visit_date_col: "VisitDate"
+  source_col: "Source"
 
-recommendation:
-  top_k: 5
-  eval_k_values:
+  expected_users: 999
+  expected_destinations: 1000
+  expected_history_rows: 999
+  expected_reviews_rows: 999
+  expected_total_interactions: 1998
+
+  base_destination_modulo: 5
+  popularity_scaler: "standard" # "standard" (z-score) o "minmax"
+  destination_categories:
+    - "Adventure"
+    - "Beach"
+    - "City"
+    - "Historical"
+    - "Nature"
+  preference_token_aliases:
+    Beaches: "Beach"
+    Beach: "Beach"
+    Historical: "Historical"
+    Nature: "Nature"
+    Adventure: "Adventure"
+    City: "City"
+  month_abbr_map:
+    Jan: 1
+    Feb: 2
+    Mar: 3
+    Apr: 4
+    May: 5
+    Jun: 6
+    Jul: 7
+    Aug: 8
+    Sep: 9
+    Oct: 10
+    Nov: 11
+    Dec: 12
+  user_content_columns:
+    - "pref_adventure"
+    - "pref_beach"
+    - "pref_city"
+    - "pref_historical"
+    - "pref_nature"
+    - "travel_group_familia"
+    - "travel_group_pareja"
+    - "travel_group_solo"
+    - "gender_female"
+    - "gender_male"
+    - "adults_norm"
+    - "children_norm"
+  item_content_columns:
+    - "type_adventure"
+    - "type_beach"
+    - "type_city"
+    - "type_historical"
+    - "type_nature"
+    - "state_goa"
+    - "state_jammu_and_kashmir"
+    - "state_kerala"
+    - "state_rajasthan"
+    - "state_uttar_pradesh"
+    - "best_time_apr_jun"
+    - "best_time_nov_feb"
+    - "best_time_nov_mar"
+    - "best_time_oct_mar"
+    - "best_time_sep_mar"
+    - "PopularityNorm"
+
+partition:
+  # Partición estratificada por usuario libre de fuga (sin split temporal porque solo existen
+  # 3 fechas discretas en UserHistory y 0 fechas en Reviews).
+  # La semilla se hereda automáticamente desde config/base.yaml (reproducibility.seed).
+  strategy: "user_stratified_leave_out"
+  cold_start_users: 60
+  min_interactions_for_val_and_test: 3
+  exact_interactions_for_train_and_test: 2
+  exact_interactions_for_cold_or_train: 1
+
+eda:
+  dpi: 300
+  fig_long_tail_filename: "fig_m3_01_cola_larga.png"
+  alpha_significance: 0.05
+  expected_random_pref_match_rate: 0.40 # Cada usuario elige 2 de 5 categorías (2/5 = 40%)
+  synthetic_audit:
+    expected_unique_preferences: 3
+    expected_unique_visit_dates: 3
+    expected_unique_review_texts: 3
+    expected_repeats_per_base_destination: 200
+
+evaluation:
+  k_values:
+    - 1
     - 3
     - 5
     - 10
-  diversity_lambda: 0.20 # Factor de re-ranking (MMR) para balancear relevancia y diversidad
-  cold_start_fallback: "popularity" # "popularity" o "content_features"
+    - 20
+  default_k: 5
+  exclude_seen_train_items: true
+  low_train_interactions_max: 1 # Exactamente 1 interacción en train vs. >= 2 interacciones
+
+recommendation:
+  default_k: 5
+  top_k: 5
+  k_values:
+    - 1
+    - 3
+    - 5
+    - 10
+    - 20
+  eval_k_values:
+    - 1
+    - 3
+    - 5
+    - 10
+    - 20
+  diversity_lambda: 0.25 # Factor MMR para balancear relevancia vs. diversidad de categoría/estado
+  cold_start_fallback: "two_tower_content" # Embedding(UserID)=0 + variables de contenido en Two-Tower
+
+baselines:
+  popularity:
+    # Desempate lexicográfico exacto: score = train_freq + tiebreak_scale * PopularityMinMax (0 < tiebreak_scale < 1)
+    tiebreak_scale: 0.01
+  mf:
+    embedding_dim: 32
+    dropout: 0.10
+    learning_rate: 0.005
+    weight_decay: 0.0005
+    negative_sampling_ratio: 4
+    init_std: 0.05
 
 model:
-  architecture: "two_towers" # "mf", "ncf", "two_towers"
+  architecture: "two_tower"
   embedding_dim: 32
-  user_tower_dims:
-    - 64
-    - 32
-  item_tower_dims:
-    - 64
-    - 32
-  ncf_mlp_dims:
-    - 64
-    - 32
-    - 16
+  hidden_dim: 64
   dropout: 0.20
-  temperature: 0.07 # Temperatura para similitud coseno en Two-Towers
+  user_id_dropout: 0.20 # Anula aleatoriamente el embedding de UserID en train para robustecer cold-start
+  init_std: 0.05
 
 training:
-  batch_size: 128
-  learning_rate: 0.001
-  weight_decay: 0.0001
-  epochs: 30
-  early_stopping_patience: 6
-  loss: "bce_with_logits" # "bce_with_logits", "bpr", "infonce"
+  batch_size: 256
+  learning_rate: 0.002
+  weight_decay: 0.0005
+  epochs: 50
+  early_stopping_patience: 10
+  gradient_clip_norm: 1.0
+  negative_sampling_ratio: 4 # Negativos muestreados por cada interacción positiva en train
+  val_negative_sampling_ratio: 4 # Negativos fijos para pérdida BCE de validación reproducible
+  loss: "bce_with_logits"
+  selection_metric: "ndcg@5"
+  torch_num_threads: 4
   modes:
     demo:
-      epochs: 2
+      epochs: 5
       max_samples: 512
       n_seeds: 1
     single:
-      epochs: 30
+      epochs: 50
       max_samples: null
       n_seeds: 1
     eval30:
-      epochs: 30
+      epochs: 50
       max_samples: null
       n_seeds: 30
 
+# Búsqueda justa de hiperparámetros (--mode hpo): 12 configuraciones para Two-Tower y 12 para MF,
+# evaluadas únicamente en val bajo el mismo protocolo BCEWithLogitsLoss + negative sampling + AdamW.
+hpo:
+  epochs: 45
+  early_stopping_patience: 9
+  selection_metric: "ndcg@5"
+  tiebreak_metric: "ndcg@20"
+  configs:
+    mf:
+      - {embedding_dim: 8,  dropout: 0.00, learning_rate: 0.005, weight_decay: 0.0001, negative_sampling_ratio: 4}
+      - {embedding_dim: 16, dropout: 0.00, learning_rate: 0.005, weight_decay: 0.0005, negative_sampling_ratio: 4}
+      - {embedding_dim: 16, dropout: 0.10, learning_rate: 0.002, weight_decay: 0.0005, negative_sampling_ratio: 4}
+      - {embedding_dim: 16, dropout: 0.20, learning_rate: 0.005, weight_decay: 0.0010, negative_sampling_ratio: 6}
+      - {embedding_dim: 32, dropout: 0.00, learning_rate: 0.005, weight_decay: 0.0001, negative_sampling_ratio: 4}
+      - {embedding_dim: 32, dropout: 0.10, learning_rate: 0.003, weight_decay: 0.0005, negative_sampling_ratio: 4}
+      - {embedding_dim: 32, dropout: 0.20, learning_rate: 0.002, weight_decay: 0.0010, negative_sampling_ratio: 6}
+      - {embedding_dim: 32, dropout: 0.10, learning_rate: 0.005, weight_decay: 0.0005, negative_sampling_ratio: 8}
+      - {embedding_dim: 64, dropout: 0.10, learning_rate: 0.002, weight_decay: 0.0005, negative_sampling_ratio: 4}
+      - {embedding_dim: 64, dropout: 0.20, learning_rate: 0.003, weight_decay: 0.0010, negative_sampling_ratio: 6}
+      - {embedding_dim: 64, dropout: 0.30, learning_rate: 0.001, weight_decay: 0.0010, negative_sampling_ratio: 4}
+      - {embedding_dim: 8,  dropout: 0.10, learning_rate: 0.010, weight_decay: 0.0005, negative_sampling_ratio: 8}
+    two_tower:
+      - {embedding_dim: 16, hidden_dim: 32,  dropout: 0.10, user_id_dropout: 0.20, learning_rate: 0.002, weight_decay: 0.0001, negative_sampling_ratio: 4}
+      - {embedding_dim: 16, hidden_dim: 64,  dropout: 0.20, user_id_dropout: 0.20, learning_rate: 0.002, weight_decay: 0.0005, negative_sampling_ratio: 4}
+      - {embedding_dim: 16, hidden_dim: 64,  dropout: 0.20, user_id_dropout: 0.30, learning_rate: 0.003, weight_decay: 0.0005, negative_sampling_ratio: 6}
+      - {embedding_dim: 32, hidden_dim: 64,  dropout: 0.15, user_id_dropout: 0.20, learning_rate: 0.002, weight_decay: 0.0001, negative_sampling_ratio: 4}
+      - {embedding_dim: 32, hidden_dim: 64,  dropout: 0.20, user_id_dropout: 0.20, learning_rate: 0.002, weight_decay: 0.0005, negative_sampling_ratio: 4}
+      - {embedding_dim: 32, hidden_dim: 64,  dropout: 0.30, user_id_dropout: 0.25, learning_rate: 0.001, weight_decay: 0.0010, negative_sampling_ratio: 6}
+      - {embedding_dim: 32, hidden_dim: 128, dropout: 0.20, user_id_dropout: 0.20, learning_rate: 0.001, weight_decay: 0.0005, negative_sampling_ratio: 4}
+      - {embedding_dim: 32, hidden_dim: 128, dropout: 0.30, user_id_dropout: 0.30, learning_rate: 0.002, weight_decay: 0.0010, negative_sampling_ratio: 8}
+      - {embedding_dim: 64, hidden_dim: 64,  dropout: 0.20, user_id_dropout: 0.20, learning_rate: 0.001, weight_decay: 0.0005, negative_sampling_ratio: 4}
+      - {embedding_dim: 64, hidden_dim: 128, dropout: 0.25, user_id_dropout: 0.20, learning_rate: 0.001, weight_decay: 0.0005, negative_sampling_ratio: 6}
+      - {embedding_dim: 64, hidden_dim: 128, dropout: 0.30, user_id_dropout: 0.30, learning_rate: 0.0005, weight_decay: 0.0010, negative_sampling_ratio: 4}
+      - {embedding_dim: 8,  hidden_dim: 32,  dropout: 0.10, user_id_dropout: 0.15, learning_rate: 0.003, weight_decay: 0.0005, negative_sampling_ratio: 8}
+
 campaign_business:
+  # Parámetros económicos y de embudo de conversión (sin hardcoding)
   campaign_budget_usd: 5000.0
   cost_per_contact_usd: 0.50
   discount_rate: 0.15
   avg_ticket_value_usd: 120.0
   min_conversion_prob_threshold: 0.25
   max_contacts_per_user: 2
+
+  # Pregunta 1 (Cold-Start): desempate en estrategia de contenido puro
+  content_matching_tiebreak_scale: 0.01
+
+  # Pregunta 2 (Concentración operativa de la demanda)
+  operational_simulation:
+    monthly_active_customers: 1000
+    top_k_considered: 5
+    reference_destination_monthly_capacity_pax: 50
+
+  # Pregunta 3 (Campaña comercial de un solo destino)
+  single_destination_campaign:
+    target_destination_id: null # null selecciona automáticamente el destino con mayor afinidad media Two-Tower
+    audience_segments_pct:
+      - 0.10
+      - 0.20
+    reach_open_rate: 0.45
+    ctr_given_open: 0.20
+    conversion_given_click_at_mean_affinity: 0.25
+
+  # Proyección 2D de embeddings de destinos (fig_m3_07_embeddings_2d.png)
+  embeddings_projection:
+    method: "tsne"
+    perplexity: 30.0
+    max_iter: 1000
+
+  # Casos cualitativos en test
+  qualitative_cases:
+    n_cases: 5
