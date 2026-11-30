@@ -412,9 +412,13 @@ def render_page() -> None:
                 )
             st.dataframe(pd.DataFrame(camp_rows), width="stretch", hide_index=True)
 
-        st.subheader("3. Figuras Diagnósticas del Módulo 3 (300 dpi)")
+        st.subheader("3. Arquitectura Neuronal y Figuras Diagnósticas del Módulo 3 (300 dpi)")
         paths_cfg = cfg["paths"]
         fig_specs = [
+            (
+                "fig_architecture",
+                "Figura 00 — Diagrama de Arquitectura Neuronal Two-Tower (146,368 params) vs. MF (129,936 params)",
+            ),
             (
                 "fig_metrics_vs_k",
                 "Figura 05 — Precision@K, Recall@K y NDCG@K en función de K",

@@ -23,6 +23,7 @@ import matplotlib
 
 matplotlib.use("Agg")
 import matplotlib.dates as mdates
+import matplotlib.patches as mpatches
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
@@ -162,6 +163,333 @@ def _plot_30_seeds(config, baselines_test: Dict[str, Dict[str, float]], out_path
     return True
 
 
+def _module_params(module: Any) -> int:
+    return int(sum(p.numel() for p in module.parameters() if p.requires_grad))
+
+
+def _draw_arch_box(
+    ax: plt.Axes,
+    cx: float,
+    cy: float,
+    w: float,
+    h: float,
+    title: str,
+    subtitle: str,
+    param_badge: str,
+    facecolor: str,
+    edgecolor: str,
+    title_fontsize: float = 9.3,
+    sub_fontsize: float = 8.1,
+) -> None:
+    box = mpatches.FancyBboxPatch(
+        (cx - w / 2.0, cy - h / 2.0),
+        w,
+        h,
+        boxstyle="round,pad=0.008,rounding_size=0.015",
+        facecolor=facecolor,
+        edgecolor=edgecolor,
+        linewidth=1.5,
+    )
+    ax.add_patch(box)
+    ax.text(
+        cx,
+        cy + h * 0.23,
+        title,
+        ha="center",
+        va="center",
+        fontsize=title_fontsize,
+        fontweight="bold",
+        color="#1a252f",
+    )
+    ax.text(
+        cx,
+        cy - h * 0.08,
+        subtitle,
+        ha="center",
+        va="center",
+        fontsize=sub_fontsize,
+        color="#2c3e50",
+    )
+    ax.text(
+        cx,
+        cy - h * 0.35,
+        param_badge,
+        ha="center",
+        va="center",
+        fontsize=7.7,
+        fontweight="bold",
+        color=edgecolor,
+    )
+
+
+def _draw_arrow(ax: plt.Axes, x0: float, y0: float, x1: float, y1: float, color: str = "#4a5568") -> None:
+    arrow = mpatches.FancyArrowPatch(
+        (x0, y0),
+        (x1, y1),
+        arrowstyle="-|>,head_length=5.5,head_width=3.2",
+        mutation_scale=1.0,
+        linewidth=1.35,
+        color=color,
+    )
+    ax.add_patch(arrow)
+
+
+def _plot_architecture_diagram(
+    config: Dict[str, Any],
+    loaded_models: Dict[str, Any],
+    loaded_ckpts: Dict[str, Dict[str, Any]],
+    out_path: Path,
+) -> bool:
+    """Genera el diagrama de arquitectura de las redes finales de M1 desde los checkpoints reales."""
+    if "gru" not in loaded_models and "mlp" not in loaded_models:
+        return False
+
+    fig, axes = plt.subplots(1, 2, figsize=(16.0, 9.2))
+    fig.patch.set_facecolor("white")
+
+    # ------------------------------------------------------------------ Panel A: GRU
+    ax_g = axes[0]
+    ax_g.set_xlim(0.0, 1.0)
+    ax_g.set_ylim(0.0, 1.0)
+    ax_g.axis("off")
+
+    if "gru" in loaded_models:
+        gru_m = loaded_models["gru"]
+        gru_c = loaded_ckpts["gru"]
+        hp_g = gru_c["hparams"]
+        L = int(gru_c["lookback"])
+        H = int(gru_c["horizon"])
+        C = len(gru_c["calendar_cols"])
+        R = len(gru_c["route_ids"])
+        E = int(gru_c["emb_dim"])
+        hid_g = int(hp_g["hidden_size"])
+        nlay_g = int(hp_g["num_layers"])
+        drop_g = float(hp_g["dropout"])
+        total_g = int(gru_c["n_parameters"])
+
+        p_emb_g = _module_params(gru_m.embedding)
+        p_enc_g = _module_params(gru_m.encoder)
+        p_dec0_g = _module_params(gru_m.decoder[0])
+        p_dec3_g = _module_params(gru_m.decoder[3])
+        dec_in_g = int(gru_m.decoder[0].in_features)
+
+        ax_g.text(
+            0.50,
+            0.965,
+            f"A. Red Secuencial Ganadora — GlobalGRUForecaster ({total_g:,} parámetros entrenables)",
+            ha="center",
+            va="center",
+            fontsize=11.0,
+            fontweight="bold",
+            color="#0f5132",
+        )
+        ax_g.text(
+            0.50,
+            0.932,
+            f"Configuración óptima HPO (#5): hidden={hid_g}, layers={nlay_g}, dropout={drop_g:.2f}, AdamW (lr={hp_g['learning_rate']}, wd={hp_g['weight_decay']})",
+            ha="center",
+            va="center",
+            fontsize=8.3,
+            color="#4a5568",
+        )
+
+        # Entradas superiores en 3 cajas separadas limpiamente
+        _draw_arch_box(
+            ax_g, 0.175, 0.835, 0.30, 0.105,
+            "Secuencia Histórica Causal",
+            f"[hist_y ⊕ hist_cal]\nDim: [B, {L}, {1 + C}] (1 serie + {C} cal)",
+            "Entrada causal (0 params)",
+            "#eef7f2", "#1b9e77", title_fontsize=8.3, sub_fontsize=7.2,
+        )
+        _draw_arch_box(
+            ax_g, 0.495, 0.835, 0.25, 0.105,
+            "Embedding de Ruta",
+            f"route_idx [B] → Emb({R}, {E})\nSalida: [B, {E}] (lookup)",
+            f"{p_emb_g:,} params entrenables",
+            "#e6f4ea", "#1b9e77", title_fontsize=8.3, sub_fontsize=7.2,
+        )
+        _draw_arch_box(
+            ax_g, 0.815, 0.835, 0.30, 0.105,
+            "Exógenas Futuras y Nivel",
+            f"fut_cal [B, {H}, {C}] + step [B, {H}, 1]\n+ log_level [B, 1] (escala s_r,t0)",
+            "Entrada conocida (0 params)",
+            "#eef7f2", "#1b9e77", title_fontsize=8.3, sub_fontsize=7.2,
+        )
+
+        # Encoder GRU
+        _draw_arch_box(
+            ax_g, 0.245, 0.665, 0.44, 0.115,
+            f"Encoder Recurrente nn.GRU ({1 + C} → {hid_g})",
+            f"{nlay_g} capa | Sigmoid (z_t, r_t) + Tanh (h̃_t)\nEstado final h_t0: [B, {hid_g}] → Dropout(p={drop_g:.2f})",
+            f"{p_enc_g:,} params entrenables",
+            "#d8f3dc", "#157347", title_fontsize=8.7, sub_fontsize=7.35,
+        )
+        _draw_arrow(ax_g, 0.175, 0.782, 0.22, 0.723, "#157347")
+
+        # Fusión por paso del horizonte
+        _draw_arch_box(
+            ax_g, 0.50, 0.500, 0.88, 0.100,
+            f"Expansión y Concatenación por Horizonte (h = 1..{H})",
+            f"[Dropout(h_t0)({hid_g}) ⊕ e_r({E}) ⊕ log_level(1) ⊕ c_t0+h({C}) ⊕ h/{H}(1)]\nTensor contextual por paso: [B, {H}, {dec_in_g}]",
+            "Operación tensorial sin pesos (0 params)",
+            "#f8f9fa", "#5c677d", title_fontsize=8.8, sub_fontsize=7.45,
+        )
+        _draw_arrow(ax_g, 0.245, 0.607, 0.36, 0.551, "#157347")
+        _draw_arrow(ax_g, 0.525, 0.782, 0.525, 0.551, "#157347")
+        _draw_arrow(ax_g, 0.815, 0.782, 0.68, 0.551, "#157347")
+
+        # Decoder oculta
+        _draw_arch_box(
+            ax_g, 0.50, 0.350, 0.86, 0.100,
+            f"Decodificador Compartido — Capa Densa 1 ({dec_in_g} → {hid_g})",
+            f"nn.Linear({dec_in_g}, {hid_g}) + Activación ReLU + Dropout(p={drop_g:.2f}) → Salida: [B, {H}, {hid_g}]",
+            f"{p_dec0_g:,} params entrenables",
+            "#d8f3dc", "#157347", title_fontsize=8.9, sub_fontsize=7.6,
+        )
+        _draw_arrow(ax_g, 0.50, 0.450, 0.50, 0.401, "#157347")
+
+        # Proyección logits duales
+        _draw_arch_box(
+            ax_g, 0.50, 0.205, 0.86, 0.095,
+            f"Cabeza Lineal Dual de Salida ({hid_g} → 2 por paso)",
+            f"nn.Linear({hid_g}, 2) (activación lineal) → Logits [z_μ, z_Δ] de dimensión [B, {H}, 2]",
+            f"{p_dec3_g:,} params entrenables",
+            "#d8f3dc", "#157347", title_fontsize=8.9, sub_fontsize=7.6,
+        )
+        _draw_arrow(ax_g, 0.50, 0.300, 0.50, 0.253, "#157347")
+
+        # Salida probabilística
+        _draw_arch_box(
+            ax_g, 0.50, 0.065, 0.92, 0.106,
+            "Activación Positiva Sin Cruce Cuantílico y Reescalado a Pasajeros",
+            f"μ̃ = Softplus(z_μ) + 1e-4  |  q̃_90 = μ̃ + Softplus(z_Δ) ≥ μ̃\nReescalado por ventana: (μ̂, q̂_90) = s_r,t0 · (μ̃, q̃_90) → Salida: 2 × [B, {H}]",
+            f"Pérdida: PoissonNLL(μ̃) + Pinball_0.90(q̃_90) | Total red: {total_g:,} params",
+            "#fff3cd", "#b7791f", title_fontsize=8.8, sub_fontsize=7.4,
+        )
+        _draw_arrow(ax_g, 0.50, 0.157, 0.50, 0.117, "#b7791f")
+
+    # ------------------------------------------------------------------ Panel B: MLP
+    ax_m = axes[1]
+    ax_m.set_xlim(0.0, 1.0)
+    ax_m.set_ylim(0.0, 1.0)
+    ax_m.axis("off")
+
+    if "mlp" in loaded_models:
+        mlp_m = loaded_models["mlp"]
+        mlp_c = loaded_ckpts["mlp"]
+        hp_m = mlp_c["hparams"]
+        Lm = int(mlp_c["lookback"])
+        Hm = int(mlp_c["horizon"])
+        Cm = len(mlp_c["calendar_cols"])
+        Rm = len(mlp_c["route_ids"])
+        Em = int(mlp_c["emb_dim"])
+        hid_m = int(hp_m["hidden_size"])
+        nlay_m = int(hp_m["num_layers"])
+        drop_m = float(hp_m["dropout"])
+        total_m = int(mlp_c["n_parameters"])
+
+        p_emb_m = _module_params(mlp_m.embedding)
+        lin_layers = [mod for mod in mlp_m.backbone if isinstance(mod, type(mlp_m.head))]
+        p_l1_m = _module_params(lin_layers[0])
+        p_l2_m = _module_params(lin_layers[1]) if len(lin_layers) > 1 else 0
+        p_head_m = _module_params(mlp_m.head)
+        in_dim_m = int(lin_layers[0].in_features)
+        out_dim_m = int(mlp_m.head.out_features)
+
+        ax_m.text(
+            0.50,
+            0.965,
+            f"B. Red Densa Multi-Horizonte — GlobalMLPForecaster ({total_m:,} parámetros entrenables)",
+            ha="center",
+            va="center",
+            fontsize=11.0,
+            fontweight="bold",
+            color="#9c4221",
+        )
+        ax_m.text(
+            0.50,
+            0.932,
+            f"Configuración óptima HPO (#6): hidden={hid_m}, layers={nlay_m}, dropout={drop_m:.2f}, AdamW (lr={hp_m['learning_rate']}, wd={hp_m['weight_decay']})",
+            ha="center",
+            va="center",
+            fontsize=8.3,
+            color="#4a5568",
+        )
+
+        _draw_arch_box(
+            ax_m, 0.275, 0.835, 0.46, 0.105,
+            "Ventana + Calendario Futuro Aplanado",
+            f"hist_y [B, {Lm}] + flatten(fut_cal) [B, {Hm * Cm}]\n+ log_level [B, 1] ({Lm} + {Hm}×{Cm} + 1 = {Lm + Hm * Cm + 1} vars)",
+            "Entradas escaladas (0 params)",
+            "#fff5f0", "#d95f02", title_fontsize=8.4, sub_fontsize=7.4,
+        )
+        _draw_arch_box(
+            ax_m, 0.755, 0.835, 0.38, 0.105,
+            "Embedding de Ruta",
+            f"route_idx [B] → nn.Embedding({Rm}, {Em})\nSalida: [B, {Em}] (lookup compartido)",
+            f"{p_emb_m:,} params entrenables",
+            "#fde8d7", "#d95f02", title_fontsize=8.4, sub_fontsize=7.4,
+        )
+
+        _draw_arch_box(
+            ax_m, 0.50, 0.665, 0.84, 0.095,
+            f"Concatenación Directa de Entrada (Dimensión {in_dim_m})",
+            f"x = [hist_y({Lm}) ⊕ fut_cal_flat({Hm * Cm}) ⊕ e_r({Em}) ⊕ log_level(1)] → Vector plano: [B, {in_dim_m}]",
+            "Operación tensorial sin pesos (0 params)",
+            "#f8f9fa", "#5c677d",
+        )
+        _draw_arrow(ax_m, 0.28, 0.782, 0.40, 0.713, "#c05621")
+        _draw_arrow(ax_m, 0.76, 0.782, 0.62, 0.713, "#c05621")
+
+        _draw_arch_box(
+            ax_m, 0.50, 0.505, 0.80, 0.100,
+            f"Capa Oculta Densa 1 ({in_dim_m} → {hid_m})",
+            f"nn.Linear({in_dim_m}, {hid_m}) + Activación ReLU + Dropout(p={drop_m:.2f}) → Salida: [B, {hid_m}]",
+            f"{p_l1_m:,} params entrenables",
+            "#fde8d7", "#c05621",
+        )
+        _draw_arrow(ax_m, 0.50, 0.617, 0.50, 0.556, "#c05621")
+
+        _draw_arch_box(
+            ax_m, 0.50, 0.350, 0.80, 0.100,
+            f"Capa Oculta Densa 2 ({hid_m} → {hid_m})",
+            f"nn.Linear({hid_m}, {hid_m}) + Activación ReLU + Dropout(p={drop_m:.2f}) → Salida: [B, {hid_m}]",
+            f"{p_l2_m:,} params entrenables",
+            "#fde8d7", "#c05621",
+        )
+        _draw_arrow(ax_m, 0.50, 0.455, 0.50, 0.401, "#c05621")
+
+        _draw_arch_box(
+            ax_m, 0.50, 0.205, 0.80, 0.095,
+            f"Cabeza Direct Multi-Step ({hid_m} → {out_dim_m})",
+            f"nn.Linear({hid_m}, {out_dim_m}) (lineal) + Reshape → Logits [z_μ, z_Δ] de dimensión [B, {Hm}, 2]",
+            f"{p_head_m:,} params entrenables",
+            "#fde8d7", "#c05621",
+        )
+        _draw_arrow(ax_m, 0.50, 0.300, 0.50, 0.253, "#c05621")
+
+        _draw_arch_box(
+            ax_m, 0.50, 0.065, 0.92, 0.106,
+            "Activación Positiva Sin Cruce Cuantílico y Reescalado a Pasajeros",
+            f"μ̃ = Softplus(z_μ) + 1e-4  |  q̃_90 = μ̃ + Softplus(z_Δ) ≥ μ̃\nReescalado por ventana: (μ̂, q̂_90) = s_r,t0 · (μ̃, q̃_90) → Salida: 2 × [B, {Hm}]",
+            f"Pérdida: PoissonNLL(μ̃) + Pinball_0.90(q̃_90) | Total red: {total_m:,} params",
+            "#fff3cd", "#b7791f", title_fontsize=8.8, sub_fontsize=7.4,
+        )
+        _draw_arrow(ax_m, 0.50, 0.157, 0.50, 0.117, "#b7791f")
+
+    fig.suptitle(
+        "Módulo 1 — Arquitectura de Redes Neuronales Globales: Capas, Dimensiones, Activaciones y Parámetros",
+        fontsize=13.2,
+        fontweight="bold",
+        y=0.995,
+    )
+    fig.tight_layout(rect=[0.0, 0.0, 1.0, 0.97])
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    fig.savefig(out_path, dpi=int(config["eda"]["dpi"]), bbox_inches="tight", facecolor="white")
+    plt.close(fig)
+    return True
+
+
 def run_evaluate(config: Dict[str, Any]) -> Dict[str, Any]:
     """Evalúa las redes guardadas en ``test`` y genera métricas y figuras."""
     ctx = prepare_context(config, with_train_windows=False)
@@ -170,6 +498,8 @@ def run_evaluate(config: Dict[str, Any]) -> Dict[str, Any]:
     route_labels = {str(r["route_id"]): str(r["route_label"]) for r in config["data"]["selected_routes"]}
 
     predictors: Dict[str, NNPredictor] = {}
+    loaded_models: Dict[str, Any] = {}
+    loaded_ckpts: Dict[str, Dict[str, Any]] = {}
     payload: Dict[str, Any] = {"models": {}, "mae_by_horizon_day": {}}
     records: Dict[str, pd.DataFrame] = {}
     for arch in ARCHS:
@@ -178,6 +508,7 @@ def run_evaluate(config: Dict[str, Any]) -> Dict[str, Any]:
             print(f"[evaluate] Falta {ckpt_path}: se omite {arch}.")
             continue
         model, ckpt = load_checkpoint(ckpt_path)
+        loaded_models[arch], loaded_ckpts[arch] = model, ckpt
         predictor = NNPredictor(model, arrays, ckpt["lookback"], ckpt["horizon"], ckpt["scale_floor_frac"],
                                 np.asarray(ckpt["route_train_mean"], dtype=np.float32))
         rec = run_rolling_origin_evaluation(arrays.df, ctx["test_origins"], ctx["horizon"], predictor.predict_from_origin)
@@ -201,6 +532,11 @@ def run_evaluate(config: Dict[str, Any]) -> Dict[str, Any]:
         payload["baselines_test_overall"] = baselines_test
 
     fig_dir = config["paths"]
+    made_arch = False
+    if "fig_architecture" in fig_dir:
+        made_arch = _plot_architecture_diagram(
+            config, loaded_models, loaded_ckpts, resolve_path(fig_dir["fig_architecture"])
+        )
     _plot_forecast_vs_real(config, ctx, predictors, route_labels, resolve_path(fig_dir["fig_forecast_vs_real"]))
     _plot_error_by_horizon(config, payload["mae_by_horizon_day"], resolve_path(fig_dir["fig_error_by_horizon"]))
     made_30 = _plot_30_seeds(config, baselines_test, resolve_path(fig_dir["fig_30_seeds"]))
@@ -208,7 +544,8 @@ def run_evaluate(config: Dict[str, Any]) -> Dict[str, Any]:
     out_json = resolve_path(config["paths"]["nn_metrics_file"])
     out_json.parent.mkdir(parents=True, exist_ok=True)
     out_json.write_text(json.dumps(payload, indent=2, ensure_ascii=False), encoding="utf-8")
-    print(f"[OK] {out_json} | figuras: 03, 04{', 05' if made_30 else ''} en {config['paths']['figures_dir']}")
+    arch_tag = "00, " if made_arch else ""
+    print(f"[OK] {out_json} | figuras: {arch_tag}03, 04{', 05' if made_30 else ''} en {config['paths']['figures_dir']}")
     return payload
 
 

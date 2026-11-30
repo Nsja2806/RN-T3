@@ -26,6 +26,7 @@ paths:
   best_hparams_file: "models/m1/best_hparams.json"
   scalers_file: "models/m1/scalers.json"
   demo_model_dir: "models/m1/demo"
+  fig_architecture: "reports/figures/m1/fig_m1_00_arquitectura.png"
   fig_hpo: "reports/figures/m1/fig_m1_hpo.png"
   fig_learning_curves: "reports/figures/m1/fig_m1_learning_curves.png"
   fig_forecast_vs_real: "reports/figures/m1/fig_m1_03_pronostico_vs_real.png"

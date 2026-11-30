@@ -28,6 +28,7 @@ from src.modulo1_demanda.predict import (
     load_precomputed_reports,
     predict_demand,
 )
+from src.utils.config import resolve_path
 
 
 @st.cache_resource(show_spinner="Cargando modelo neuronal M1 y catálogo offline...")
@@ -539,6 +540,31 @@ def render_page() -> None:
                     f"(`${src_c['3_intercompany_collaboration_agreement_cop']/1e6:,.0f} MM/año`) ahorra >78% frente a flota propia "
                     f"ociosa (`${src_c['1_own_fleet_for_peak_cop']/1e6:,.0f} MM/año`)."
                 )
+
+        st.subheader("3. Arquitectura Neuronal y Figuras Diagnósticas del Módulo 1 (300 dpi)")
+        paths_cfg = cfg["paths"]
+        if "fig_architecture" in paths_cfg:
+            arch_fig_path = resolve_path(paths_cfg["fig_architecture"])
+            if arch_fig_path.exists():
+                st.image(
+                    str(arch_fig_path),
+                    caption="Diagrama de Arquitectura — GlobalGRUForecaster (21,442 params) vs. GlobalMLPForecaster (17,756 params)",
+                    width="stretch",
+                )
+
+        with st.expander("🔬 Ver figuras de HPO, Curvas de Aprendizaje, 30 Semillas, Horizonte y Sensibilidad"):
+            diag_specs = [
+                ("fig_hpo", "Búsqueda de Hiperparámetros en Validación (6 configuraciones por arquitectura)"),
+                ("fig_learning_curves", "Curvas de Aprendizaje (Train vs. Val) con Parada Temprana"),
+                ("fig_30_seeds", "Comparación Estadística en Test sobre 30 Semillas Independientes vs. Baselines"),
+                ("fig_error_by_horizon", "Error Absoluto Medio (MAE) por Día del Horizonte (h = 1..30)"),
+                ("fig_fleet_sensitivity", "Sensibilidad de Flota frente a Variaciones de Demanda y Diagrama Tornado"),
+            ]
+            for f_key, f_cap in diag_specs:
+                if f_key in paths_cfg:
+                    f_path = resolve_path(paths_cfg[f_key])
+                    if f_path.exists():
+                        st.image(str(f_path), caption=f_cap, width="stretch")
 
 
 if __name__ == "__main__":

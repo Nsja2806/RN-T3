@@ -76,7 +76,7 @@
 
 ## 6. Módulo 3: Recomendación de Destinos y Optimización de Campañas
 
-> **Reporte técnico detallado del Módulo 3:** Para consultar las derivaciones completas, las 12 tablas numeradas (*Tablas 3.1* a *3.12*), las 9 figuras incrustadas (*Figuras 3.1* a *3.9*), la auditoría de generación sintética y los 5 casos cualitativos, véase **[m3_reporte_tecnico.md](m3_reporte_tecnico.md)**.
+> **Reporte técnico detallado del Módulo 3:** Para consultar las derivaciones completas, las 12 tablas numeradas (*Tablas 3.1* a *3.12*), las 10 figuras incrustadas (*Figuras 3.1* a *3.10*), la auditoría de generación sintética y los 5 casos cualitativos, véase **[m3_reporte_tecnico.md](m3_reporte_tecnico.md)**.
 
 ### 6.1 Datos, Dispersión, Cold-Start y EDA
 

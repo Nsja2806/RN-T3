@@ -53,6 +53,7 @@ paths:
   macro_eval_json: "reports/metrics/m3_macro_eval.json"
   macro_eval_csv: "reports/metrics/m3_macro_eval.csv"
 
+  fig_architecture: "reports/figures/m3/fig_m3_00_arquitectura.png"
   fig_long_tail: "reports/figures/m3/fig_m3_01_cola_larga.png"
   fig_hpo: "reports/figures/m3/fig_m3_02_hpo.png"
   fig_learning_curves: "reports/figures/m3/fig_m3_03_learning_curves.png"

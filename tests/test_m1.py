@@ -198,3 +198,21 @@ def test_colombian_regulations_and_occupancy_monotonicity(m1_config, m1_artifact
         assert (next_fl <= prev_fl).all(), (
             "Violación de monotonicidad: aumentar ocupación objetivo incrementó la flota requerida."
         )
+
+
+def test_m1_figures_exist(m1_config):
+    """Verifica que las figuras comunes y propias del Módulo 1 existan y no estén vacías."""
+    paths_cfg = m1_config["paths"]
+    fig_keys = [
+        "fig_architecture",
+        "fig_hpo",
+        "fig_learning_curves",
+        "fig_forecast_vs_real",
+        "fig_error_by_horizon",
+        "fig_30_seeds",
+        "fig_fleet_30d",
+        "fig_fleet_sensitivity",
+    ]
+    for key in fig_keys:
+        p = resolve_path(paths_cfg[key])
+        assert p.exists() and p.stat().st_size > 0, f"Figura faltante o vacía ({key}): {p}"

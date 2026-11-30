@@ -179,6 +179,7 @@ def test_all_artifacts_figures_and_streamlit_page_exist(m3_config):
         "macro_eval_json",
         "macro_eval_csv",
         "business_summary_file",
+        "fig_architecture",
         "fig_long_tail",
         "fig_hpo",
         "fig_learning_curves",
