@@ -1215,7 +1215,7 @@ En cumplimiento estricto de las directrices del enunciado (páginas 9–10) y en
 | **Hallazgo 2** | Módulo 1 (`modulo1_demanda`) | `Datos del mundo real` | Asumir códigos `'1'` / `'2'` del diccionario oficial para `tipo_despacho`, cuando el dataset real contiene cadenas `'ORIGEN'` / `'TRANSITO'`. | Documentado (`[Prompt pendiente]`) |
 | **Hallazgo 3** | Módulo 1 (`modulo1_demanda`) | `Código y Datos del mundo real` | Consulta SQL/OData sugerida con `WHERE tipo_despacho = '1'` que habría retornado `0` registros sobre la API real. | Documentado y corregido |
 | **Hallazgo 4** | Módulo 1 (`modulo1_demanda`) | `Datos del mundo real y Partición Temporal` | Omisión inicial del hueco severo de cargue institucional en `2024` (`0` filas en `2024-01`, `< 2%` el resto del año) y `2025-12`. | Documentado (`[Transcripción pendiente]`) |
-| **Hallazgo 5** | Módulo 2 (`modulo2_vision`) | `[Pendiente — Módulo 2]` | `[Espacio reservado para documentar el hallazgo del Módulo 2 al cerrar su ejecución final]` | Plantilla lista |
+| **Hallazgo 5** | Módulo 2 (`modulo2_vision`) | `Datos y Conceptos` | Grupos con etiquetas mezcladas (`69.8 %` de las imágenes a umbral `0.70`) descritos como "ruido de etiquetas", cuando eran un artefacto del encadenamiento por enlace simple (`0.2 %` a `0.95`). | Verificado y corregido |
 
 *Fuente: Elaboración propia en correspondencia exacta con `reports/hallucinations.md`.*
 
@@ -1319,25 +1319,28 @@ Se acotó la ventana válida de modelado y partición temporal al bloque continu
 **6. Lección aprendida:**  
 Antes de aplicar particiones temporales estándar sobre series públicas, auditar la completitud mensual del volumen de registros para distinguir caídas reales de demanda (como el Paro Nacional de mayo de 2021) de fallas de reporte institucional.
 
-### Hallazgo 5 — `[Pendiente por completar — Módulo 2]` (Módulo 2 | Categoría: `[Pendiente: Código / Matemáticas / Conceptos]`)
+## Hallazgo 5 — Grupos con etiquetas mezcladas descritos como "ruido de etiquetas" cuando eran un artefacto del encadenamiento por enlace simple
+**Módulo:** Módulo 2 (modulo2_vision) | **Categoría:** Datos y Conceptos
 
-**1. Prompt utilizado (literal):**  
-`[Prompt literal pendiente de transcripción del historial]`
+**1. Prompt utilizado (literal):**
 
-**2. Parte relevante de la respuesta de la IA:**  
-`[Respuesta literal pendiente]`
+Analiza la salida de group_analysis.py, prestando atención a los grupos que contienen imágenes de diferentes clases. Explica qué significa esta mezcla de etiquetas, por qué podría ocurrir y qué conclusiones se pueden extraer sobre la similitud entre las imágenes.
+
+**2. Parte relevante de la respuesta de la IA:**
+
+Analicé la salida de group_analysis.py y observé que algunos grupos contenían imágenes visualmente muy similares, pero con etiquetas de clases diferentes. Esto podría indicar la presencia de ruido de etiquetas en el conjunto de datos, es decir, posibles inconsistencias en la clasificación de algunas imágenes. Estos casos representan datos potencialmente contradictorios que podrían dificultar el aprendizaje del modelo.
 
 **3. Cómo sospechamos del error:**  
-`[Pendiente de diligenciar al cierre final del Módulo 2]`
+Al cuantificar cuántas imágenes caían en grupos con más de una clase y repetir el conteo a distintos umbrales de similitud: la fracción de imágenes en grupos mixtos cambiaba de 69.8 % (umbral 0.70) a 12.9 % (0.80), 1.8 % (0.90) y 0.2 % (0.95). Un ruido de etiquetas real no depende del umbral de similitud con que se agrupa; una fracción que se desploma al exigir mayor parecido apunta a un artefacto del método de agrupación.
 
 **4. Evidencia que lo demuestra:**  
-`[Pendiente de diligenciar con la derivación, experimento o archivo verificable del Módulo 2]`
+reports/metrics/m2_eda_mezcla_por_umbral.csv: a 0.70 hay 41 grupos con más de una clase que contienen 5,076 imágenes (69.8 % de las 7,276 válidas), mientras que a 0.95 solo hay 4 grupos con 12 imágenes. Además, reports/metrics/m2_eda_pares_mixtos.csv y las galerías reports/figures/m2/eda_grupo_mixto_*.png muestran que los grupos mixtos corresponden al mismo conductor o cabina realizando varias acciones, encadenadas por similitud transitiva ("amigo de amigo", enlace simple), no a la misma escena con dos etiquetas contradictorias.
 
 **5. Corrección aplicada:**  
-`[Pendiente de diligenciar indicando el cambio exacto en src/modulo2_vision/ o config/m2_vision.yaml]`
+Se reinterpretó el fenómeno como **encadenamiento por enlace simple** y no como ruido de etiquetas. No se eliminó ni se reetiquetó ninguna imagen. Se mantuvo el umbral 0.70 (el más estricto, para minimizar la fuga de información) y la partición por grupos completos (src/modulo2_vision/group_analysis.py), y se documentó el análisis de mezcla por umbral y los pares de clases en grupos mixtos en reports/reporte_tecnico.md (figura y tabla de mezcla por umbral), interpretándose como un efecto de encadenamiento y no como ruido de etiquetas.
 
 **6. Lección aprendida:**  
-`[Pendiente de diligenciar]`
+Antes de calificar una anomalía de agrupación como "ruido de etiquetas", comprobar si persiste al variar el umbral con que se construyó el grupo. Una explicación plausible de la IA se contrasta con un experimento barato (aquí, un conteo por umbral) antes de actuar sobre ella.
 
 ---
 
