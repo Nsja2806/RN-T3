@@ -1,0 +1,36 @@
+{
+  "n_files": 7286,
+  "n_excluded_broken": 10,
+  "n_images": 7276,
+  "similarity_threshold": 0.7,
+  "split_seed": 42,
+  "n_groups": 368,
+  "largest_group": 329,
+  "split_counts": {
+    "train": 5023,
+    "val": 1186,
+    "test": 1067
+  },
+  "split_by_source": {
+    "test": {
+      "img_numerado": 1012,
+      "otro": 51,
+      "timestamp": 4
+    },
+    "train": {
+      "img_numerado": 4594,
+      "otro": 278,
+      "timestamp": 151
+    },
+    "val": {
+      "img_numerado": 1023,
+      "otro": 135,
+      "timestamp": 28
+    }
+  },
+  "test_to_train_max_similarity": {
+    "median": 0.5848006010055542,
+    "max": 0.6992263793945312
+  },
+  "note": "La fuga es 0 a este umbral por construcción; lo informativo es la similitud máxima test-train."
+}
