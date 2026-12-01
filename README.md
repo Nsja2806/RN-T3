@@ -13,6 +13,16 @@ Proyecto de aplicación de redes neuronales a tres problemas relacionados con el
 
 **Integrantes:** Salome Murillo Gaviria, Nicolas David Zambrano Murcia, Oky Ruiz De La Rosa y Andrés Pérez Cano.
 
+**Videos de contribución individual:**
+| Integrante | Enlace |
+|---|---|
+| Salome Murillo Gaviria | [`Video de contribución 1`](link) |
+| Nicolas David Zambrano Murcia | [`Video de contribución 2`](link) |
+| Oky Ruiz De La Rosa | [`Video de contribución 3`](link) |
+| Andrés Pérez Cano | [`Video de contribución 4`](link) |
+
+**Integrantes:** Salome Murillo Gaviria, Nicolas David Zambrano Murcia, Oky Ruiz De La Rosa y Andrés Pérez Cano.
+
 ---
 
 ## Descripción del proyecto
@@ -120,11 +130,11 @@ Las dependencias principales incluyen:
 
 Los datos originales de los módulos no se encuentran versionados directamente en el repositorio. Cada módulo requiere sus respectivos archivos de entrada para ejecutar el preprocesamiento y los experimentos.
 
-Las fuentes utilizadas corresponden a:
+Las fuentes y sitios para descargar los datos de cada módulo:
 
-- **M1:** datos abiertos relacionados con el transporte y la identificación de rutas.
-- **M2:** Multi-Class Driver Behavior Image Dataset.
-- **M3:** Personalized Travel Recommendations Dataset.
+- **M1:** [datos abiertos relacionados con el transporte y la identificación de rutas.](https://www.datos.gov.co/Transporte/Operaci-n-de-pasajeros-y-despacho-de-veh-culos-en-/eh75-8ah6/about_data)
+- **M2:** [Multi-Class Driver Behavior Image Dataset.](https://data.mendeley.com/datasets/mzb4b6dff3/1)
+- **M3:** [Personalized Travel Recommendations Dataset.](https://www.kaggle.com/datasets/amanmehra23/travel-recommendation-dataset)
 
 Los datos procesados se organizan dentro de `data/processed/`, mientras que los datos originales deben ubicarse en las rutas correspondientes dentro de `data/raw/`.
 
