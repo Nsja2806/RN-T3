@@ -1,0 +1,2 @@
+referencia,contra,dif_macro_f1,IC95_dif_grupos,mannwhitney_p,prob_superioridad
+resnet18,custom_cnn_stem2,0.1,"[0.048, 0.172]",2.2e-07,0.89

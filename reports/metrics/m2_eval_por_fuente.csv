@@ -1,0 +1,7 @@
+modelo,fuente,imagenes,grupos,macro_f1,accuracy
+resnet18,img_numerado,1012,38,0.819,0.818
+resnet18,otro,51,13,0.638,0.598
+resnet18,timestamp,4,1,0.978,0.967
+custom_cnn_stem2,img_numerado,1012,38,0.734,0.753
+custom_cnn_stem2,otro,51,13,0.213,0.323
+custom_cnn_stem2,timestamp,4,1,0.586,0.542
