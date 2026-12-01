@@ -1,0 +1,11 @@
+clase_a,clase_b,grupos
+other_activities,safe_driving,30
+talking_phone,texting_phone,30
+other_activities,talking_phone,29
+safe_driving,talking_phone,27
+other_activities,texting_phone,26
+safe_driving,texting_phone,25
+other_activities,turning,17
+safe_driving,turning,16
+talking_phone,turning,16
+texting_phone,turning,14
