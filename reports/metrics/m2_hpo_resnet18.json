@@ -1,0 +1,212 @@
+{
+  "trials": [
+    {
+      "id": 0,
+      "overrides": {},
+      "runs": [
+        {
+          "seed": 42,
+          "val_macro_f1": 0.8182258158443776,
+          "val_accuracy": 0.8111298482293423,
+          "val_nll": 0.6180091500282288,
+          "best_epoch": 19,
+          "train_seconds": 258.6
+        }
+      ]
+    },
+    {
+      "id": 1,
+      "overrides": {
+        "training.learning_rate": 0.000171,
+        "training.weight_decay": 0.000831,
+        "model.dropout": 0.2,
+        "training.label_smoothing": 0.05,
+        "training.batch_size": 32,
+        "model.freeze_backbone_epochs": 1,
+        "training.backbone_lr_multiplier": 0.1
+      },
+      "runs": [
+        {
+          "seed": 42,
+          "val_macro_f1": 0.7973754869019343,
+          "val_accuracy": 0.7900505902192243,
+          "val_nll": 0.7414470314979553,
+          "best_epoch": 9,
+          "train_seconds": 191.3
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "overrides": {
+        "training.learning_rate": 0.00107,
+        "training.weight_decay": 0.00519,
+        "model.dropout": 0.2,
+        "training.label_smoothing": 0.1,
+        "training.batch_size": 32,
+        "model.freeze_backbone_epochs": 3,
+        "training.backbone_lr_multiplier": 0.1
+      },
+      "runs": [
+        {
+          "seed": 42,
+          "val_macro_f1": 0.829724263878391,
+          "val_accuracy": 0.8246205733558178,
+          "val_nll": 0.5854080319404602,
+          "best_epoch": 19,
+          "train_seconds": 258.1
+        },
+        {
+          "seed": 43,
+          "val_macro_f1": 0.8224874683239862,
+          "val_accuracy": 0.8187183811129848,
+          "val_nll": 0.5929815769195557,
+          "best_epoch": 7,
+          "train_seconds": 144.8
+        },
+        {
+          "seed": 44,
+          "val_macro_f1": 0.8288446822324943,
+          "val_accuracy": 0.821247892074199,
+          "val_nll": 0.5878811478614807,
+          "best_epoch": 14,
+          "train_seconds": 243.1
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "overrides": {
+        "training.learning_rate": 0.000244,
+        "training.weight_decay": 0.00796,
+        "model.dropout": 0.4,
+        "training.label_smoothing": 0.1,
+        "training.batch_size": 32,
+        "model.freeze_backbone_epochs": 1,
+        "training.backbone_lr_multiplier": 0.1
+      },
+      "runs": [
+        {
+          "seed": 42,
+          "val_macro_f1": 0.8180580947417984,
+          "val_accuracy": 0.8128161888701517,
+          "val_nll": 0.6924037337303162,
+          "best_epoch": 16,
+          "train_seconds": 4602.8
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "overrides": {
+        "training.learning_rate": 0.000468,
+        "training.weight_decay": 0.003,
+        "model.dropout": 0.4,
+        "training.label_smoothing": 0.05,
+        "training.batch_size": 32,
+        "model.freeze_backbone_epochs": 1,
+        "training.backbone_lr_multiplier": 0.1
+      },
+      "runs": [
+        {
+          "seed": 42,
+          "val_macro_f1": 0.8308409292731636,
+          "val_accuracy": 0.8246205733558178,
+          "val_nll": 0.6427948474884033,
+          "best_epoch": 15,
+          "train_seconds": 275.1
+        },
+        {
+          "seed": 43,
+          "val_macro_f1": 0.8145483899656438,
+          "val_accuracy": 0.8069139966273187,
+          "val_nll": 0.6857296228408813,
+          "best_epoch": 14,
+          "train_seconds": 262.6
+        },
+        {
+          "seed": 44,
+          "val_macro_f1": 0.8126259286972161,
+          "val_accuracy": 0.8035413153456998,
+          "val_nll": 0.6500568389892578,
+          "best_epoch": 14,
+          "train_seconds": 260.3
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "overrides": {
+        "training.learning_rate": 0.00023,
+        "training.weight_decay": 4.78e-05,
+        "model.dropout": 0.5,
+        "training.label_smoothing": 0.05,
+        "training.batch_size": 32,
+        "model.freeze_backbone_epochs": 1,
+        "training.backbone_lr_multiplier": 0.05
+      },
+      "runs": [
+        {
+          "seed": 42,
+          "val_macro_f1": 0.7941177987969769,
+          "val_accuracy": 0.7883642495784149,
+          "val_nll": 0.69538813829422,
+          "best_epoch": 16,
+          "train_seconds": 1766.9
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "overrides": {
+        "training.learning_rate": 0.000104,
+        "training.weight_decay": 0.00022,
+        "model.dropout": 0.4,
+        "training.label_smoothing": 0.1,
+        "training.batch_size": 32,
+        "model.freeze_backbone_epochs": 0,
+        "training.backbone_lr_multiplier": 0.05
+      },
+      "runs": [
+        {
+          "seed": 42,
+          "val_macro_f1": 0.7814618408646558,
+          "val_accuracy": 0.7774030354131535,
+          "val_nll": 0.7546024322509766,
+          "best_epoch": 19,
+          "train_seconds": 908.8
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "overrides": {
+        "training.learning_rate": 0.000594,
+        "training.weight_decay": 0.000202,
+        "model.dropout": 0.4,
+        "training.label_smoothing": 0.0,
+        "training.batch_size": 64,
+        "model.freeze_backbone_epochs": 0,
+        "training.backbone_lr_multiplier": 0.3
+      },
+      "runs": [
+        {
+          "seed": 42,
+          "val_macro_f1": 0.8196521362807175,
+          "val_accuracy": 0.8111298482293423,
+          "val_nll": 0.8676710724830627,
+          "best_epoch": 7,
+          "train_seconds": 156.6
+        }
+      ]
+    }
+  ],
+  "arch": "resnet18",
+  "hpo_seed": 2026,
+  "epochs": 20,
+  "base_overrides": [
+    "model.architecture=resnet18"
+  ],
+  "best_trial": 2,
+  "command": "python run.py train --module m2 --mode eval30 --override model.architecture=resnet18 --override training.learning_rate=0.00107 --override training.weight_decay=0.00519 --override model.dropout=0.2 --override training.label_smoothing=0.1 --override training.batch_size=32 --override model.freeze_backbone_epochs=3 --override training.backbone_lr_multiplier=0.1"
+}

@@ -1,0 +1,199 @@
+{
+  "trials": [
+    {
+      "id": 0,
+      "overrides": {},
+      "runs": [
+        {
+          "seed": 42,
+          "val_macro_f1": 0.6273903930019256,
+          "val_accuracy": 0.6340640809443507,
+          "val_nll": 0.9123961329460144,
+          "best_epoch": 2,
+          "train_seconds": 49.9
+        }
+      ]
+    },
+    {
+      "id": 1,
+      "overrides": {
+        "training.learning_rate": 0.000171,
+        "training.weight_decay": 0.000831,
+        "model.dropout": 0.2,
+        "training.label_smoothing": 0.05,
+        "training.batch_size": 32
+      },
+      "runs": [
+        {
+          "seed": 42,
+          "val_macro_f1": 0.6851629036434066,
+          "val_accuracy": 0.6728499156829679,
+          "val_nll": 0.983707845211029,
+          "best_epoch": 15,
+          "train_seconds": 139.1
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "overrides": {
+        "training.learning_rate": 0.00029,
+        "training.weight_decay": 0.00235,
+        "model.dropout": 0.2,
+        "training.label_smoothing": 0.1,
+        "training.batch_size": 64
+      },
+      "runs": [
+        {
+          "seed": 42,
+          "val_macro_f1": 0.6735245897029092,
+          "val_accuracy": 0.6871838111298483,
+          "val_nll": 0.9448387026786804,
+          "best_epoch": 5,
+          "train_seconds": 67.4
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "overrides": {
+        "training.learning_rate": 0.00017,
+        "training.weight_decay": 0.000909,
+        "model.dropout": 0.1,
+        "training.label_smoothing": 0.0,
+        "training.batch_size": 32
+      },
+      "runs": [
+        {
+          "seed": 42,
+          "val_macro_f1": 0.6779458073264457,
+          "val_accuracy": 0.6964586846543002,
+          "val_nll": 0.9325889945030212,
+          "best_epoch": 7,
+          "train_seconds": 83.3
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "overrides": {
+        "training.learning_rate": 0.00157,
+        "training.weight_decay": 0.000808,
+        "model.dropout": 0.5,
+        "training.label_smoothing": 0.05,
+        "training.batch_size": 64
+      },
+      "runs": [
+        {
+          "seed": 42,
+          "val_macro_f1": 0.7297782686865741,
+          "val_accuracy": 0.7133220910623946,
+          "val_nll": 0.8524126410484314,
+          "best_epoch": 9,
+          "train_seconds": 94.0
+        },
+        {
+          "seed": 43,
+          "val_macro_f1": 0.7527037331719553,
+          "val_accuracy": 0.7436762225969646,
+          "val_nll": 0.8280140161514282,
+          "best_epoch": 17,
+          "train_seconds": 134.1
+        },
+        {
+          "seed": 44,
+          "val_macro_f1": 0.7231204009261959,
+          "val_accuracy": 0.715008431703204,
+          "val_nll": 0.7735521197319031,
+          "best_epoch": 17,
+          "train_seconds": 134.1
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "overrides": {
+        "training.learning_rate": 0.000468,
+        "training.weight_decay": 0.003,
+        "model.dropout": 0.4,
+        "training.label_smoothing": 0.05,
+        "training.batch_size": 32
+      },
+      "runs": [
+        {
+          "seed": 42,
+          "val_macro_f1": 0.7309941849055263,
+          "val_accuracy": 0.7158516020236088,
+          "val_nll": 0.8413455486297607,
+          "best_epoch": 6,
+          "train_seconds": 76.9
+        },
+        {
+          "seed": 43,
+          "val_macro_f1": 0.7427656344612166,
+          "val_accuracy": 0.7403035413153457,
+          "val_nll": 0.7694254517555237,
+          "best_epoch": 14,
+          "train_seconds": 132.2
+        },
+        {
+          "seed": 44,
+          "val_macro_f1": 0.7498415820220969,
+          "val_accuracy": 0.7436762225969646,
+          "val_nll": 0.7752518057823181,
+          "best_epoch": 13,
+          "train_seconds": 125.3
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "overrides": {
+        "training.learning_rate": 0.00023,
+        "training.weight_decay": 4.78e-05,
+        "model.dropout": 0.2,
+        "training.label_smoothing": 0.1,
+        "training.batch_size": 64
+      },
+      "runs": [
+        {
+          "seed": 42,
+          "val_macro_f1": 0.5836752874691719,
+          "val_accuracy": 0.6163575042158516,
+          "val_nll": 1.116491675376892,
+          "best_epoch": 5,
+          "train_seconds": 67.4
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "overrides": {
+        "training.learning_rate": 0.000364,
+        "training.weight_decay": 0.000976,
+        "model.dropout": 0.5,
+        "training.label_smoothing": 0.0,
+        "training.batch_size": 32
+      },
+      "runs": [
+        {
+          "seed": 42,
+          "val_macro_f1": 0.6911649503658124,
+          "val_accuracy": 0.6770657672849916,
+          "val_nll": 0.8875584006309509,
+          "best_epoch": 7,
+          "train_seconds": 83.3
+        }
+      ]
+    }
+  ],
+  "arch": "custom_cnn",
+  "hpo_seed": 2026,
+  "epochs": 20,
+  "base_overrides": [
+    "model.architecture=custom_cnn",
+    "model.stem_stride=2"
+  ],
+  "best_trial": 5,
+  "command": "python run.py train --module m2 --mode eval30 --override model.architecture=custom_cnn --override model.stem_stride=2 --override training.learning_rate=0.000468 --override training.weight_decay=0.003 --override model.dropout=0.4 --override training.label_smoothing=0.05 --override training.batch_size=32"
+}
