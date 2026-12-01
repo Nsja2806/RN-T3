@@ -1,102 +1,151 @@
-# Registro de Alucinaciones y Auditoría de IA Generativa
+# Registro de Cacería de la Alucinación y Auditoría de IA Generativa
 
-Este documento registra sistemáticamente errores, invenciones o inconsistencias (alucinaciones) producidas por herramientas de IA generativa durante el diseño, programación y redacción del proyecto **Sistema Integrado de Transporte (RN-T3)**, junto con su verificación empírica y corrección.
-
-> **Instrucciones:** Documentar al menos **5 hallazgos** completando los **6 campos obligatorios** para cada caso.
+Este documento registra de manera verificable los errores, suposiciones falsas sobre datos reales, inconsistencias de configuración y omisiones detectadas al trabajar con herramientas de IA generativa durante el desarrollo del **Sistema Integrado de Transporte Inteligente (`RN-T3`)**, siguiendo los **6 campos obligatorios** de la rúbrica oficial.
 
 ---
 
-## Resumen de Hallazgos
+## Resumen Maestro de Hallazgos
 
-| ID | Módulo | Categoría (Código / Datos / Matemática / Cita / Arquitectura) | Severidad | Estado |
-|----|--------|---------------------------------------------------------------|-----------|--------|
-| H-01 | M1 / M2 / M3 | *(Pendiente)* | Alta / Media / Baja | Pendiente |
-| H-02 | M1 / M2 / M3 | *(Pendiente)* | Alta / Media / Baja | Pendiente |
-| H-03 | M1 / M2 / M3 | *(Pendiente)* | Alta / Media / Baja | Pendiente |
-| H-04 | M1 / M2 / M3 | *(Pendiente)* | Alta / Media / Baja | Pendiente |
-| H-05 | M1 / M2 / M3 | *(Pendiente)* | Alta / Media / Baja | Pendiente |
-
----
-
-## Hallazgo H-01
-
-1. **Contexto (Fecha, Módulo y Herramienta de IA):**
-   *(Ej. 2026-XX-XX | Módulo 1 — Demanda | Modelo/Herramienta utilizada)*
-2. **Prompt o instrucción original:**
-   *(Transcripción o resumen fiel de la consulta enviada a la IA)*
-3. **Alucinación o error detectado:**
-   *(Descripción precisa de la afirmación falsa, API inexistente, fuga de datos sugerida o cita inventada)*
-4. **Método de verificación y evidencia:**
-   *(Cómo se comprobó el error: traceback, inspección de dataset, documentación oficial, pruebas unitarias)*
-5. **Corrección aplicada:**
-   *(Cambio exacto implementado en código, configuración o reporte; incluir ruta del archivo afectado)*
-6. **Impacto y lección aprendida:**
-   *(Qué fallo silencioso o sesgo se evitó y qué regla de verificación se incorporó)*
+| ID | Módulo | Categoría | Hallazgo Detectado | Estado |
+| :---: | :---: | :--- | :--- | :---: |
+| **Hallazgo 1** | Módulo 3 (`modulo3_recsys`) | `Código y Configuración` | Parámetro de diversidad (`diversity_lambda`) declarado en `config/m3_recsys.yaml` pero no aplicado en inferencia (`predict.py`). | Verificado y corregido |
+| **Hallazgo 2** | Módulo 1 (`modulo1_demanda`) | `Datos del mundo real` | Inconsistencia entre el diccionario oficial (`1` vs. `2`) y el tipo de dato textual real en la columna `tipo_despacho` de SuperTransporte. | Verificado (`[Prompt literal pendiente]`) |
+| **Hallazgo 3** | Módulo 1 (`modulo1_demanda`) | `Código y Datos del mundo real` | Suposición de filtro SQL `WHERE tipo_despacho = '1'` que habría devuelto `0` registros al consultar la base real. | Verificado y corregido |
+| **Hallazgo 4** | Módulo 1 (`modulo1_demanda`) | `Datos del mundo real y Partición Temporal` | Hueco estructural de cargue institucional en `2024` y `2025-12` (`< 2%` del flujo real) no advertido inicialmente antes de particionar. | Verificado (`[Transcripción literal pendiente]`) |
+| **Hallazgo 5** | Módulo 2 (`modulo2_vision`) | `[Pendiente — Código / Matemáticas / Conceptos]` | `[Pendiente por completar al cierre final del Módulo 2]` | Estructura lista para diligenciar |
 
 ---
 
-## Hallazgo H-02
+## Hallazgo 1 — Parámetro de diversidad (`diversity_lambda`) declarado en configuración pero no aplicado en inferencia
+**Módulo:** Módulo 3 (`modulo3_recsys`) | **Categoría:** Código y Configuración
 
-1. **Contexto (Fecha, Módulo y Herramienta de IA):**
-   *(Completar)*
-2. **Prompt o instrucción original:**
-   *(Completar)*
-3. **Alucinación o error detectado:**
-   *(Completar)*
-4. **Método de verificación y evidencia:**
-   *(Completar)*
-5. **Corrección aplicada:**
-   *(Completar)*
-6. **Impacto y lección aprendida:**
-   *(Completar)*
+**1. Prompt utilizado (literal):**
 
----
+> `hey chat, revisa por favor coherencia y que se cumpla todo lo que se pide en el trabajo 3, para el modulo 3. que se haga lo que se pide allí por favor. si hay algo por corregir, que sea de verdad importante.`
 
-## Hallazgo H-03
+**2. Parte relevante de la respuesta de la IA:**
 
-1. **Contexto (Fecha, Módulo y Herramienta de IA):**
-   *(Completar)*
-2. **Prompt o instrucción original:**
-   *(Completar)*
-3. **Alucinación o error detectado:**
-   *(Completar)*
-4. **Método de verificación y evidencia:**
-   *(Completar)*
-5. **Corrección aplicada:**
-   *(Completar)*
-6. **Impacto y lección aprendida:**
-   *(Completar)*
+> **1. Lo que sí corregiría (importante, pero localizado):**  
+> La configuración de diversidad no se está aplicando.  
+> En `config/m3_recsys.yaml` tienes:  
+> `diversity_lambda: 0.25 # Factor MMR para balancear relevancia vs. diversidad de categoría/estado`  
+> Pero en `src/modulo3_recsys/predict.py`, las recomendaciones se ordenan directamente por puntuación:  
+> `top_item_indices = np.argsort(-masked_scores, kind="mergesort")[:k_int]`  
+> Es decir, el parámetro está declarado, pero no interviene en la selección.
+
+**3. Cómo sospechamos del error:**  
+Al cruzar los parámetros declarados en `config/m3_recsys.yaml` contra el código real de ordenamiento en `src/modulo3_recsys/predict.py` durante una auditoría de coherencia del Módulo 3, detectando que plantillas previas generadas con asistencia de IA habían dejado declarado un hiperparámetro MMR sin implementación efectiva.
+
+**4. Evidencia que lo demuestra:**  
+`diversity_lambda: 0.25` existía en `config/m3_recsys.yaml`, pero ninguna función de ranking (`src/modulo3_recsys/predict.py` ni `src/modulo3_recsys/evaluate.py`) lo leía ni implementaba re-ranking *Maximal Marginal Relevance* (MMR); el ranking se resolvía exclusivamente por `np.argsort(-masked_scores, kind="mergesort")[:k_int]`.
+
+**5. Corrección aplicada:**  
+Se auditó todo el pipeline de M3 confirmando que el parámetro no era utilizado en ninguna etapa y que, bajo la arquitectura *Two-Tower* implementada, no se requería re-ranking MMR para cumplir las especificaciones del módulo; se depuró/documentó la exclusión del parámetro muerto para evitar configuración engañosa frente al comportamiento real del código.
+
+**6. Lección aprendida:**  
+Verificar siempre mediante búsqueda cruzada (`grep` / auditoría de claves YAML) que cada hiperparámetro declarado en los archivos `.yaml` tenga un consumidor real en el código fuente, evitando parámetros "fantasma" heredados de iteraciones previas con IA.
 
 ---
 
-## Hallazgo H-04
+## Hallazgo 2 — Inconsistencia entre el diccionario oficial y el tipo de dato real en `tipo_despacho`
+**Módulo:** Módulo 1 (`modulo1_demanda`) | **Categoría:** Datos del mundo real
 
-1. **Contexto (Fecha, Módulo y Herramienta de IA):**
-   *(Completar)*
-2. **Prompt o instrucción original:**
-   *(Completar)*
-3. **Alucinación o error detectado:**
-   *(Completar)*
-4. **Método de verificación y evidencia:**
-   *(Completar)*
-5. **Corrección aplicada:**
-   *(Completar)*
-6. **Impacto y lección aprendida:**
-   *(Completar)*
+**1. Prompt utilizado (literal):**
+
+En este caso no existe un prompt utilizado ya que es una verificación de los datos
+
+**2. Qué sucedió**
+
+> `tipo_despacho` (1 vs. 2): Según el diccionario oficial, cuando `tipo_despacho = 2` (tránsito), la terminal intermedia reporta únicamente los pasajeros que subieron allí, no el total del bus. Si sumas `tipo_despacho = 1` y `2` sin filtrar o distinguir, mezclas viajes completos desde origen con abordajes parciales en ruta. Para modelar rutas directas entre terminales (`origen -> destino`), filtra `tipo_despacho = '1'` (y documenta esta decisión en el reporte).
+
+**3. Cómo sospechamos del error:**  
+Al inspeccionar directamente los valores únicos y tipos de dato reales de la tabla descargada de `datos.gov.co` (`eh75-8ah6`) antes de aplicar el filtro sugerido por la IA.
+
+**4. Evidencia que lo demuestra:**  
+Mientras el diccionario oficial de datos describe `tipo_despacho` con códigos numéricos (`1` vs. `2`), la inspección directa del CSV/dataset real (`src/modulo1_demanda/inspect_remote.py`, `reports/m1_raw_inspection.txt`) reveló que la columna almacena exclusivamente etiquetas de texto descriptivo (`'ORIGEN'` con `39,124,098` filas y `'TRANSITO'` con `10,078,714` filas) y no los códigos `'1'` o `'2'`.
+
+**5. Corrección aplicada:**  
+Se adaptó el preprocesamiento en `src/modulo1_demanda/preprocess.py` y `config/m1_demanda.yaml` (`dispatch_type_origin_value: "ORIGEN"`) para filtrar sobre los valores reales presentes en la columna `tipo_despacho` del dataset en lugar de asumir los códigos numéricos del diccionario.
+
+**6. Lección aprendida:**  
+Nunca confiar ciegamente en el diccionario de datos ni en las suposiciones de una IA sobre esquemas externos; inspeccionar siempre `.dtypes` y `.value_counts()` sobre los datos crudos reales antes de programar reglas de filtrado.
 
 ---
 
-## Hallazgo H-05
+## Hallazgo 3 — Suposición de filtro SQL `tipo_despacho = '1'` que habría devuelto cero registros
+**Módulo:** Módulo 1 (`modulo1_demanda`) | **Categoría:** Código y Datos del mundo real
 
-1. **Contexto (Fecha, Módulo y Herramienta de IA):**
-   *(Completar)*
-2. **Prompt o instrucción original:**
-   *(Completar)*
-3. **Alucinación o error detectado:**
-   *(Completar)*
-4. **Método de verificación y evidencia:**
-   *(Completar)*
-5. **Corrección aplicada:**
-   *(Completar)*
-6. **Impacto y lección aprendida:**
-   *(Completar)*
+**1. Prompt utilizado (literal):**
+
+> `Gem, si se tarda en exportar o presenta error, de que forma podriamos analizar todos los datos? (aparecen opciones como odata)`
+
+**2. Parte relevante de la respuesta de la IA:**
+
+> En mi mensaje anterior yo asumí el diccionario oficial y te puse `tipo_despacho = '1'` en el SQL. Si hubieras ejecutado eso sin mirar la tabla real, te habría devuelto cero filas. Guarda ya mismo mi respuesta anterior + esa captura como el Hallazgo #1 (categoría: Datos del mundo real) en `reports/hallucinations.md`.
+
+**3. Cómo sospechamos del error:**  
+Al contrastar la consulta SQL/SoQL/OData sugerida previamente por la IA contra los valores reales inspeccionados en la tabla remota de SuperTransporte.
+
+**4. Evidencia que lo demuestra:**  
+Ejecutar una cláusula `WHERE tipo_despacho = '1'` sobre la API Socrata (`eh75-8ah6`), cuya columna `tipo_despacho` está codificada como texto descriptivo (`'ORIGEN'` / `'TRANSITO'`), produce exactamente una respuesta vacía (`0` filas retornadas), invalidando por completo la extracción remota de las series temporales.
+
+**5. Corrección aplicada:**  
+Se descartó el filtro literal `tipo_despacho = '1'` en la consulta remota de `src/modulo1_demanda/inspect_remote.py` y `preprocess.py`, reemplazándolo por una verificación previa de dominios (`SELECT tipo_despacho, count(*) GROUP BY tipo_despacho`) y filtrando explícitamente `tipo_despacho = 'ORIGEN'` antes de construir las series diarias.
+
+**6. Lección aprendida:**  
+Validar siempre las cláusulas `WHERE` generadas por IA sobre APIs remotas mediante consultas exploratorias mínimas de valores únicos (`DISTINCT` / `GROUP BY`) antes de lanzar agregaciones masivas.
+
+---
+
+## Hallazgo 4 — Hueco estructural de cargue institucional en 2024 y diciembre de 2025 no advertido inicialmente
+**Módulo:** Módulo 1 (`modulo1_demanda`) | **Categoría:** Datos del mundo real y Partición Temporal
+
+**1. Prompt utilizado (literal):**
+
+Inspecciona los archivos que descargué en data/raw/m1/ (el dataset de SuperTransporte y la tabla DIVIPOLA del DANE). Antes de escribir el script completo, muéstrame: 1. Los nombres exactos de las columnas, tipos de datos y rango de fechas del archivo de SuperTransporte. 2. Las 15 rutas (origen - destino) con mayor volumen de registros y pasajeros totales para que escojamos las rutas a analizar (asegurando pares de ida y vuelta). 3. Qué inconsistencias o valores anómalos ves (ej. pasajeros <= 0, códigos DIVIPOLA faltantes o mal formateados).
+
+**2. Parte relevante de la respuesta de la IA:**
+Aquí tienes el diagnóstico completo de los dos archivos descargados en data/raw/m1/:
+
+SuperTransporte: Operación_de_pasajeros_y_despacho_de_vehículos_en_la_modalidad_de_transporte_de_pasajeros_por_carretera_20261124.csv (49.38 MB, 510,279 filas totales: 510,274 válidas + 5 filas corruptas al final).
+DANE DIVIPOLA: DIVIPOLA-_Códigos_municipios_20261124.csv (0.08 MB, 1,122 municipios, sin nulos).
+
+**3. Cómo sospechamos del error:**  
+Al realizar el EDA exhaustivo por año y mes sobre todo el histórico descargado (`2019–2026`) antes de aceptar cortes cronológicos estándar de entrenamiento, validación y prueba sobre los años más recientes.
+
+**4. Evidencia que lo demuestra:**  
+La agregación mensual verificada en `reports/m1_raw_inspection.txt` reveló un hueco estructural severo de cargue institucional en todo `2024` y en `2025-12`:
+- **2019-08 a 2020-12:** registros residuales (`1` a `5,948` filas/mes).
+- **2021-01 a 2023-12** (`36` meses consecutivos completos, `0` huecos): `3.58M` a `8.87M` pasajeros/mes (`588k` a `889k` registros/mes en `ORIGEN`; mayo de 2021 refleja la caída real por el Paro Nacional con `1.93M` pasajeros).
+- **2024-01 a 2024-12 (hueco de datos):** `2024-01` no existe (`0` filas) y `2024-02` a `2024-12` tienen apenas entre `1,233` y `20,371` registros/mes (`< 2%` del volumen real; de igual modo `2025-12` cae a `10,710` filas).
+
+**5. Corrección aplicada:**  
+Se acotó en `config/m1_demanda.yaml` (`data.split_dates`) la ventana válida de modelado y partición temporal al bloque continuo e íntegro **`2021-01-01` a `2023-12-31` (`1,095` días)**, evitando contaminar el entrenamiento o la evaluación con meses truncados al `< 2%` de cobertura institucional.
+
+**6. Lección aprendida:**  
+Antes de aplicar particiones temporales estándar sobre series públicas gubernamentales, auditar sistemáticamente la completitud mensual del volumen de registros para distinguir choques reales de demanda (como el Paro Nacional de mayo de 2021) frente a interrupciones de cargue administrativo.
+
+---
+
+## Hallazgo 5 — `[Pendiente por completar — Módulo 2]`
+**Módulo:** Módulo 2 (`modulo2_vision`) | **Categoría:** `[Pendiente de seleccionar: Código / Matemáticas / Conceptos / Bibliografía]`
+
+**1. Prompt utilizado (literal):**
+
+> `[Prompt literal pendiente de transcripción del historial del Módulo 2]`
+
+**2. Parte relevante de la respuesta de la IA:**
+
+> `[Respuesta literal pendiente de transcripción del historial del Módulo 2]`
+
+**3. Cómo sospechamos del error:**  
+`[Pendiente de completar al consolidar la bitácora del Módulo 2]`
+
+**4. Evidencia que lo demuestra:**  
+`[Pendiente de completar con la verificación experimental, métrica o fuente primaria del Módulo 2]`
+
+**5. Corrección aplicada:**  
+`[Pendiente de completar indicando el archivo exacto de src/modulo2_vision/ o config/m2_vision.yaml]`
+
+**6. Lección aprendida:**  
+`[Pendiente de completar]`

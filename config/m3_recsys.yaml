@@ -184,7 +184,6 @@ recommendation:
     - 5
     - 10
     - 20
-  diversity_lambda: 0.25 # Factor MMR para balancear relevancia vs. diversidad de categoría/estado
   cold_start_fallback: "two_tower_content" # Embedding(UserID)=0 + variables de contenido en Two-Tower
 
 baselines:

@@ -2,7 +2,6 @@
 # Configuración Módulo 1 (M1): Pronóstico de Demanda y Planificación de Flota
 # Contexto: Transporte Intermunicipal de Pasajeros por Carretera en Colombia
 # =============================================================================
-
 module:
   id: "m1"
   name: "modulo1_demanda"
