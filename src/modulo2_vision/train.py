@@ -47,6 +47,10 @@ SPLITS = ("train", "val", "test")
 def load_data(config: Dict[str, Any], max_samples: Optional[int], seed: int) -> Dict[str, Any]:
     """Carga imágenes (uint8, NHWC) y etiquetas de cada partición; aplica filtro de fuentes y límite de demo."""
     proc = resolve_path(config["paths"]["processed_dir"])
+    if not (proc / "images_train.npy").exists() and (proc / "demo" / "images_train.npy").exists():
+        print("AVISO: no están los arreglos completos; se usa el caché mínimo de data/processed/m2/demo/ "
+              "(solo sirve para demostrar que el pipeline corre, NO para resultados).")
+        proc = proc / "demo"
     manifest = pd.read_csv(proc / "manifest.csv")
     train_sources = config["data"].get("train_sources")
     rng = np.random.default_rng(seed)
