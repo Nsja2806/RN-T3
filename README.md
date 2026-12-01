@@ -14,7 +14,7 @@ Proyecto de aplicación de redes neuronales a tres problemas relacionados con el
 **Integrantes:** Salome Murillo Gaviria, Nicolas David Zambrano Murcia, Oky Ruiz De La Rosa y Andrés Pérez Cano.
 
 ---
-##Videos de contribución individual:**
+## Videos de contribución individual:
 | Integrante | Enlace |
 |---|---|
 | Salome Murillo Gaviria | [`Video de contribución 1`](link) |
