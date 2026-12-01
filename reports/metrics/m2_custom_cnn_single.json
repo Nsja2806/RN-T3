@@ -1,0 +1,29 @@
+{
+  "timestamp_utc": "2026-11-30T06:41:14.276814+00:00",
+  "metadata": {
+    "module": "m2",
+    "mode": "single",
+    "architecture": "custom_cnn"
+  },
+  "metrics": {
+    "seed": 42,
+    "best_epoch": 3,
+    "train_seconds": 70.6,
+    "n_params": 1174501,
+    "n_train": 5023,
+    "val_accuracy": 0.6053962900505903,
+    "val_macro_f1": 0.5532073938440992,
+    "val_nll": 1.1213440895080566,
+    "test_accuracy": 0.5032802249297095,
+    "test_macro_f1": 0.48190513062034324,
+    "test_recall_riesgo": 0.7323008849557522,
+    "test_nll": 1.1599763631820679,
+    "test_recall_safe_driving": 0.21153846153846154,
+    "test_recall_texting_phone": 1.0,
+    "test_recall_talking_phone": 0.4646017699115044,
+    "test_recall_turning": 0.7204301075268817,
+    "test_recall_other_activities": 0.10588235294117647,
+    "test_accuracy_img_numerado": 0.5098814229249012,
+    "test_macro_f1_img_numerado": 0.4754800426916468
+  }
+}
