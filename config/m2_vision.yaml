@@ -1,5 +1,6 @@
 # =============================================================================
 # Configuración Módulo 2 (M2): Clasificación de Conducción Distractiva (Visión)
+# Dataset: Multi-Class Driver Behavior Image Dataset (5 clases)
 # =============================================================================
 
 module:
@@ -17,23 +18,19 @@ paths:
   eval30_json: "reports/metrics/m2_eval30.json"
 
 data:
+  dataset_dir: "Multi-Class Driver Behavior Image Dataset"
   image_size:
     - 224
     - 224
   channels: 3
-  num_classes: 10
-  safe_class_id: 0 # Clase correspondiente a conducción segura (c0)
-  class_names:
-    - "c0_conduccion_segura"
-    - "c1_mensajeando_derecha"
-    - "c2_telefono_derecha"
-    - "c3_mensajeando_izquierda"
-    - "c4_telefono_izquierda"
-    - "c5_operando_radio"
-    - "c6_bebiendo"
-    - "c7_alcanzando_atras"
-    - "c8_cabello_maquillaje"
-    - "c9_hablando_pasajero"
+  num_classes: 5
+  safe_class_id: 0 # safe_driving
+  class_names: # el orden define la etiqueta numérica 0..4
+    - "safe_driving"
+    - "texting_phone"
+    - "talking_phone"
+    - "turning"
+    - "other_activities"
   normalization:
     mean:
       - 0.485
@@ -43,29 +40,30 @@ data:
       - 0.229
       - 0.224
       - 0.225
-  deduplication:
-    method: "phash" # Detección de duplicados/casi-duplicados antes del split
-    hamming_threshold: 6
-    group_by_driver: true # Evita fuga de información (data leakage) entre splits
+  grouping:
+    method: "embedding_connected_components" # imágenes con similitud coseno >= umbral quedan en el mismo grupo
+    embedding_model: "resnet18_imagenet"
+    similarity_threshold: 0.70 # elegido tras revisar galerías de pares (0.70-0.80 sigue siendo mismo conductor/pose)
+    split_seed: 42 # la partición es FIJA e independiente de las 30 semillas de entrenamiento
   train_ratio: 0.70
   val_ratio: 0.15
   test_ratio: 0.15
 
 augmentation:
-  horizontal_flip: false # Desactivado por defecto: mano derecha vs izquierda cambia la etiqueta
+  horizontal_flip: false # El volante cambia de lado según la fuente (img_N izquierda, IMG_N derecha): voltear crea volantes irreales
   rotation_degrees: 10
   color_jitter_brightness: 0.20
   color_jitter_contrast: 0.20
 
 alerting:
-  distraction_prob_threshold: 0.55 # Umbral de probabilidad acumulada de distracción para disparar alerta
-  high_risk_classes:
-    - 1
-    - 2
-    - 3
-    - 4
-    - 7
-  consecutive_frames_trigger: 3
+  distraction_prob_threshold: 0.167 # PROVISIONAL: se calibrará con validación y costos, no con prueba
+  # "turning" es ambiguo (giro de cabeza vs. volante): se evalúan DOS definiciones de alerta
+  alert_groupings:
+    A_turning_sin_alerta: [1, 2]
+    B_turning_con_alerta: [1, 2, 3]
+  consecutive_frames_trigger: 3 # persistencia temporal; el dataset son fotos sueltas, así que se simula
+  cost_false_positive: 1 # SUPUESTO por definir y justificar en el reporte
+  cost_false_negative: 5 # SUPUESTO por definir y justificar en el reporte
 
 model:
   architecture: "mobilenet_v3_small" # "custom_cnn", "resnet18", "mobilenet_v3_small", "efficientnet_b0"
@@ -82,6 +80,7 @@ training:
   epochs: 20
   early_stopping_patience: 5
   label_smoothing: 0.05
+  amp: true # precisión mixta en la RTX 3050
   modes:
     demo:
       epochs: 2
