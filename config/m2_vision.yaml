@@ -56,7 +56,7 @@ augmentation:
   color_jitter_contrast: 0.20
 
 alerting:
-  distraction_prob_threshold: 0.167 # PROVISIONAL: se calibrará con validación y costos, no con prueba
+  distraction_prob_threshold: 0.167 # = C_FP/(C_FP+C_FN) con costos 1 y 5 (supuestos declarados); no se ajusta con la prueba
   # "turning" es ambiguo (giro de cabeza vs. volante): se evalúan DOS definiciones de alerta
   alert_groupings:
     A_turning_sin_alerta: [1, 2]
