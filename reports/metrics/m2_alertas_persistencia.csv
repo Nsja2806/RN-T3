@@ -1,0 +1,13 @@
+modelo,agrupacion,K_cuadros,deteccion_de_distraccion_sostenida_pct,falsas_alarmas_pct
+custom_cnn_stem2,A_turning_sin_alerta,1,99.3,44.71
+custom_cnn_stem2,A_turning_sin_alerta,3,97.8,8.94
+custom_cnn_stem2,A_turning_sin_alerta,5,96.4,1.79
+custom_cnn_stem2,B_turning_con_alerta,1,99.4,66.74
+custom_cnn_stem2,B_turning_con_alerta,3,98.2,29.73
+custom_cnn_stem2,B_turning_con_alerta,5,97.0,13.25
+resnet18,A_turning_sin_alerta,1,99.2,6.35
+resnet18,A_turning_sin_alerta,3,97.6,0.03
+resnet18,A_turning_sin_alerta,5,96.1,0.0
+resnet18,B_turning_con_alerta,1,98.6,29.54
+resnet18,B_turning_con_alerta,3,96.0,2.58
+resnet18,B_turning_con_alerta,5,93.4,0.23
