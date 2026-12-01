@@ -1,0 +1,6 @@
+{
+  "tag": "resnet18",
+  "checkpoint_seed": 47,
+  "temperature": 0.7707082034426577,
+  "fit_on": "probabilidades de validaci\u00f3n del checkpoint"
+}
