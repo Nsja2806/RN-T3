@@ -5,13 +5,13 @@
 - **Institución:** Universidad Nacional de Colombia — Sede Medellín, Facultad de Minas, Departamento de Ciencias de la Computación y de la Decisión
 - **Curso:** Redes neuronales y algoritmos bioinspirados — **Semestre 2026-02**
 - **Profesor:** Juan David Ospina Arango | **Monitor:** Andrés Mauricio Zapata Rincón
-- **Autores (Equipo de Trabajo):** `[PENDIENTE: Completar nombres completos y correos institucionales de los integrantes de las 2 parejas]`
-- **Modalidad:** Trabajo en equipo con sustentación oral, ejecución en vivo y evaluación individual
+- **Autores (Equipo de Trabajo):** Salome Murillo Gaviria ; Nicolas David Zambrano Murcia ; Oky Ruiz de la Rosa ; Andres Perez Cano
+
 
 > **Barra de Enlaces Oficiales del Proyecto**
-> - **Reporte Técnico publicado (Blog Web):** [https://nsja2806.github.io/rn-t3/](https://nsja2806.github.io/rn-t3/)
+> - **Reporte Técnico publicado (Blog Web):** [https://nsja2806.github.io/RN-T3/](https://nsja2806.github.io/RN-T3/)
 > - **Repositorio Git reproducible:** [https://github.com/nsja2806/rn-t3](https://github.com/nsja2806/rn-t3)
-> - **Aplicación Web publicada (Streamlit):** `[Pendiente: URL Streamlit Community Cloud]`
+> - **Aplicación Web publicada (Streamlit):** [https://pronosticodedemandayseguridadvial.streamlit.app/](https://pronosticodedemandayseguridadvial.streamlit.app/)
 > - **Video Promocional (Pitch del Sistema, 2–3 min):** `[Pendiente: URL Video Pitch]`
 > - **Videos de Contribución Individual (4 integrantes, 2–3 min c/u):** ver desglose completo del Integrante 1 al Integrante 4 en la **Tabla 6.2** (`[Pendiente URL Video 1..4]`)
 

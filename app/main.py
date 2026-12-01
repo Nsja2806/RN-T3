@@ -126,7 +126,7 @@ def main() -> None:
         st.subheader("📄 Artefactos Locales del Repositorio")
         st.markdown(
             f"""
-            - **Blog Técnico Publicado:** `{blog_url}` *(compilado en `docs/index.html` desde `reports/reporte_tecnico.md`)*
+            - **Blog Técnico Publicado:** `{blog_url}` 
             - **Repositorio Reproducible:** `{git_url}`
             - **Cacería de la Alucinación:** `reports/hallucinations.md`
             - **Configuración de Enlaces y Semillas:** `config/base.yaml`
