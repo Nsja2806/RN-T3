@@ -1212,9 +1212,9 @@ En cumplimiento estricto de las directrices del enunciado (páginas 9–10) y en
 | ID | Módulo | Categoría | Síntesis del Error o Alucinación Detectada | Estado |
 | :---: | :---: | :--- | :--- | :---: |
 | **Hallazgo 1** | Módulo 3 (`modulo3_recsys`) | `Código y Configuración` | Parámetro `diversity_lambda: 0.25` (MMR) declarado en `config/m3_recsys.yaml` pero ignorado por completo en `predict.py`. | Documentado y corregido |
-| **Hallazgo 2** | Módulo 1 (`modulo1_demanda`) | `Datos del mundo real` | Asumir códigos `'1'` / `'2'` del diccionario oficial para `tipo_despacho`, cuando el dataset real contiene cadenas `'ORIGEN'` / `'TRANSITO'`. | Documentado (`[Prompt pendiente]`) |
+| **Hallazgo 2** | Módulo 1 (`modulo1_demanda`) | `Datos del mundo real` | Asumir códigos `'1'` / `'2'` del diccionario oficial para `tipo_despacho`, cuando el dataset real contiene cadenas `'ORIGEN'` / `'TRANSITO'`. | Documentado |
 | **Hallazgo 3** | Módulo 1 (`modulo1_demanda`) | `Código y Datos del mundo real` | Consulta SQL/OData sugerida con `WHERE tipo_despacho = '1'` que habría retornado `0` registros sobre la API real. | Documentado y corregido |
-| **Hallazgo 4** | Módulo 1 (`modulo1_demanda`) | `Datos del mundo real y Partición Temporal` | Omisión inicial del hueco severo de cargue institucional en `2024` (`0` filas en `2024-01`, `< 2%` el resto del año) y `2025-12`. | Documentado (`[Transcripción pendiente]`) |
+| **Hallazgo 4** | Módulo 1 (`modulo1_demanda`) | `Datos del mundo real y Partición Temporal` | Omisión inicial del hueco severo de cargue institucional en `2024` (`0` filas en `2024-01`, `< 2%` el resto del año) y `2025-12`. | Documentado |
 | **Hallazgo 5** | Módulo 2 (`modulo2_vision`) | `Datos y Conceptos` | Grupos con etiquetas mezcladas (`69.8 %` de las imágenes a umbral `0.70`) descritos como "ruido de etiquetas", cuando eran un artefacto del encadenamiento por enlace simple (`0.2 %` a `0.95`). | Verificado y corregido |
 
 *Fuente: Elaboración propia en correspondencia exacta con `reports/hallucinations.md`.*
