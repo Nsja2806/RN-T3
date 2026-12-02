@@ -1070,7 +1070,7 @@ De acuerdo con el numeral 6 de los entregables del Trabajo 03, la **Tabla 6.2** 
 | :---: | :--- | :--- | :--- |
 | **Integrante 1** | `[Pendiente: Nombre completo Integrante 1]` | `[Pendiente: Especificar módulo(s), scripts, commits o secciones del reporte explicados en primera persona]` | `[Pendiente URL Video 1]` |
 | **Integrante 2** | `[Pendiente: Nombre completo Integrante 2]` | `[Pendiente: Especificar módulo(s), scripts, commits o secciones del reporte explicados en primera persona]` | `[Pendiente URL Video 2]` |
-| **Integrante 3** | `[Pendiente: Nombre completo Integrante 3]` | `[Pendiente: Especificar módulo(s), scripts, commits o secciones del reporte explicados en primera persona]` | `[Pendiente URL Video 3]` |
+| **Integrante 3** | Oky Ruiz de la Rosa | Módulo 2 (visión): entrenamiento y comparación de ResNet18 y CNN propia con 30 semillas, búsqueda de hiperparámetros, evaluación final, Grad-CAM y política de alertas| [Ver video](https://youtu.be/-SBm6jv3L_k?si=n3I2Z60royxUcROo) |
 | **Integrante 4** | `[Pendiente: Nombre completo Integrante 4]` | `[Pendiente: Especificar módulo(s), scripts, commits o secciones del reporte explicados en primera persona]` | `[Pendiente URL Video 4]` |
 
 *Fuente: Elaboración propia en correspondencia con `config/base.yaml` (`project_links.individual_videos`) y `app/main.py`.*
