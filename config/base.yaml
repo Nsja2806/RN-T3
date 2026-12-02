@@ -40,11 +40,11 @@ project_links:
   individual_videos:
     - id: "Salome Murillo Gaviria"
       member_label: "Integrante 1"
-      contributions: "[Pendiente: Módulo(s) y aportes principales]"
+      contributions: "Módulo 3 (recomendación): entrenamiento y comparación de Popularity, Matrix Factorization y Two-Tower, evaluación de modelos, recomendaciones para usuarios existentes y nuevos (Cold-Start) e integración en la aplicación interactiva."
       url: "https://youtu.be/3asRyXz3KGI"
     - id: "Nicolas David Zambrano Murcia"
       member_label: "Integrante 2"
-      contributions: "Modulo de demanda y aportes generales"
+      contributions: "Módulo de demanda y aportes generales"
       url: "[Pendiente: URL Video 2]"
     - id: "Oky Ruiz de la Rosa"
       member_label: "Integrante 3"
