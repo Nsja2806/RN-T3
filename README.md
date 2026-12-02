@@ -20,7 +20,7 @@ Proyecto de aplicación de redes neuronales a tres problemas relacionados con el
 | Salome Murillo Gaviria | [`Video de contribución 1`](https://youtu.be/3asRyXz3KGI) |
 | Nicolas David Zambrano Murcia | [`Video de contribución 2`](link) |
 | Oky Ruiz De La Rosa | [`Video de contribución 3`](https://youtu.be/-SBm6jv3L_k?si=n3I2Z60royxUcROo) |
-| Andrés Pérez Cano | [`Video de contribución 4`](link) |
+| Andrés Pérez Cano | [`Video de contribución 4`](https://www.youtube.com/watch?v=D9ID21GaEfk) |
 
 
 ---
@@ -167,7 +167,7 @@ El entrenamiento permite utilizar diferentes modos de ejecución:
 - `demo`: ejecución rápida de demostración.
 - `single`: entrenamiento con una semilla.
 - `eval30`: evaluación con 30 semillas.
-- `hpo`: búsqueda de hiperparámetros, disponible en M1 y M3.
+- `hpo`: búsqueda de hiperparámetros, disponible en M1 y M3 mediante run.py. En M2 se lanza con    python -m src.modulo2_vision.hpo (ver más abajo).
 
 Ejemplos:
 
@@ -201,6 +201,48 @@ python run.py app
 La aplicación integra las funcionalidades de los tres módulos en una interfaz común.
 
 ---
+
+### Módulo 2: comandos completos
+
+El Módulo 2 (clasificación de imágenes de conducción distraída) se ejecuta desde la raíz del repositorio. Los arreglos de imágenes completos (~1 GB) y los modelos entrenados no están en GitHub; se generan con estos comandos.
+
+**Demostración rápida en un clon limpio.** El repositorio incluye un caché mínimo en `data/processed/m2/demo/` y un modelo preentrenado ligero. Con ellos el pipeline corre sin descargar datos:
+
+```bash
+python run.py train --module m2 --mode demo
+```
+
+Esta ejecución (2 épocas, 128 imágenes, 1 semilla) solo demuestra que el pipeline funciona; **no produce resultados científicos**. Las cifras oficiales salen de las 30 semillas sobre los datos completos. El caché se genera con `python -m src.modulo2_vision.make_demo_cache`.
+
+**Pipeline completo** (requiere los datos originales en `data/raw/`):
+
+```bash
+# 1. Grupos por similitud, partición sin fuga (70/15/15 por grupos) y arreglos .npy
+python run.py preprocess --module m2
+
+# 2. Líneas base (B0 a B3), evaluadas en la partición de prueba
+python -m src.modulo2_vision.baselines
+
+# 3. Búsqueda de hiperparámetros (8 configuraciones por modelo, solo con validación)
+python -m src.modulo2_vision.hpo --arch resnet18
+python -m src.modulo2_vision.hpo --arch custom_cnn --override model.stem_stride=2
+
+# 4. 30 semillas con la mejor configuración de cada modelo
+python run.py train --module m2 --mode eval30 --override model.architecture=resnet18 --override training.learning_rate=0.00107 --override training.weight_decay=0.00519 --override model.dropout=0.2 --override training.label_smoothing=0.1 --override training.batch_size=32 --override model.freeze_backbone_epochs=3 --override training.backbone_lr_multiplier=0.1
+python run.py train --module m2 --mode eval30 --override model.architecture=custom_cnn --override model.stem_stride=2 --override training.learning_rate=0.000468 --override training.weight_decay=0.003 --override model.dropout=0.4 --override training.label_smoothing=0.05 --override training.batch_size=32
+
+# 5. Evaluación final: bootstrap por grupos, comparación de modelos y figuras
+python run.py evaluate --module m2
+
+# 6. Explicabilidad (Grad-CAM) y política de alertas
+python -m src.modulo2_vision.gradcam --tag resnet18
+python -m src.modulo2_vision.predict --calibrate
+python -m src.modulo2_vision.alerts --tags resnet18 custom_cnn_stem2
+```
+
+Los comandos del paso 4 son los que imprime el script de búsqueda al terminar y quedan guardados en `reports/metrics/m2_hpo_*.json`. Los dos diagramas del reporte se regeneran con `python -m src.modulo2_vision.arch_figure` y `python -m src.modulo2_vision.hpo_figure`.
+
+**No versionado en GitHub:** los datos originales (`data/raw/`), los arreglos completos `images_*.npy` y los pesos entrenados (`models/m2/*.pt`) se generan localmente. La aplicación (`python run.py app`) usa el modelo y la calibración de `models/m2/`.
 
 ## Reproducibilidad
 

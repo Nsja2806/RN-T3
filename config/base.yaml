@@ -52,6 +52,6 @@ project_links:
       url: "https://youtu.be/-SBm6jv3L_k?si=n3I2Z60royxUcROo"
     - id: "Andres Perez Cano"
       member_label: "Integrante 4"
-      contributions: "[Pendiente: Módulo(s) y aportes principales]"
-      url: "[Pendiente: URL Video 4]"
+      contributions: "Módulo 2: configuración del módulo; inventario del dataset y exclusión de archivos corruptos; medición de casi-duplicados con embeddings de ResNet-18; grupos por similitud y partición 70/15/15 sin fuga; análisis exploratorio y baselines B0–B3; evaluación con bootstrap por grupos y curvas de aprendizaje."
+      url: "https://www.youtube.com/watch?v=D9ID21GaEfk"
  
