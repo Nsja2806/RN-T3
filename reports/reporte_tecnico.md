@@ -12,8 +12,8 @@
 > - **Reporte Técnico publicado (Blog Web):** [https://nsja2806.github.io/RN-T3/](https://nsja2806.github.io/RN-T3/)
 > - **Repositorio Git reproducible:** [https://github.com/nsja2806/rn-t3](https://github.com/nsja2806/rn-t3)
 > - **Aplicación Web publicada (Streamlit):** [https://pronosticodedemandayseguridadvial.streamlit.app/](https://pronosticodedemandayseguridadvial.streamlit.app/)
-> - **Video Promocional (Pitch del Sistema, 2–3 min):** `[Pendiente: URL Video Pitch]`
-> - **Videos de Contribución Individual (4 integrantes, 2–3 min c/u):** ver desglose completo del Integrante 1 al Integrante 4 en la **Tabla 6.2** (`[Pendiente URL Video 1..4]`)
+> - **Video Promocional (Pitch del Sistema, 2–3 min):** [https://youtu.be/4MeD7MaRfMg](https://youtu.be/4MeD7MaRfMg)
+> - **Videos de Contribución Individual (4 integrantes, 2–3 min c/u):** ver desglose completo del Integrante 1 al Integrante 4 en la **Tabla 6.2**
 
 ---
 
@@ -1060,7 +1060,7 @@ Todos los hipervínculos externos de la aplicación web están centralizados sin
 > - **Aplicación Web publicada (Streamlit Community Cloud):** `[Pendiente: URL Streamlit Community Cloud]`
 > - **Repositorio Git reproducible:** [https://github.com/nsja2806/rn-t3](https://github.com/nsja2806/rn-t3)
 > - **Reporte Técnico publicado como Blog (GitHub Pages):** [https://nsja2806.github.io/rn-t3/](https://nsja2806.github.io/rn-t3/)
-> - **Video Promocional — Pitch del Sistema (2–3 min):** `[Pendiente: URL Video Pitch]` *(presentación ejecutiva de la plataforma integrada como solución de negocio para la empresa de transporte)*
+> - **Video Promocional — Pitch del Sistema (2–3 min):** `[https://youtu.be/4MeD7MaRfMg]`(https://youtu.be/4MeD7MaRfMg) *(presentación ejecutiva de la plataforma integrada como solución de negocio para la empresa de transporte)*
 
 De acuerdo con el numeral 6 de los entregables del Trabajo 03, la **Tabla 6.2** estructura el registro oficial de los **cuatro videos de contribución individual** (2 a 3 minutos en primera persona por cada integrante, respaldados por evidencia concreta de commits, código, figuras o secciones redactadas).
 
@@ -1068,10 +1068,10 @@ De acuerdo con el numeral 6 de los entregables del Trabajo 03, la **Tabla 6.2** 
 
 | # | Nombre del Integrante | Módulo(s) / Aportes Principales Declarados (Código, Figuras, Secciones) | Enlace al Video Individual (`2–3 min`) |
 | :---: | :--- | :--- | :--- |
-| **Integrante 1** | `[Pendiente: Nombre completo Integrante 1]` | `[Pendiente: Especificar módulo(s), scripts, commits o secciones del reporte explicados en primera persona]` | `[Pendiente URL Video 1]` |
-| **Integrante 2** | `[Pendiente: Nombre completo Integrante 2]` | `[Pendiente: Especificar módulo(s), scripts, commits o secciones del reporte explicados en primera persona]` | `[Pendiente URL Video 2]` |
+| **Integrante 1** | Salomé Murillo Gaviria | Módulo 3 (recomendación): entrenamiento y comparación de Popularity, Matrix Factorization y Two-Tower, evaluación de modelos, recomendaciones para usuarios existentes y nuevos (Cold-Start) e integración en la aplicación interactiva. | [Ver video](https://youtu.be/3asRyXz3KGI) |
+| **Integrante 2** | Nicolás David Zambrano Murcia | Módulo 1 (demanda): análisis de datos, preprocesamiento y desarrollo de modelos | [Ver video](https://www.youtube.com/watch?v=KczfI5ptz5U) |
 | **Integrante 3** | Oky Ruiz de la Rosa | Módulo 2 (visión): entrenamiento y comparación de ResNet18 y CNN propia con 30 semillas, búsqueda de hiperparámetros, evaluación final, Grad-CAM, política de alertas y página Seguridad Vial de la app | [Ver video](https://youtu.be/-SBm6jv3L_k?si=n3I2Z60royxUcROo) |
-| **Integrante 4** | `[Pendiente: Nombre completo Integrante 4]` | `[Pendiente: Especificar módulo(s), scripts, commits o secciones del reporte explicados en primera persona]` | `[Pendiente URL Video 4]` |
+| **Integrante 4** | Andres Perez Cano | Módulo 2: configuración del módulo; inventario del dataset y exclusión de archivos corruptos; medición de casi-duplicados con embeddings de ResNet-18; grupos por similitud y partición 70/15/15 sin fuga; análisis exploratorio y baselines B0–B3; evaluación con bootstrap por grupos y curvas de aprendizaje. | [Ver video](https://www.youtube.com/watch?v=D9ID21GaEfk) |
 
 *Fuente: Elaboración propia en correspondencia con `config/base.yaml` (`project_links.individual_videos`) y `app/main.py`.*
 
