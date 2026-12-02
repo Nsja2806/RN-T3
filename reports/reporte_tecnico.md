@@ -1060,7 +1060,7 @@ Todos los hipervínculos externos de la aplicación web están centralizados sin
 > - **Aplicación Web publicada (Streamlit Community Cloud):** [https://pronosticodedemandayseguridadvial.streamlit.app](https://pronosticodedemandayseguridadvial.streamlit.app)
 > - **Repositorio Git reproducible:** [https://github.com/nsja2806/rn-t3](https://github.com/nsja2806/rn-t3)
 > - **Reporte Técnico publicado como Blog (GitHub Pages):** [https://nsja2806.github.io/rn-t3/](https://nsja2806.github.io/rn-t3/)
-> - **Video Promocional — Pitch del Sistema (2–3 min):** `[https://youtu.be/4MeD7MaRfMg]`(https://youtu.be/4MeD7MaRfMg) *(presentación ejecutiva de la plataforma integrada como solución de negocio para la empresa de transporte)*
+> - **Video Promocional — Pitch del Sistema (2–3 min):** [https://youtu.be/4MeD7MaRfMg](https://youtu.be/4MeD7MaRfMg) *(presentación ejecutiva de la plataforma integrada como solución de negocio para la empresa de transporte)*
 
 De acuerdo con el numeral 6 de los entregables del Trabajo 03, la **Tabla 6.2** estructura el registro oficial de los **cuatro videos de contribución individual** (2 a 3 minutos en primera persona por cada integrante, respaldados por evidencia concreta de commits, código, figuras o secciones redactadas).
 
