@@ -7,9 +7,9 @@ Proyecto de aplicación de redes neuronales a tres problemas relacionados con el
 | Recurso | Enlace |
 |---|---|
 | Repositorio | https://github.com/Nsja2806/RN-T3 |
-| Reporte técnico | [`reporte tecnico`](link) |
-| Aplicación web | [`App web`](link) |
-| Video promocional | [`video promocional`](link) |
+| Reporte técnico | [`reporte tecnico`](https://nsja2806.github.io/RN-T3/) |
+| Aplicación web | [`App web`](https://pronosticodedemandayseguridadvial.streamlit.app) |
+| Video promocional | [`video promocional`](https://youtu.be/4MeD7MaRfMg) |
 
 **Integrantes:** Salome Murillo Gaviria, Nicolas David Zambrano Murcia, Oky Ruiz De La Rosa y Andrés Pérez Cano.
 
@@ -17,9 +17,9 @@ Proyecto de aplicación de redes neuronales a tres problemas relacionados con el
 ## Videos de contribución individual:
 | Integrante | Enlace |
 |---|---|
-| Salome Murillo Gaviria | [`Video de contribución 1`](link) |
+| Salome Murillo Gaviria | [`Video de contribución 1`](https://youtu.be/3asRyXz3KGI) |
 | Nicolas David Zambrano Murcia | [`Video de contribución 2`](link) |
-| Oky Ruiz De La Rosa | [`Video de contribución 3`](link) |
+| Oky Ruiz De La Rosa | [`Video de contribución 3`](https://youtu.be/-SBm6jv3L_k?si=n3I2Z60royxUcROo) |
 | Andrés Pérez Cano | [`Video de contribución 4`](link) |
 
 
