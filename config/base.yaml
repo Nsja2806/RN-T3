@@ -48,7 +48,7 @@ project_links:
       url: "[Pendiente: URL Video 2]"
     - id: "Oky Ruiz de la Rosa"
       member_label: "Integrante 3"
-      contributions: "Módulo 2 (visión): entrenamiento y comparación de ResNet18 y CNN propia con 30 semillas, búsqueda de hiperparámetros, evaluación final, Grad-CAM, política de alertas y página Seguridad Vial de la app"
+      contributions: "Módulo 2 (visión): entrenamiento y comparación de ResNet18 y CNN propia con 30 semillas, búsqueda de hiperparámetros, evaluación final, Grad-CAM y política de alertas"
       url: "https://youtu.be/-SBm6jv3L_k?si=n3I2Z60royxUcROo"
     - id: "Andres Perez Cano"
       member_label: "Integrante 4"
